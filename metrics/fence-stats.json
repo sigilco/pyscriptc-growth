@@ -1,1 +1,16 @@
-{"version": 1, "updated": "2026-12-24", "fences": {}, "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."}
+{
+  "version": 1,
+  "updated": "2026-12-24",
+  "fences": {
+    "PS2002": {
+      "count": 1,
+      "projects": [
+        "pypa/hatch"
+      ],
+      "example_shapes": [
+        "<dep-module> is not in the closed import table; routes to island lane - hit wholesale for every third-party dep incl. tomli control; blocks all compile-from-source in the PEP723 shape"
+      ]
+    }
+  },
+  "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."
+}
