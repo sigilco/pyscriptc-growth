@@ -1,0 +1,82 @@
+# Spike playbook — assess, queue, implement, measure, contribute
+
+The recurring sub-workflow. Runs as a loop over the queue; one project at a time, timeboxed. Auth for GitHub operations: `$GITHUB_PAT_PUBLIC` (user `espetro`). All commits/PRs owner-authored per repo policy — never bot-authored, no force-push to target repos.
+
+## Stage A — Discovery intake (weekly, ~30 min automated)
+
+Inputs: the incremental searches from growth-plan.md. For each new candidate, fetch via GitHub API:
+
+```
+stars, forks, pushed_at, open_issues, language, license,
+uses_pyinstaller (code search), uses_nuitka/pyoxidizer,
+has_binary_release_assets, typed-annotation density proxy
+```
+
+Append to `project-queue.json` with state `queued` if not already present.
+
+## Stage B — Assessment scorecard (per candidate, automated + judgment)
+
+Score 0-100, four weighted axes:
+
+| axis | weight | what to measure |
+|---|---|---|
+| distribution pain | 35% | uses PyInstaller/Nuitka in CI (30), publishes binary release assets (25), docker image or install-size complaints in issues (15), pure-pip only (5) |
+| compilability fit | 35% | typed annotations present (15), no eval/exec/importlib-dynamic plugin loading (15), dependency closure: pure-python deps only, count < 15 (15), no ctypes/native extension deps — disqualifying unless optional (0) |
+| reach | 20% | stars log-scaled (10), pypistats monthly downloads log-scaled (10) |
+| receptivity | 10% | pushed within 3 months (4), maintainer merges external PRs — look at recently merged non-author PRs (4), CONTRIBUTING exists (2) |
+
+Verdicts: **spike-now** >= 55, **watch** 35-54, **skip** < 35. Disqualifiers regardless of score: GPL-incompatible license for our artifact shape, project is a library with no entry point (libraries are enterprise-lane, different playbook), dead upstream (>12 months, no maintainer response).
+
+Compilability is the honest gate. When uncertain, bias to spike anyway but timebox harder — a failed spike still yields the compat-gap artifact.
+
+## Stage C — Spike implementation (one project, timebox: 2 sessions max)
+
+1. Fork + clone. Inventory entry points (`console_scripts` in pyproject/setup.cfg).
+2. Baseline measurement first: build the PyInstaller/pip baseline — binary size, cold-start ms (hyperfine or 20-run loop), RSS at idle. Without this there is no story.
+3. `pyscriptc compile` the entry point. Record every fence (PS code, file:line, feature).
+4. Outcomes:
+   - **compiles**: measure same metrics native. Run the project's own test suite or at least its `--help`/smoke paths against the binary. Byte-compare CLI output where deterministic.
+   - **partial**: count the fences, classify them (already-roadmap vs new), estimate lift difficulty per fence from the compat census.
+   - **fails early**: still write the gap report — which admission the subset lacks, in priority order for this project.
+5. Stop at timebox regardless. An unfinished spike with a written report beats a finished one never written up.
+
+## Stage D — Metrics/ROI one-pager (every spike, no exceptions)
+
+Template, one page maximum:
+
+```
+# spike: <project> <version> — <date>
+## baseline vs native
+| metric | pip/pyinstaller | pyscriptc | delta |
+| binary size MB | | | |
+| cold start ms | | | |
+| idle RSS MB | | | |
+## what compiled / what fenced
+## ROI for the project: startup x faster, distribution y smaller, AV-false-positive class removed
+## ROI for pyscriptc: fences discovered/lifted, census delta
+## next steps — project side: <what they would need to change>
+## next steps — compiler side: <fence tickets filed/updated>
+```
+
+## Stage E — Contribution
+
+Decision tree:
+
+- **compiles + tests pass + maintainer receptive** → PR: adds a native-build lane to their CI (matrix job, artifacts). Body: their before/after numbers, one paragraph on what pyscriptc is, link to the compat doc. No hype. Never mark their README or default install path — an additive lane only.
+- **compiles + PR premature** (young compiler, big project) → zip of binary + one-pager, sent via a respectful issue or maintainer email, offered not pushed.
+- **not on GitHub** (GitLab/Bitbucket/email-driven) → zip + one-pager by email; mirror PR etiquette of that platform.
+- **doesn't compile** → internal-only: compat-gap report feeds the pyscriptc roadmap. No contact. Optionally revisit when the blocking fences lift.
+
+Hard rules: no unsolicited PR that does not pass end-to-end. One project, one shot — no re-pitching a maintainer who declined. PRs authored as `espetro` with the session's standard commit identity.
+
+## Queue operations
+
+- `project-queue.json` is the single source of truth: one record per project with scorecard, state (`queued`/`spiking`/`done`/`blocked`/`declined`), artifacts links.
+- Pick strictly top-of-queue by score among `queued`. Re-score quarterly — compiler progress moves compilability scores up over time.
+- Every completed spike updates the queue record with outcome + artifact links.
+
+## Devin operationalization
+
+- Weekly schedule: stage A intake (one short session, appends to queue, posts the delta).
+- Spike sessions: triggered manually or weekly, consume top-of-queue, follow stages C-E, update the queue file.
+- The queue file lives in a sigilco growth repo (to be created) or `espetro/pyscriptc-growth` — decide at first run.
