@@ -1164,7 +1164,7 @@
     },
     {
       "repo": "jdepoix/youtube-transcript-api",
-      "state": "queued",
+      "state": "spiked",
       "score": 35,
       "scorecard": {
         "distribution_pain": 10,
@@ -1194,7 +1194,9 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "compile-success-runtime-fenced",
+      "notes": "spiked: startup-fenced by importlib.resources orphans (certifi); re-queue when resource fidelity lands"
     },
     {
       "repo": "kellyjonbrazil/jc",
