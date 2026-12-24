@@ -37769,7 +37769,7 @@
     },
     {
       "repo": "pre-commit/pre-commit",
-      "state": "queued",
+      "state": "spiked",
       "score": 42,
       "scorecard": {
         "distribution_pain": 10,
@@ -37782,7 +37782,9 @@
         "pushed": "2026-12-22"
       },
       "assessment": "Small core logic, very active maintainer, but runtime function is orchestrating virtualenvs/nodeenvs - heavy subprocess and environment introspection. Medium fit.",
-      "next": "queue"
+      "next": "queue",
+      "outcome": "island-lane-success-relocation-fence",
+      "notes": "spiked: compiles+runs correct; 6.2x smaller, 1.14x faster cold; relocation fence pyscriptc#2508"
     },
     {
       "repo": "timothycrosley/isort",
