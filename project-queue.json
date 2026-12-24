@@ -37757,7 +37757,7 @@
     },
     {
       "repo": "httpie/cli",
-      "state": "queued",
+      "state": "spiked",
       "score": 41,
       "scorecard": {
         "distribution_pain": 15,
@@ -37771,7 +37771,9 @@
         "pushed": "2024-12-17"
       },
       "assessment": "Big reach, but pip-only distribution (no binary pain signal in CI) and dep closure (requests, rich, pygments) carries dynamic surface. Maintainer activity low. Moderate target.",
-      "next": "spike when higher-scoring entries clear"
+      "next": "spike when higher-scoring entries clear",
+      "outcome": "compile-success-runtime-fenced",
+      "notes": "spiked: compiles; runtime-fenced by entry idiom #2509 + package-data resources. Re-queue when payload data fidelity lands"
     },
     {
       "repo": "pre-commit/pre-commit",

@@ -42,6 +42,24 @@
       "example_shapes": [
         "importlib.metadata.version(dist) at runtime - island payload lacks dist-info, binary breaks when relocated away from the source tree (pyscriptc#2508)"
       ]
+    },
+    "entry-idiom-main": {
+      "count": 1,
+      "projects": [
+        "httpie/cli"
+      ],
+      "example_shapes": [
+        "console script package.__main__:main - discovery refuses __main__.py as importable, module silently absent from payload (pyscriptc#2509)"
+      ]
+    },
+    "package-data-resources": {
+      "count": 1,
+      "projects": [
+        "httpie/cli"
+      ],
+      "example_shapes": [
+        "certifi cacert.pem / pygments+rich data files - payload embeds code not data; FileNotFoundError at startup; same family as importlib.metadata-relocation"
+      ]
     }
   },
   "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."
