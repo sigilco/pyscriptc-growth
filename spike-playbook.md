@@ -69,6 +69,15 @@ Decision tree:
 
 Hard rules: no unsolicited PR that does not pass end-to-end. One project, one shot — no re-pitching a maintainer who declined. PRs authored as `espetro` with the session's standard commit identity.
 
+## Queue growth — the queue is living
+
+Spikes discover new candidates; the queue grows as it is consumed, never only shrinks:
+
+- **Dependency promotion**: when a spike's target is blocked or shaped by a dependency (a transitive lib that dominates the fence inventory — e.g. anyio inside hatch/httpx/starlette), that dependency enters the queue as its own entry with a `spawning_project` note. Spiking the dependency often unblocks several dependents at once — dependency entries get a +10 score bonus per dependent already in the queue.
+- **Neighbor discovery**: a target's README/awesome-list references, org siblings, and direct competitors are intake candidates — add with the standard weekly-intake scoring.
+- **Re-entry**: blocked entries re-queue automatically when their blocker closes (compiler fix lands). The queue record carries `blocked_by` for exactly this.
+- De-duplication key is the repo full_name; re-discovery updates facts, never duplicates.
+
 ## Queue operations
 
 - `project-queue.json` is the single source of truth: one record per project with scorecard, state (`queued`/`spiking`/`done`/`blocked`/`declined`), artifacts links.
