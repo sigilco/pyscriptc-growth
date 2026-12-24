@@ -10,7 +10,7 @@
   "projects": [
     {
       "repo": "pypa/hatch",
-      "state": "done",
+      "state": "queued",
       "score": 45,
       "scorecard": {
         "distribution_pain": 20,
@@ -36,10 +36,11 @@
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
       "next": "queued",
-      "outcome": "no-native-compile",
+      "outcome": "partial-respike-needed",
       "artifacts": [
         "spikes/hatch/one-pager.md"
-      ]
+      ],
+      "notes": "first spike found the dep-closure gap (pyscriptc#2504); re-spike with vendored closure + __main__.py program-dir shape"
     },
     {
       "repo": "AmberSahdev/Open-Interface",

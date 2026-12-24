@@ -36,3 +36,7 @@ n/a — no contact (doesn't compile; per the decision tree, silence).
 
 - File/verify: why do declared pure-Python dependencies not become compile-from-source roots in the PEP 723 shape? If a flag or config exists, it must be in the docs' compile path; if not, this is the admission gap to close before the growth loop produces fence data.
 - Once deps compile, re-spike hatch: expected real fences are pluggy's dynamic plugin loading, importlib.metadata entry-point scanning, and rich/click's dynamic surface.
+
+## correction (same session, later)
+
+The first diagnosis was partly wrong invocation, not pure compiler gap. The working multi-module shape is a program directory with `__main__.py` entry compiled with `pyscriptc compile DIR` - verified with a sibling-package probe compiling and running native. What remains true and blocks hatch: (1) third-party dependencies never enter the compile closure from any invocation shape tried, so the closure must be vendored into the program tree by hand; (2) nothing in the CLI or docs points the natural package+entry-point layout toward the working shape - the failure is a silent island demotion. Corrected details in pyscriptc#2504. The hatch re-spike with a vendored closure (hatch + click + pluggy + packaging + pathspec + platformdirs + rich + tomli + ...) is the next cycle's work - big vendoring job, expected real fences: pluggy dynamic loading, importlib.metadata, click/rich dynamic surface.
