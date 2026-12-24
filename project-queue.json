@@ -115,7 +115,7 @@
     },
     {
       "repo": "autopkg/autopkg",
-      "state": "queued",
+      "state": "skip",
       "score": 42,
       "scorecard": {
         "distribution_pain": 20,
@@ -141,11 +141,13 @@
         "license": "Apache-2.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "intake re-score: macOS-only packaging automation - cannot validate end-to-end on linux runners; platform-specific. skip."
     },
     {
       "repo": "airbnb/binaryalert",
-      "state": "queued",
+      "state": "skip",
       "score": 42,
       "scorecard": {
         "distribution_pain": 20,
@@ -170,11 +172,13 @@
         "license": "Apache-2.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "intake re-score: serverless AWS malware detection - boto3/lambda deployment target, not a native-binary shape; huge cloud closure. skip."
     },
     {
       "repo": "Victor-IX/Blender-Launcher-V2",
-      "state": "queued",
+      "state": "skip",
       "score": 41,
       "scorecard": {
         "distribution_pain": 20,
@@ -204,7 +208,9 @@
         "license": "GPL-3.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "intake re-score: PySide6 Qt GUI - native-extension dependency is disqualifier class. skip."
     },
     {
       "repo": "yt-dlp/yt-dlp",
