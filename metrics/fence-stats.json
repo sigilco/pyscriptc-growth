@@ -60,6 +60,15 @@
       "example_shapes": [
         "certifi cacert.pem / pygments+rich data files - payload embeds code not data; FileNotFoundError at startup; same family as importlib.metadata-relocation"
       ]
+    },
+    "compiled-extension-payload": {
+      "count": 1,
+      "projects": [
+        "(probe) numpy-in-island"
+      ],
+      "example_shapes": [
+        "import numpy - compiles, island fails to execute the .so at runtime (pyscriptc#2510); gates numpy/pandas, yarl/multidict, cryptography, Pillow, Qt closures"
+      ]
     }
   },
   "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."

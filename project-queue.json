@@ -243,7 +243,7 @@
     },
     {
       "repo": "sherlock-project/sherlock",
-      "state": "queued",
+      "state": "skip",
       "score": 40,
       "scorecard": {
         "distribution_pain": 10,
@@ -273,7 +273,9 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "intake re-score: import pandas at module top-level of sherlock.py - numpy/pandas hard-required, and pyscriptc#2510 empirically closes the island fallback for compiled extensions. skip until the extension-payload epic lands."
     },
     {
       "repo": "Panniantong/Agent-Reach",
