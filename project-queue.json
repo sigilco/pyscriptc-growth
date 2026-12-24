@@ -1306,7 +1306,7 @@
     },
     {
       "repo": "jrnl-org/jrnl",
-      "state": "queued",
+      "state": "spiked",
       "score": 35,
       "scorecard": {
         "distribution_pain": 10,
@@ -1335,7 +1335,9 @@
         "license": "GPL-3.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "island-lane-success-behavioral",
+      "notes": "spiked: behavioral (writes entries); 7.1x smaller, 1.2x faster; lazy-extension evidence"
     },
     {
       "repo": "jarun/buku",
