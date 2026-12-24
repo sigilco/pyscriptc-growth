@@ -33,6 +33,15 @@
         "pypa/hatch"
       ],
       "notes": "hard error on typevar shapes in async iterator signatures (coro.aiter)"
+    },
+    "importlib.metadata-relocation": {
+      "count": 1,
+      "projects": [
+        "pre-commit/pre-commit"
+      ],
+      "example_shapes": [
+        "importlib.metadata.version(dist) at runtime - island payload lacks dist-info, binary breaks when relocated away from the source tree (pyscriptc#2508)"
+      ]
     }
   },
   "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."
