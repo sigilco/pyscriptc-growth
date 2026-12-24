@@ -10,7 +10,7 @@
   "projects": [
     {
       "repo": "pypa/hatch",
-      "state": "queued",
+      "state": "blocked",
       "score": 45,
       "scorecard": {
         "distribution_pain": 20,
@@ -36,11 +36,11 @@
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
       "next": "queued",
-      "outcome": "partial-respike-needed",
+      "outcome": "blocked-on-compiler",
       "artifacts": [
         "spikes/hatch/one-pager.md"
       ],
-      "notes": "first spike found the dep-closure gap (pyscriptc#2504); re-spike with vendored closure + __main__.py program-dir shape"
+      "notes": "vendored re-spike crashes the compiler on import anyio (pyscriptc#2505); also compiled-extension deps in closure (cffi/cryptography via keyring). Revisit when #2505 closes."
     },
     {
       "repo": "AmberSahdev/Open-Interface",
