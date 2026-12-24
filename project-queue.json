@@ -37831,6 +37831,15 @@
       },
       "assessment": "Dead upstream (>12 months). Disqualified per playbook regardless of stars.",
       "next": "none"
+    },
+    {
+      "name": "agronholm/anyio",
+      "repo": "agronholm/anyio",
+      "state": "queued",
+      "score": 55,
+      "spawning_project": "pypa/hatch",
+      "notes": "dependency-promotion: gates hatch and the async ecosystem through the compiler crash pyscriptc#2505 (KeyError in _task_method); +10 per dependent already queued. Transitive in httpx/starlette/fastapi.",
+      "bonus": 10
     }
   ]
 }
