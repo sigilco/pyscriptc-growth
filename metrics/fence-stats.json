@@ -69,6 +69,15 @@
       "example_shapes": [
         "import numpy - compiles, island fails to execute the .so at runtime (pyscriptc#2510); gates numpy/pandas, yarl/multidict, cryptography, Pillow, Qt closures"
       ]
+    },
+    "PS0001-platform-shim-duplicate": {
+      "count": 1,
+      "projects": [
+        "pypa/pipx"
+      ],
+      "example_shapes": [
+        "if sys.platform == X: def f() / else: from os import f - branch-exclusive definitions read as duplicates (pyscriptc#2511); platformdirs 4.x is nearly ubiquitous"
+      ]
     }
   },
   "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."
