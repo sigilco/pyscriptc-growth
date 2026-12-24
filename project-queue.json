@@ -44,7 +44,7 @@
     },
     {
       "repo": "AmberSahdev/Open-Interface",
-      "state": "queued",
+      "state": "skip",
       "score": 43,
       "scorecard": {
         "distribution_pain": 20,
@@ -74,7 +74,9 @@
         "license": "GPL-3.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "intake re-score: GUI computer-use automation - pyautogui/MouseInfo/moviepy native-extension and platform-GUI deps are disqualifier class; LLM-orchestration app with no compile-shaped hot path. skip."
     },
     {
       "repo": "ossf/cve-bin-tool",
@@ -108,7 +110,8 @@
         "license": "GPL-3.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "intake re-score: aiohttp[speedups] core dep - yarl/multidict/frozenlist are C extensions (technically optional pure-py fallbacks); deep async stdlib hits the PS2002 wall. Marginal - keep queued, expect island-lane outcome."
     },
     {
       "repo": "autopkg/autopkg",
