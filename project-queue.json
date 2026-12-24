@@ -37798,7 +37798,7 @@
     },
     {
       "repo": "timothycrosley/isort",
-      "state": "queued",
+      "state": "spiked",
       "score": 39,
       "scorecard": {
         "distribution_pain": 5,
@@ -37811,7 +37811,9 @@
         "pushed": "2026-12-22"
       },
       "assessment": "Pure-Python parsing and sorting - the closest to subset-shaped of the seeds. No binary distribution today (weak pain signal) but a clean compilability test. Good early spike for the metrics pipeline even if the adoption story is thinner.",
-      "next": "candidate for first pipeline-validation spike"
+      "next": "candidate for first pipeline-validation spike",
+      "outcome": "island-lane-success-behavioral",
+      "notes": "spiked: BYTE-EXACT behavioral validation - binary sorts correctly; 5.7x smaller, 1.54x faster cold; pure-fallback degradation for mypyc core"
     },
     {
       "repo": "psf/black",
