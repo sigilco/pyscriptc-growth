@@ -719,7 +719,7 @@
     },
     {
       "repo": "decalage2/oletools",
-      "state": "queued",
+      "state": "skip",
       "score": 37,
       "scorecard": {
         "distribution_pain": 20,
@@ -749,7 +749,9 @@
         "license": "NOASSERTION"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "scan false-negative: direct deps looked pure but msoffcrypto-tool transits cryptography+cffi hard. Method note: direct-manifest scanning undercounts transitive hard-native; pip-install verification is the ground truth. skip per #2510."
     },
     {
       "repo": "beetbox/beets",
