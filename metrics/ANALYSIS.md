@@ -1,0 +1,94 @@
+# Growth-loop analysis - first cycle (2026-12-24)
+
+Eight applications spiked end-to-end plus one isolated extension probe,
+~30 queue entries re-scored at intake by dependency-manifest scanning.
+This is the synthesis the program exists to produce.
+
+## Headline numbers
+
+**Behavioral validations** (binary does real work, byte-checked or
+output-verified against the pip oracle): isort (byte-exact import
+sorting), jc (correct structured parses), jrnl (writes journal entries,
+interops with pip), anyio (byte-correct task groups/semaphores/cancellation).
+
+**Compile successes with runtime fences**: hatch (island-runs
+`--version`), pre-commit (correct version when adjacent to source tree),
+httpie + youtube-transcript-api (startup-fenced by resource resolution).
+
+**Blocked**: pipx (compile aborts on the platform-shim idiom, #2511).
+
+**ROI distribution across the island-lane wins** (vs pip venvs):
+
+| project | size delta | cold-start delta |
+| --- | --- | --- |
+| hatch | 11.2x smaller | 1.35x faster |
+| pre-commit | 6.2x smaller | 1.14x faster |
+| isort | 5.7x smaller | 1.54x faster |
+| jc | 4.6x smaller | parity (already thin) |
+| jrnl | 7.1x smaller | 1.20x faster |
+| anyio probe | 4.4x smaller | 1.13x faster |
+
+Consistent shape: 4-11x smaller single-file binaries, modestly faster
+cold starts, at roughly 1.2-1.4x RSS cost. The win is packaging and
+distribution, not latency - except where the pip shape carries heavy
+import-time work (isort).
+
+## The blocker taxonomy, by blast radius
+
+1. **Compiled extensions cannot execute even in the island lane
+   (#2510).** ~50% of the queue's top-40 hard-fence here at intake.
+   Critical refinement from the jrnl spike: the boundary is
+   IMPORT-CENTRALITY not presence - lazy extensions (keyring-style
+   crypto) never fire; central ones (numpy compute, duckdb engines,
+   aiohttp transport, image processing) always do. Subclasses:
+   optional-acceleration packages (isort's mypyc core) degrade
+   gracefully to pure-python fallbacks and WORK.
+
+2. **Payload data fidelity (#2508, #2509, resource orphans).** The
+   payload embeds byte-compiled CODE but no packaging artifacts:
+   dist-info metadata (pre-commit breaks when relocated), package
+   `__main__.py` entry modules (the universal console-script idiom),
+   package data files. Root-caused during this cycle: certifi resolves
+   cacert.pem through importlib.resources EAGERLY AT IMPORT TIME, and
+   payload modules carry no filesystem anchor, so the traversal orphans
+   (`importlib/resources/_adapters.py:139`). Sharpened consequence:
+   this is startup-impossible for the ENTIRE requests/httpx ecosystem -
+   the largest application class in the queue. One payload-fidelity
+   epic closes the whole family.
+
+3. **PS0001 platform-shim duplicates (#2511).** Branch-exclusive
+   definitions (`if sys.platform == X: def f` / `else: from os import f`)
+   read as duplicates; the compile aborts even non-strict. platformdirs
+   4.x carries it and is nearly ubiquitous - gates a large fraction of
+   compile attempts outright, hatch escaped only through an older
+   vendored version.
+
+4. **PS2002 closed-table breadth.** The native lane's wall: anyio alone
+   transits a dozen+ unmigrated stdlib modules. This is what stands
+   between the island lane (working today) and native compilation. Not
+   a correctness fence - a coverage program.
+
+5. **PS0001-typevar hard errors** in async iterator signatures. Smaller
+   blast radius but a hard error where a fence should be.
+
+## What works best (so far)
+
+The island lane is a universal pure-python fallback: every pure-python
+closure attempted compiled END-TO-END with zero compiler interaction,
+and four of them validate behaviorally. The recipe is mechanical:
+vendor the closure + dist-info dirs, program-directory shape with
+`__main__.py` entry, `--embed-python host`. The failures are never in
+the compile machinery - they are payload fidelity (artifacts the
+bundle does not carry) or extension execution.
+
+## Recommended post-pause ordering
+
+1. **Payload data fidelity epic** (#2508 + #2509 + resource anchoring):
+   unblocks relocation correctness for everything and startup-success
+   for the entire requests ecosystem. Highest ROI in the program.
+2. **Extension-payload epic** (#2510): unblocks ~50% of the queue at
+   intake. Larger lift, larger payoff.
+3. **#2511 platform-shim**: small fix, broad compile-unblock.
+4. Then the breadth program (PS2002 stdlib migration) starts paying:
+   with applications RUNNING correctly through the island, native-lane
+   migration becomes measurable per-module instead of theoretical.

@@ -1411,7 +1411,7 @@
     },
     {
       "repo": "tconbeer/harlequin",
-      "state": "queued",
+      "state": "skip",
       "score": 35,
       "scorecard": {
         "distribution_pain": 10,
@@ -1441,7 +1441,9 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "intake re-score: duckdb+pyarrow+tree-sitter+msgspec+fastdatatable are CENTRAL compiled extensions (the database engine and syntax highlighters themselves), not lazy - #2510 hard-fence. The entire textual-TUI class is extension-gated until the epic lands. skip."
     },
     {
       "repo": "Q00/ouroboros",
