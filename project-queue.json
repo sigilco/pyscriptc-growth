@@ -1196,7 +1196,7 @@
     },
     {
       "repo": "kellyjonbrazil/jc",
-      "state": "queued",
+      "state": "spiked",
       "score": 35,
       "scorecard": {
         "distribution_pain": 10,
@@ -1226,7 +1226,9 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "island-lane-success-behavioral",
+      "notes": "spiked: behavioral correct; 4.6x smaller, cold parity"
     },
     {
       "repo": "51bodila/all-uncensored-ai",
