@@ -44,3 +44,45 @@ The first diagnosis was partly wrong invocation, not pure compiler gap. The work
 ## vendored re-spike (same day, second round)
 
 Vendored the full pip closure (41 pure-python wheels unpacked beside `__main__.py`; cffi/cryptography/backports_zstd are compiled extensions in the transitive closure through keyring - themselves a disqualifying-class finding for full-native). The compile never reaches fence inventory: the compiler hard-crashes `KeyError: 'elem'` in `restlower/_asyncio.py` `_task_method` on `import anyio` alone (minimal repro confirmed). Filed as pyscriptc#2505. Until the crash-class issue closes, hatch - and everything async-ecosystem - is blocked before measurement. Spike state: blocked-on-compiler.
+
+## Round 3: the closure compiles end-to-end (2026-12-24, post-#2505-fix)
+
+With the nominal-Task crash fixed (pyscriptc#2507), the vendored closure
+compiles end-to-end and RUNS:
+
+| metric | pip baseline | pyscriptc island lane | delta |
+| --- | --- | --- | --- |
+| install size | 112 MB venv | 10.0 MB binary | 11x smaller |
+| cold start (`hatch --version`) | 92.6 ms | 68.5 ms | 1.35x faster |
+| RSS peak | 20 MB | 29.2 MB | 1.5x worse |
+
+Honest reading: the entry module island-routes (moduleTopLevel: island,
+one top-level fence), so execution is the embedded-CPython lane rather
+than native compilation. The win so far is packaging and startup, not
+native execution. The fence inventory below names what blocks the native
+lane - it is the roadmap input this program exists to collect.
+
+### Fence inventory (compile of the full vendored closure)
+
+**Probe: `import anyio` alone (the dependency of record), `--strict --warn all`:**
+
+| fence | count class | examples |
+| --- | --- | --- |
+| PS2002 module coverage (dominant) | dozens of modules | `array`, `ast`, `codecs`, `concurrent.futures`, `contextvars`, `ipaddress`, `idna`, `asyncio.base_events` - stdlib modules outside the closed import table island-route wholesale |
+| PS0001 typevar shapes | hard error | `coro.aiter.typevar.fields[2].type: unknown type kind 'typevar'` - generics in async iterator signatures are a compiler-hard-error class, not a fence |
+
+Reading: the binding constraint for the async ecosystem is not exotic
+constructs - it is the breadth of the closed import table. Every stdlib
+module a program transits that the compiler has not migrated pulls the
+dependent into the island lane wholesale. anyio alone transits a dozen+
+unmigrated stdlib modules. Note also the pytest leak: anyio eagerly
+imports its pytest-plugin modules (`_pytest.fixtures` et al), so even
+test-free consumers pay that closure.
+
+**Tooling gap found**: the compile report covers only the entry module
+(`planeMap` per `__main__`); there is no aggregate per-module fence
+census across the closure, and with `--warn all` the island demotions
+do not name WHICH construct inside each module fenced. The inventory
+above comes from `--strict` refusals, not from a census artifact.
+Filed as part of pyscriptc#2504's measurement surface.
+

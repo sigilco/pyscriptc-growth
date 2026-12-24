@@ -19,6 +19,20 @@
       "example_shapes": [
         "import anyio -> KeyError: 'elem' in restlower/_asyncio.py _task_method (pyscriptc#2505) - crash-class, blocks before fence inventory"
       ]
+    },
+    "PS2002-module-coverage": {
+      "count": 1,
+      "projects": [
+        "pypa/hatch"
+      ],
+      "notes": "dominant fence: stdlib modules outside the closed import table island-route wholesale; anyio alone transits a dozen+"
+    },
+    "PS0001-typevar": {
+      "count": 1,
+      "projects": [
+        "pypa/hatch"
+      ],
+      "notes": "hard error on typevar shapes in async iterator signatures (coro.aiter)"
     }
   },
   "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."

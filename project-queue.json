@@ -10,7 +10,7 @@
   "projects": [
     {
       "repo": "pypa/hatch",
-      "state": "blocked",
+      "state": "spiked",
       "score": 45,
       "scorecard": {
         "distribution_pain": 20,
@@ -36,11 +36,11 @@
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
       "next": "queued",
-      "outcome": "blocked-on-compiler",
+      "outcome": "island-lane-success",
       "artifacts": [
         "spikes/hatch/one-pager.md"
       ],
-      "notes": "vendored re-spike crashes the compiler on import anyio (pyscriptc#2505); also compiled-extension deps in closure (cffi/cryptography via keyring). Revisit when #2505 closes."
+      "notes": "vendored re-spike crashes the compiler on import anyio (pyscriptc#2505); also compiled-extension deps in closure (cffi/cryptography via keyring). Revisit when #2505 closes. | round3: closure compiles post-#2505-fix; island lane; native blocked by PS2002 module coverage breadth + PS0001 typevar. Re-queue when stdlib table breadth improves."
     },
     {
       "repo": "AmberSahdev/Open-Interface",
