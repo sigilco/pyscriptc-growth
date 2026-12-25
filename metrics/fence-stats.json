@@ -1,165 +1,19 @@
 {
-  "version": 1,
-  "updated": "2026-12-24",
-  "fences": {
-    "PS2002": {
-      "count": 1,
-      "projects": [
-        "pypa/hatch"
-      ],
-      "example_shapes": [
-        "<dep-module> is not in the closed import table; routes to island lane - hit wholesale for every third-party dep incl. tomli control; blocks all compile-from-source in the PEP723 shape"
-      ]
-    },
-    "CRASH-compiler": {
-      "count": 1,
-      "projects": [
-        "pypa/hatch"
-      ],
-      "example_shapes": [
-        "import anyio -> KeyError: 'elem' in restlower/_asyncio.py _task_method (pyscriptc#2505) - crash-class, blocks before fence inventory"
-      ]
-    },
-    "PS2002-module-coverage": {
-      "count": 1,
-      "projects": [
-        "pypa/hatch"
-      ],
-      "notes": "dominant fence: stdlib modules outside the closed import table island-route wholesale; anyio alone transits a dozen+"
-    },
-    "PS0001-typevar": {
-      "count": 3,
-      "projects": [
-        "pypa/hatch",
-        "Textualize/rich-cli",
-        "sloria/doitlive"
-      ],
-      "example_shapes": [
-        "__init__.final.returnType: unknown type kind 'typevar' - single occurrence aborts the whole compile (rich-cli closure)",
-        "coro.aiter.typevar.fields[2].type - async-iterator typevar leak (doitlive closure)"
-      ]
-    },
-    "importlib.metadata-relocation": {
-      "count": 1,
-      "projects": [
-        "pre-commit/pre-commit"
-      ],
-      "example_shapes": [
-        "importlib.metadata.version(dist) at runtime - island payload lacks dist-info, binary breaks when relocated away from the source tree (pyscriptc#2508)"
-      ]
-    },
-    "entry-idiom-main": {
-      "count": 1,
-      "projects": [
-        "httpie/cli"
-      ],
-      "example_shapes": [
-        "console script package.__main__:main - discovery refuses __main__.py as importable, module silently absent from payload (pyscriptc#2509)"
-      ]
-    },
-    "package-data-resources": {
-      "count": 3,
-      "projects": [
-        "httpie/cli",
-        "jdepoix/youtube-transcript-api",
-        "deadc0de6/dotdrop"
-      ],
-      "example_shapes": [
-        "certifi cacert.pem / pygments+rich data files - payload embeds code not data; FileNotFoundError at startup; same family as importlib.metadata-relocation",
-        "dotdrop reads its startup banner from package data - even pure-logic commands die at startup; application-owned data shape distinct from certifi transitive shape",
-        "virtualenv seed wheels (tox/pipx/hatch/pre-commit/poetry env creation - core workflow impossible in island, wheels present in vtree but anchorless)"
-      ],
-      "root_cause": "importlib/resources/_adapters.py:139 Can't open orphan path - payload modules lack filesystem anchors; certifi resolves cacert.pem eagerly at import time, making the fence startup-impossible for the whole requests/httpx ecosystem",
-      "note": "Environment-management tool class fully gated: virtualenv reads seed wheels via importlib.resources."
-    },
-    "compiled-extension-payload": {
-      "count": 1,
-      "projects": [
-        "(probe) numpy-in-island"
-      ],
-      "example_shapes": [
-        "import numpy - compiles, island fails to execute the .so at runtime (pyscriptc#2510); gates numpy/pandas, yarl/multidict, cryptography, Pillow, Qt closures"
-      ]
-    },
-    "PS0001-platform-shim-duplicate": {
-      "count": 1,
-      "projects": [
-        "pypa/pipx"
-      ],
-      "example_shapes": [
-        "if sys.platform == X: def f() / else: from os import f - branch-exclusive definitions read as duplicates (pyscriptc#2511); platformdirs 4.x is nearly ubiquitous"
-      ]
-    },
-    "argv0-artifact": {
-      "count": 1,
-      "projects": [
-        "jtesta/ssh-audit"
-      ],
-      "example_shapes": [
-        "sys.argv[0] seeds from the program-directory name, not the invoked binary name - argparse usage lines print the wrong prog name; multicall-dispatch binaries would misbehave semantically"
-      ]
-    },
-    "PS2002-typing-cast-value": {
-      "count": 1,
-      "projects": [
-        "pypa/pipx"
-      ],
-      "example_shapes": [
-        "t.cast(t.Callable[[], str], x) in click/_termui_impl.py - typing.cast in value position fences; runtime-semantically an identity, pervasive in typed codebases; zero-cost-erasure candidate"
-      ]
-    },
-    "PS3099-class-decorator-erasure": {
-      "count": 1,
-      "projects": [
-        "pypa/pipx"
-      ],
-      "example_shapes": [
-        "packaging metadata classes: 'the class decorator is erased: the class lowers undecorated' - warning-class note; behavioral fidelity risk when decorators carry semantics"
-      ]
-    },
-    "multiprocessing-reexec": {
-      "count": 1,
-      "projects": [
-        "tqdm/tqdm"
-      ],
-      "example_shapes": [
-        "binary re-execs itself as -c resource_tracker spawn and hangs; freeze-support interception missing; island-wide runtime fence (pyscriptc#2515)"
-      ]
-    },
-    "PS1001-needs-annotation": {
-      "count": 1,
-      "projects": [
-        "jkwill87/mnamer"
-      ],
-      "example_shapes": [
-        "dateutil/rrule.py unannotated params - the legacy-code complement of the typevar leak; brackets the ecosystem: typed-modern gated by #2514, untyped-legacy gated by PS1001"
-      ]
-    },
-    "PS0001-span-synthesis": {
-      "count": 3,
-      "projects": [
-        "PyCQA/bandit",
-        "probe-textual",
-        "pndurette/gTTS"
-      ],
-      "example_shapes": [
-        "pygments.lexer init-body call args missing spans (closure-dependent, isolated compile succeeds)",
-        "rich._cell_widths same shape - cross-module synthesis drops spans (pyscriptc#2516)"
-      ]
-    },
-    "PS-census-secondary": {
-      "count": 1,
-      "projects": [
-        "pypa/pipx"
-      ],
-      "example_shapes": [
-        "PS1003 island cannot marshal TextIO - island marshalling limits",
-        "PS1106 AnyStr annotation not lowered; PS1103 generic annotations (frozenset[Path]) not lowered",
-        "PS1206 with-as not lowered",
-        "PS2001 isinstance type not in lowered subset; PS2003 multi-arg exceptions not lowered",
-        "PS2007 is the plane-assignment note class (2038 of 2258 pipx notes) - census noise not fence signal"
-      ]
-    }
-  },
-  "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."
+ "queue_states": {
+  "spiked": 62,
+  "skip": 1197,
+  "watch": 1,
+  "blocked": 3,
+  "queued": 1
+ },
+ "skip_fences": {
+  "not-python-cli": 396,
+  "extensions": 45,
+  "service-gated": 6,
+  "oracle-impossible": 2,
+  "interactive-only": 2,
+  "environment-gated": 1,
+  "validation-gated": 1
+ },
+ "updated": "2026-12-25"
 }
