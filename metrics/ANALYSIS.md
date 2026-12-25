@@ -379,3 +379,31 @@ the composite effect: closures previously censused as fenced at three independen
 the payload-fidelity epic's hardest documented wall - environment-management tools seeding venvs from sys.executable - is closed at the runtime layer by the emulation chain (#2521, three commits: -m/-c intercept, syntax-guard upgrade, interpreter-flag scanning). evidence chain in one afternoon: pip-audit byte-exact audits; tox full venv-create+command workflow identical to oracle at 2x wall speed; hatch env creation reaches seeding machinery (blocked only by the orthogonal .py-as-data gap, worked around by manual staging top-up). the class-wide conversion test list is now per-project verification rather than design work: pipx/poetry-envs/pdm/nox.
 
 what remains genuinely open in the family: (1) venv python invoked with a script PATH falls through to the application (console-script shebangs hit this - the general fix is argv[1]-is-a-.py-file routing, same emulation family, not yet implemented); (2) multiprocessing re-exec needs fresh-process semantics in-process exec cannot give; (3) the .py-as-data staging gap (activate_this.py templates) needs the divergence-46 design reversal or vendor top-up; (4) pybuilder-style base-executable leakage bypasses sys.executable entirely. none of these gate the -c/-m-driven seeding and probing paths that dominate the class.
+
+
+## The interpreter-emulation arc (2026-12-25) — the env-management class closes
+
+PR #2521's frozen-interpreter emulation converted the entire env-management tool class in one day:
+hatch (round 3), pipx (round 2), tox (round 5) all run their core workflows end-to-end as
+single-file compiled binaries. The emulation surface, each piece root-caused from a real probe:
+
+| shape | who needs it | mechanism |
+| --- | --- | --- |
+| `-m module` | pip-audit's `pip --version`, virtualenv seeding | payload-index lookup, runpy, `_main_impl` route-around |
+| `-c script` | virtualenv/pybuilder introspection one-liners | python-syntax guard, in-process exec |
+| `-W ignore -` stdin scripts | hatch's environment probes | flag scanning, stdin exec, bare `-` falls through |
+| `<script>.py` re-exec | pip's build subprocesses (`__pip-runner__.py`) | scoped to payload tree, degrades through module mapping |
+| venv prefix rebasing | pip installs into venvs | /proc/self/cmdline survives argv rewrite (linux-only) |
+
+Two structural lessons:
+
+1. **The island shim is mandatory for pip-vendoring closures.** pipx4 vs pipx5: identical vtree,
+   identical compiler — without the tokenize preamble the entry goes native-eligible, deep
+   analysis reaches pip's vendored `metadata/_json` and crashes lowering (#2516 span family).
+   With the shim the same closure compiles clean.
+2. **False-positive scoping is the design constraint.** Every emulation shape is gated so
+   application arguments can never collide: scripts must live inside the payload tree, `-`
+   must follow consumed interpreter flags, `-c` bodies must parse as python.
+
+Platform note: prefix rebasing is linux-only (/proc); the cross-platform answer is argv[0]
+capture in the C boot layer — follow-up design work, not a correctness gap on linux.
