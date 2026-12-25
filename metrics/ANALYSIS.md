@@ -307,3 +307,24 @@ the spike corpus behavioral validations stand as computation-semantics evidence 
 | PyCQA/flake8 | 3.4 | Nonex smaller | - | - | -x |
 
 19 behavioral passes. size wins unconditional 4.4-25.5x; cold wins track closure import weight, parity at worst; the island lane carries every workload shape tested - CLI plumbing, subprocess orchestration, async, static analysis, code transformation, dynamic introspection, eval-driven dispatch.
+
+
+## the resource-reader conversion wave (2026-12-25 night)
+
+PR #2520 merged (v0.14.0): 14 lines in the payload loader (`get_resource_reader` answering `FileReader` over the staged tree). the conversion evidence within hours of landing:
+
+| project | pre-fix verdict | post-fix verdict | evidence |
+| --- | --- | --- | --- |
+| mnamer | runtime-fenced (startup) | behavioral pass | rename pipeline byte-exact incl ANSI, exit codes |
+| gTTS | runtime-fenced (startup) | behavioral pass | generated mp3 byte-identical (19008 bytes) |
+| tox | resource-walled (venv creation) | venv creation works end-to-end | remaining wall is frozen-sys.executable seeding, a different fence |
+
+the original analysis's sharpest claim is confirmed: certifi-style eager resource resolution was the startup wall for the requests/httpx ecosystem, and closing it converts applications wholesale. httpie/youtube-transcript-api/dotdrop/ggshield conversions in flight at time of writing.
+
+## new intake finding: pydantic-core is the modern extension gate
+
+getsploit intake probe: pydantic_core (rust) loads on the `--help` path - startup-central, no pure fallback in pydantic v2. alongside cryptography this is the dominant extension-gate shape for post-2023 CLIs, because pydantic v2 is ubiquitous in modern python tooling. the unrealized prize quantified on getsploit: pip cold start 1040ms - the heaviest measured in the program.
+
+## methodology: isolated-home comparison for stateful tools
+
+fuck-data-brokers exposed a confound: tools keeping state in the user home share it between the oracle and binary runs, so run order leaks into output diffs. harness rule: stateful tools must be compared with isolated HOME directories.
