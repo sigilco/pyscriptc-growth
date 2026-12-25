@@ -39959,5 +39959,127 @@
    "wave": 8,
    "notes": "ansi shim; pure, windows-central"
   }
+ ],
+ "items": [
+  {
+   "repo": "ansible/ansible",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "re-spike: ansiballz .py-as-data wall closed by #2531 once merged"
+  },
+  {
+   "repo": "fastapi/fastapi",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "neighbor of starlette conversion; 80k+ flagship web class"
+  },
+  {
+   "repo": "Textualize/textual",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "rich neighbor; TUI class probe"
+  },
+  {
+   "repo": "pypa/pip-tools",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "re-spike: resolution output corruption was pre-emulation-arc evidence"
+  },
+  {
+   "repo": "tox-dev/pipdeptree",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "re-spike: tree-walk island-inspection artifact"
+  },
+  {
+   "repo": "pypa/build",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "re-spike: backend-subprocess chain, hardest env workflow"
+  },
+  {
+   "repo": "python-poetry/poetry",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "re-spike: second shim-counterexample, post-#2521/2525/2531"
+  },
+  {
+   "repo": "HypothesisWorks/hypothesis",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "pytest neighbor; testing class"
+  },
+  {
+   "repo": "joke2k/faker",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "fixture-generation class; pure python"
+  },
+  {
+   "repo": "fabric/fabric",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "invoke neighbor; ssh class probe"
+  },
+  {
+   "repo": "docker/docker-py",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "docker sdk; api-client class"
+  },
+  {
+   "repo": "pypa/setuptools-scm",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "build-infra neighbor of hatch/pipx conversions"
+  },
+  {
+   "repo": "pytest-dev/pytest-xdist",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "pytest plugin ecosystem probe"
+  },
+  {
+   "repo": "pallets/click",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "verify - likely already in closures as dependency"
+  },
+  {
+   "repo": "pallets/werkzeug",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 9,
+   "notes": "flask dep - verify standalone depth"
+  }
  ]
 }
