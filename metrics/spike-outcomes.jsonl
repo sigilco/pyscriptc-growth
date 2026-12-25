@@ -89,3 +89,4 @@
 {"project": "socialscan", "verdict": "cli-surface-pass", "ts": "2026-12-25T07:58:47Z", "notes": "live async workflow diverges rc141 SIGPIPE mid-batch; first async-divergence instance"}
 {"project": "yt-dlp", "verdict": "behavioral-pass", "ts": "2026-12-25T08:11:34Z", "notes": "live extraction byte-exact incl warning+error paths; 1.22x cold; the marquee conversion"}
 {"project": "bilix", "verdict": "behavioral-pass", "ts": "2026-12-25T08:14:28Z", "notes": "help byte-exact; 5.6x smaller; cold parity"}
+{"project": "litecli", "verdict": "behavioral-pass", "ts": "2026-12-25T08:18:36Z", "notes": "query execution byte-exact; filed #2524 .__init__ finder artifact"}

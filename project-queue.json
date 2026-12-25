@@ -39560,8 +39560,9 @@
   },
   {
    "repo": "dbcli/litecli",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "spiked",
+   "source": "neighbor-wave-2",
+   "verdict": "behavioral-pass: query byte-exact"
   },
   {
    "repo": "dbcli/pgcli",
