@@ -39734,6 +39734,30 @@
    "why": "the automation flagship - largest pure closure in the ecosystem",
    "wave": 4,
    "verdict": "fences: ansiballz .py-as-data central"
+  },
+  {
+   "repo": "cookiecutter/cookiecutter",
+   "name": "cookiecutter",
+   "state": "queued",
+   "stars": 25201,
+   "why": "project templating - pure closure, jinja2",
+   "wave": 5
+  },
+  {
+   "repo": "django/django",
+   "name": "django",
+   "state": "queued",
+   "stars": 90270,
+   "why": "the web framework flagship - django-admin + dev server, heavy pure closure",
+   "wave": 5
+  },
+  {
+   "repo": "pallets/flask",
+   "name": "flask",
+   "state": "queued",
+   "stars": 73680,
+   "why": "web framework - flask cli + dev server",
+   "wave": 5
   }
  ]
 }
