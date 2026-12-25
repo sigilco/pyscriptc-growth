@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-25T11:04:51.032925Z",
+ "updated": "2026-12-25T11:36:08.844445+00:00",
  "notes": [
   "1200+ candidates from GitHub topic/code discovery (see growth-plan.md discovery section).",
   "Scores are provisional: distribution-pain and compilability in bulk entries are heuristic proxies; stage-B spike intake measures ground truth (typed density, dynamic features, dependency closure).",
@@ -39918,6 +39918,46 @@
    },
    "wave": 7,
    "notes": "templating; pure"
+  },
+  {
+   "repo": "Textualize/rich",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 55000
+   },
+   "wave": 8,
+   "notes": "terminal rendering; pure, byte-exact validation trivial"
+  },
+  {
+   "repo": "python-attrs/attrs",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 5800
+   },
+   "wave": 8,
+   "notes": "class boilerplate; pure"
+  },
+  {
+   "repo": "marshmallow-code/marshmallow",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 7300
+   },
+   "wave": 8,
+   "notes": "serialization; pure"
+  },
+  {
+   "repo": "tartley/colorama",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 3400
+   },
+   "wave": 8,
+   "notes": "ansi shim; pure, windows-central"
   }
  ]
 }
