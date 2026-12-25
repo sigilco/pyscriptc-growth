@@ -13029,7 +13029,7 @@
   },
   {
    "repo": "kblin/ncbi-genome-download",
-   "state": "queued",
+   "state": "spiked",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
