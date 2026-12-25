@@ -202,3 +202,7 @@ Gotchas, all empirical:
   binary version, not per launch. Verified by strace.
 - the onefile carries a fixed ~14MB embedded-interpreter+stdlib cost after stripping: size-negative
   for ultra-light closures, amortized for real applications.
+
+## Vendor pattern 10: the virtualenv python-discovery probe's tkinter detection
+
+`python_discovery/_py_info_collect.py` (virtualenv's interpreter-probe script, vendored by tox/hatch/pipenv-class closures) detect-imports `tkinter`/`_tkinter` inside try/except guards to report tk availability. The compile's static scan sees the imports and refuses under the `safe` stdlib trim (PS4301), which excludes tkinter unconditionally. The probe is dead code in the island lane in practice — but compile-time doesn't know that. Vendor fix: sed the guarded import lines to `raise ImportError` — the probe's except path then reports tk as unavailable, which is the honest answer inside an island binary anyway. Compile-side answer (tracked upstream): try/except-ImportError-guarded stdlib imports should tolerate trim absence.
