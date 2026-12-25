@@ -107,3 +107,7 @@ if _tokens < 0:
 ```
 
 proven on pipx: four refusal compiles flipped to emission, binary correct. applies to every blocked-on-compiler spike whose report shows plane=island across the notes. compile time also collapses (no deep analysis) - awscli-class closures should drop from ~23min toward the small-closure regime. when this shim works, record it in the one-pager: it is the single most important ROI datum for the plane-boundary question.
+
+## staging completeness check (2026-12-25, from #2519)
+
+before trusting any behavioral measurement, verify the staging copy completed: compare `find pyscriptc-data/vtree -type f | wc -l` against the vtree. the compile can report success with the staging stalled (#2519). if incomplete, copy the vtree over the staging tree manually and note it in the one-pager.

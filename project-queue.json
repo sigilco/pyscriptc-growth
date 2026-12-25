@@ -38244,9 +38244,9 @@
     },
     {
       "repo": "pylint-dev/pylint",
-      "state": "queued",
+      "state": "spiked",
       "source": "neighbor-discovery",
-      "notes": "tier-1 marquee target added post-funnel-inversion"
+      "notes": "island success post-shim; byte-exact lint output; surfaced staging-stall #2519"
     },
     {
       "repo": "PyCQA/flake8",
