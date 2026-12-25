@@ -56,7 +56,8 @@
   "the mixed-plane seam (#2536) was statistically dominant pre-force-island: most vendored closures hit it",
   "force-island moots the compile-native fidelity family entirely - island carries exact semantics",
   "host-scan artifacts (#2527) are the top remaining friction: whack-a-mole excludes on nearly every compile",
-  "benchmark build reality 2026-12-25: the exclude list for a clean compile is now hypothesis+mypy+ziglang+pyrefly+charset-normalizer - 5 deep whack-a-mole. the compiler-own-toolchain staging (ziglang/pyrefly INSIDE payloads) is the most embarrassing artifact family. #2527 evidence."
+  "benchmark build reality 2026-12-25: the exclude list for a clean compile is now hypothesis+mypy+ziglang+pyrefly+charset-normalizer - 5 deep whack-a-mole. the compiler-own-toolchain staging (ziglang/pyrefly INSIDE payloads) is the most embarrassing artifact family. #2527 evidence.",
+  "CRITICAL host-scan escalation: scan-junk is not just bloat - vendored requests inside the yt-dlp payload EXECUTES and emits RequestsDependencyWarning on stderr. the scan corrupts runtime behavior, not only size. #2527 severity raised: this is a byte-fidelity hazard."
  ],
  "ps_code_projects": {
   "PS0001": [
