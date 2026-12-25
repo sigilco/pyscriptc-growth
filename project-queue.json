@@ -39657,6 +39657,31 @@
    "state": "skip",
    "source": "neighbor-wave-2",
    "verdict": "intake-scan: kubernetes client, pyyaml ok but cryptography via urllib3? needs scan"
+  },
+  {
+   "repo": "tox-dev/pipdeptree",
+   "state": "queued",
+   "source": "wave-3-verified"
+  },
+  {
+   "repo": "jazzband/pip-tools",
+   "state": "queued",
+   "source": "wave-3-verified"
+  },
+  {
+   "repo": "copier-org/copier",
+   "state": "queued",
+   "source": "wave-3-verified"
+  },
+  {
+   "repo": "commitizen-tools/commitizen",
+   "state": "queued",
+   "source": "wave-3-verified"
+  },
+  {
+   "repo": "pypa/build",
+   "state": "queued",
+   "source": "wave-3-verified"
   }
  ]
 }
