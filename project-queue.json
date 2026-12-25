@@ -39568,8 +39568,9 @@
   },
   {
    "repo": "dbcli/pgcli",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "spiked",
+   "source": "neighbor-wave-2",
+   "verdict": "behavioral-pass: cli-surface byte-exact; 5x smaller"
   },
   {
    "repo": "dbcli/mycli",
