@@ -215,7 +215,7 @@
   },
   {
    "repo": "yt-dlp/yt-dlp",
-   "state": "queued",
+   "state": "spiked",
    "score": 40,
    "scorecard": {
     "distribution_pain": 30,
@@ -240,7 +240,8 @@
     "license": "Unlicense"
    },
    "assessment": "Maximum distribution-pain proof: ships PyInstaller binaries every release. Compilability is the blocker: extractor plugin system is dynamic loading by design (lazy extractors, importlib machinery). Realistic path: not the whole tool - possibly a subset-shaped auxiliary utility. Revisit when plugin-boundary admission story exists.",
-   "next": "watch: re-score at v0.15"
+   "next": "watch: re-score at v0.15",
+   "verdict": "behavioral-pass: live extraction byte-exact; 1.22x cold win"
   },
   {
    "repo": "sherlock-project/sherlock",

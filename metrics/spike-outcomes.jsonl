@@ -87,3 +87,4 @@
 {"project": "s4cmd", "verdict": "cli-surface-pass", "ts": "2026-12-25T07:57:14Z", "notes": "help byte-exact modulo #2512 argv0 artifact; core needs AWS creds"}
 {"project": "pdfsyntax", "verdict": "behavioral-pass", "ts": "2026-12-25T07:58:19Z", "notes": "byte-exact overview+hexdump; zero-dep closure; traceback-truncation artifact on crash paths"}
 {"project": "socialscan", "verdict": "cli-surface-pass", "ts": "2026-12-25T07:58:47Z", "notes": "live async workflow diverges rc141 SIGPIPE mid-batch; first async-divergence instance"}
+{"project": "yt-dlp", "verdict": "behavioral-pass", "ts": "2026-12-25T08:11:34Z", "notes": "live extraction byte-exact incl warning+error paths; 1.22x cold; the marquee conversion"}
