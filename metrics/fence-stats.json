@@ -28,11 +28,14 @@
       "notes": "dominant fence: stdlib modules outside the closed import table island-route wholesale; anyio alone transits a dozen+"
     },
     "PS0001-typevar": {
-      "count": 1,
+      "count": 2,
       "projects": [
-        "pypa/hatch"
+        "pypa/hatch",
+        "Textualize/rich-cli"
       ],
-      "notes": "hard error on typevar shapes in async iterator signatures (coro.aiter)"
+      "example_shapes": [
+        "__init__.final.returnType: unknown type kind 'typevar' - single occurrence aborts the whole compile (rich-cli closure)"
+      ]
     },
     "importlib.metadata-relocation": {
       "count": 1,
