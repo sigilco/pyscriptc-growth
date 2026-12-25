@@ -24152,7 +24152,7 @@
   },
   {
    "repo": "qusong0627/QuantMind",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24177,7 +24177,8 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: bcrypt,cryptography,duckdb,numpy,pandas,psycopg,psycopg2,pya) - #2510 import-central census"
   },
   {
    "repo": "benavlabs/FastAPI-boilerplate",
@@ -24251,7 +24252,7 @@
   },
   {
    "repo": "fabston/TradingView-Webhook-Bot",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24281,7 +24282,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: markupsafe,regex) - #2510 import-central census"
   },
   {
    "repo": "Rhizome-Conifer/conifer",
@@ -24379,7 +24381,7 @@
   },
   {
    "repo": "PacktPublishing/LLM-Engineers-Handbook",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24406,7 +24408,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: numpy,torch) - #2510 import-central census"
   },
   {
    "repo": "aws-samples/serverless-patterns",
@@ -24435,7 +24438,7 @@
   },
   {
    "repo": "aws/sagemaker-training-toolkit",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24460,11 +24463,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: numpy,protobuf,scipy) - #2510 import-central census"
   },
   {
    "repo": "seratch/ChatGPT-in-Slack",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24494,11 +24498,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pillow) - #2510 import-central census"
   },
   {
    "repo": "awslabs/aws-config-rdk",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24521,7 +24526,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: cryptography,pyyaml) - #2510 import-central census"
   },
   {
    "repo": "ansible-collections/amazon.aws",
@@ -24716,7 +24722,7 @@
   },
   {
    "repo": "alerta/alerta",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24739,11 +24745,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: bcrypt,cryptography,psycopg,psycopg2,pyyaml) - #2510 import-central census"
   },
   {
    "repo": "mwarkentin/django-watchman",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24770,7 +24777,8 @@
     "license": "BSD-3-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: mysqlclient) - #2510 import-central census"
   },
   {
    "repo": "jasonacox/Powerwall-Dashboard",
@@ -25012,7 +25020,7 @@
   },
   {
    "repo": "tradingeconomics/tradingeconomics-python",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 10,
@@ -25042,11 +25050,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pandas) - #2510 import-central census"
   },
   {
    "repo": "frenck/python-adguardhome",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 10,
@@ -25069,7 +25078,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: orjson) - #2510 import-central census"
   },
   {
    "repo": "hedgertronic/whoop",
@@ -25137,7 +25147,7 @@
   },
   {
    "repo": "davekilleen/Dex",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -25163,11 +25173,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pyyaml) - #2510 import-central census"
   },
   {
    "repo": "pypiserver/pypiserver",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -25190,7 +25201,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: bcrypt) - #2510 import-central census"
   },
   {
    "repo": "jackson-cmd/zeus-options-terminal",
@@ -25458,7 +25470,7 @@
   },
   {
    "repo": "csv2db/csv2db",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -25488,7 +25500,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: psycopg) - #2510 import-central census"
   },
   {
    "repo": "btschwertfeger/python-kraken-sdk",
@@ -25527,7 +25540,7 @@
   },
   {
    "repo": "Azure/azure-iot-cli-extension",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -25557,7 +25570,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pyyaml) - #2510 import-central census"
   },
   {
    "repo": "pylipp/financeager",
@@ -25660,7 +25674,7 @@
   },
   {
    "repo": "fabriziosalmi/lws",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -25690,7 +25704,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pyyaml) - #2510 import-central census"
   },
   {
    "repo": "mcrute/pydora",
@@ -25925,7 +25940,7 @@
   },
   {
    "repo": "dhondta/zotero-cli",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -25951,11 +25966,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: numpy) - #2510 import-central census"
   },
   {
    "repo": "RPxGoon/3TH1C4L-MultiTool",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -25985,7 +26001,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pillow) - #2510 import-central census"
   },
   {
    "repo": "andrianllmm/renux",
@@ -26051,7 +26068,7 @@
   },
   {
    "repo": "NatLee/blur-generator",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -26081,7 +26098,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: numpy,opencv) - #2510 import-central census"
   },
   {
    "repo": "Zacharia2/SuperMemo-Toolkit",
@@ -26175,7 +26193,7 @@
   },
   {
    "repo": "Quenary/tugtainer",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26205,11 +26223,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: bcrypt,watchfiles) - #2510 import-central census"
   },
   {
    "repo": "Sceptre/sceptre",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26234,11 +26253,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pyyaml) - #2510 import-central census"
   },
   {
    "repo": "DataDog/dd-agent",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26264,7 +26284,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: numpy,pywin32,pyyaml) - #2510 import-central census"
   },
   {
    "repo": "derisk-ai/OpenDerisk",
@@ -26301,7 +26322,7 @@
   },
   {
    "repo": "ossillate-inc/packj",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26331,7 +26352,8 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: protobuf,python-magi,pyyaml) - #2510 import-central census"
   },
   {
    "repo": "microsoft/azure-devops-python-api",
@@ -26469,7 +26491,7 @@
   },
   {
    "repo": "hequan2017/chain",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26499,7 +26521,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: mysqlclient,pillow) - #2510 import-central census"
   },
   {
    "repo": "dsgnr/portchecker.io",
@@ -26570,7 +26593,7 @@
   },
   {
    "repo": "rushindrasinha/youtube-shorts-pipeline",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26598,11 +26621,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pillow,pyyaml) - #2510 import-central census"
   },
   {
    "repo": "opennaslab/kubespider",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26632,11 +26656,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: lxml,pyyaml) - #2510 import-central census"
   },
   {
    "repo": "Kaliiiiiiiiii-Vinyzu/patchright-python",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26666,7 +26691,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pillow,playwright) - #2510 import-central census"
   },
   {
    "repo": "giuseppe99barchetta/SuggestArr",
@@ -26704,7 +26730,7 @@
   },
   {
    "repo": "fmind/mlops-python-package",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26734,7 +26760,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: numba,numpy,pandas,pyarrow,scikit-learn) - #2510 import-central census"
   },
   {
    "repo": "freelabz/secator",
@@ -26773,7 +26800,7 @@
   },
   {
    "repo": "2951461586/GPT-Register-Tool",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26801,11 +26828,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: cffi,cryptography,pillow,playwright) - #2510 import-central census"
   },
   {
    "repo": "inclusionAI/AntOmniEvo",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26835,7 +26863,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pyyaml) - #2510 import-central census"
   },
   {
    "repo": "zcbacxc/movie-narrator",
@@ -26870,7 +26899,7 @@
   },
   {
    "repo": "tombcato/clash-ip-checker",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26895,7 +26924,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: cffi,greenlet,markupsafe,playwright,pyyaml,uvloop,watchfiles) - #2510 import-central census"
   },
   {
    "repo": "xinyitang3/cfnb",
@@ -26931,7 +26961,7 @@
   },
   {
    "repo": "gzldc/12306",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26954,11 +26984,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: numpy,opencv,pillow,scipy,tensorflow) - #2510 import-central census"
   },
   {
    "repo": "bitbrute/evillimiter",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26986,7 +27017,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: netifaces) - #2510 import-central census"
   },
   {
    "repo": "blackhillsinfosec/WifiForge",
@@ -27058,7 +27090,7 @@
   },
   {
    "repo": "rushter/selectolax",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27084,11 +27116,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: cython) - #2510 import-central census"
   },
   {
    "repo": "guptarohit/cryptoCMD",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27117,7 +27150,8 @@
     "license": "BSD-3-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pandas) - #2510 import-central census"
   },
   {
    "repo": "timf34/Substack2Markdown",
@@ -27244,7 +27278,7 @@
   },
   {
    "repo": "fake-name/ReadableWebProxy",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27265,11 +27299,12 @@
     "license": "BSD-3-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: bcrypt,cffi,lxml,markupsafe,msgpack,pillow,psycopg,psycopg2,) - #2510 import-central census"
   },
   {
    "repo": "beb7/gflare-tk",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27294,7 +27329,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: lxml,pillow) - #2510 import-central census"
   },
   {
    "repo": "reddelexc/hackerone-reports",
@@ -27332,7 +27368,7 @@
   },
   {
    "repo": "JPCERTCC/LogonTracer",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27358,11 +27394,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: lxml,numpy,pyyaml,scikit-learn,scipy,sqlalchemy) - #2510 import-central census"
   },
   {
    "repo": "milesmcc/shynet",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27392,7 +27429,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: psycopg,psycopg2,pyyaml) - #2510 import-central census"
   },
   {
    "repo": "ankit0183/Wifi-Hacking",
@@ -27458,7 +27496,7 @@
   },
   {
    "repo": "srixivas/PcapXray",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27488,7 +27526,8 @@
     "license": "GPL-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: cryptography,pillow) - #2510 import-central census"
   },
   {
    "repo": "Proviesec/google-dorks",
@@ -27577,7 +27616,7 @@
   },
   {
    "repo": "chr0nzz/traefik-manager",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27607,7 +27646,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: bcrypt,cryptography) - #2510 import-central census"
   },
   {
    "repo": "olalie/tapmap",
@@ -27643,7 +27683,7 @@
   },
   {
    "repo": "misiektoja/instagram_monitor",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27673,7 +27713,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: cffi,playwright,pyyaml) - #2510 import-central census"
   },
   {
    "repo": "agconti/cookiecutter-django-rest",
@@ -27797,7 +27838,7 @@
   },
   {
    "repo": "transmute-app/transmute",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27826,11 +27867,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: bcrypt,lxml,pandas,pillow,pyarrow,python-magi,pyyaml) - #2510 import-central census"
   },
   {
    "repo": "nickjj/docker-django-example",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27856,7 +27898,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: psycopg) - #2510 import-central census"
   },
   {
    "repo": "codingjoe/django-health-check",
@@ -27887,7 +27930,7 @@
   },
   {
    "repo": "sarvarbekabdupattoyev/dictator-win",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27917,11 +27960,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: cryptography,numpy,pyside,pywin32,pyyaml,regex) - #2510 import-central census"
   },
   {
    "repo": "HariSekhon/Nagios-Plugins",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27951,11 +27995,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: mysqlclient,psycopg,psycopg2) - #2510 import-central census"
   },
   {
    "repo": "tiangolo/dockerswarm.rocks",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27979,7 +28024,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pillow,pyyaml) - #2510 import-central census"
   },
   {
    "repo": "tomsquest/docker-radicale",
@@ -28172,7 +28218,7 @@
   },
   {
    "repo": "blockchain-etl/ethereum-etl",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -28202,7 +28248,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: grpcio,sqlalchemy) - #2510 import-central census"
   },
   {
    "repo": "aws/deep-learning-containers",
@@ -28282,7 +28329,7 @@
   },
   {
    "repo": "harsxv/tinystatus",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -28309,7 +28356,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "compiled-extension closure (scan7: pyyaml) - #2510 import-central census"
   },
   {
    "repo": "charles-001/dolphie",
