@@ -203,3 +203,20 @@ Two measurements this adds beyond the bracket evidence itself:
 
 1. compile-time scaling: ~23 minutes for a 168MB / 3400-note closure vs 4-6 minutes for typical CLI closures (5-40MB). Superlinear in closure size but not catastrophically so; compile time is a CI-cost concern rather than a blocker at real-application scale.
 2. the refusal boundary is not about the entry's own quality: aws-cli's entry module was native-plane eligible (topLevel: native in the report) yet the closure-wide cascade refuses on dependency code. The decision is whole-program, which is exactly why the plane-boundary question (can island-routed modules stay out of native analysis) is the program-defining one.
+
+
+## compile-time scaling as an adoption cost (2026-12-25)
+
+Observed wall-clock compile times across the spike corpus:
+
+| closure | vtree size | compile time |
+|---|---|---|
+| json_repair (2 modules) | ~1MB | ~2min |
+| typical CLI (5-40 wheels) | 5-40MB | 4-6min |
+| aws-cli (168MB, botocore data-heavy) | 168MB | ~23min |
+| ggshield (123 vendored units, typed-modern) | ~40MB | 30min+ (type inference dominated) |
+
+Process observation during the ggshield compile: pyrefly (the type-inference pass) dominated CPU for the bulk of the wall time. Two implications:
+
+1. compile time is a real adoption cost at the typed-modern end of the ecosystem, independent of whether the compile succeeds - a 30+ minute CI step for a single CLI is a hard sell in the growth stage.
+2. the cost driver is type inference over the closure, not code generation. If island-routed modules could skip deep analysis (the plane-boundary question again), compile times would collapse alongside the refusal rate - the same architectural answer addresses both the bracket AND the compile-time cost. The evidence keeps converging on one question.
