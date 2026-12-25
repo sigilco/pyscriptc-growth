@@ -39194,10 +39194,11 @@
   },
   {
    "repo": "donnemartin/gitsome",
-   "state": "queued",
+   "state": "skip",
    "stars": 7686,
    "desc": "A supercharged Git/GitHub command line interface (CLI).  An ",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake: oracle impossible on modern python - pins feedparser 5.2.1 whose use_2to3 setuptools support was removed; unmaintained"
   },
   {
    "repo": "donnemartin/dev-setup",
