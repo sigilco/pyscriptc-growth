@@ -90,8 +90,13 @@ minimal certifi probe: the staged files are present, the module spec is nearly p
 
 the fix is small and precise: implement `_PsLoader.get_resource_reader` returning a `importlib.readers.FileReader` over the module's staged package directory. the loader already knows the real paths - it sets origin correctly - so this is tens of lines of runtime-plane work, no compiler analysis changes. expected cascade: certifi (the whole requests/httpx ecosystem), virtualenv seed-wheel reads (the whole env-management class), mnamer/gtts startup fences all clear at once. this is now the single highest-precision item in the epic and plausibly the highest value-per-line fix in the program.
 
-## landed: the reader fix is PR #2520 (2026-12-25 evening)
+## landed: the reader fix merged as PR #2520 (2026-12-25, v0.14.0)
 
 exactly the predicted shape: 14 lines in the payload bootstrap template, `_PsLoader.get_resource_reader` answering `FileReader` over the staged directory. validated end-to-end beyond the probes: certifi.where() resolves and the full 223646-byte CA bundle reads byte-correct through both direct open and `importlib.resources.files()`; a tox binary compiled with the fix creates a virtualenv end-to-end (seed wheels load, venv machinery completes, commands run inside the venv). regression test fails pre-fix / passes post-fix, island suites green.
 
 the validation surfaced the NEXT wall for the env-management class, and it is not resources: virtualenv seeds new environments from `sys.executable`, which in a frozen binary is the application binary itself - the created venv's `python` IS the tox binary, so `python -c ...` inside the venv re-runs tox. same family as the multiprocessing re-exec fence (#2515): frozen binaries need interpreter emulation. because pyscriptc embeds a full CPython runtime, the binary CAN act as a python interpreter when invoked with interpreter argv (the busybox multiplexer pattern) - one runtime feature closes both #2515 and the env-management seeding wall. promoting interpreter-emulation to a first-class epic item.
+
+
+## conversion evidence post-merge (2026-12-25 night)
+
+three runtime-fenced projects recompiled against the fix: mnamer (rename pipeline byte-exact: episode/movie parsing, ANSI output, exit codes), gTTS (generated mp3 byte-identical to oracle, 19008 bytes), ggshield recompile in flight. the fix's conversion rate on the resource-fenced population is so far 2/2 validated. note mnamer/gtts needed their shim entries restored - the shim remains mandatory until #2518's flag lands.
