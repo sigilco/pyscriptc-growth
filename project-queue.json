@@ -3045,7 +3045,7 @@
     },
     {
       "repo": "nosarthur/gita",
-      "state": "queued",
+      "state": "spiked",
       "score": 33,
       "scorecard": {
         "distribution_pain": 10,
@@ -3072,7 +3072,8 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "behavioral pass byte-exact (drives git subprocesses); second negative cold-ROI point - crossover model needs import-work refinement not wall-clock"
     },
     {
       "repo": "AMAP-ML/LongHorizon-Harness",
