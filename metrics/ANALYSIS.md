@@ -160,3 +160,22 @@ compiler question the growth program has surfaced. If yes, the bracket opens and
 most pure-python closures compile; if the cascade is inherent, the island lane
 IS the product and native migration is a per-module optimization.
 
+
+
+## funnel exhaustion state (added after scanning the top-80)
+
+After two nights of scanning and spiking, the queue's upper echelon is honestly
+mapped. of ~80 scanned entries: 16 spiked (11 behavioral passes), ~65 skipped
+with evidence, 3-4 blocked-on-compiler. the surviving unspiked entries are almost
+entirely: interactive curses applications (behavioral validation not meaningful),
+environment-gated tools (need docker/tmux-3.3/fpga-hardware/macos), libraries
+(playbook excludes), or compile-gated closures (rich/textual/typer/cryptography
+families). the scan's declared-vs-resolved false-negative rate is real but small
+(~2/80).
+
+the loop's steady state going forward: re-entry watching on the compile-plane
+issues (#2511, #2513, #2514, #2515) - each closure re-enables a cohort (pipx,
+rich-cli, doitlive, tqdm and every rich/textual CLI in the queue); weekly intake
+for neighbor discovery; new-candidate spikes as they surface. the compile-gate
+issues are now the queue's critical path, and they are compiler work.
+

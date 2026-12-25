@@ -4647,7 +4647,7 @@
     },
     {
       "repo": "splx-ai/agentic-radar",
-      "state": "queued",
+      "state": "skip",
       "score": 32,
       "scorecard": {
         "distribution_pain": 10,
@@ -4677,7 +4677,8 @@
         "license": "Apache-2.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "intake false-negative lesson: scan read declared deps but resolved closure carries pydantic_core+jiter central extensions plus rich/typer compile-gates"
     },
     {
       "repo": "sauljabin/kaskade",
