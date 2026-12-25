@@ -22040,7 +22040,7 @@
   },
   {
    "repo": "flask-dashboard/Flask-MonitoringDashboard",
-   "state": "skip",
+   "state": "spiked",
    "score": 26,
    "scorecard": {
     "distribution_pain": 5,
@@ -22066,7 +22066,8 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "notes": "intake-scan: compiled-extension deps central or present: numpy, psutil, scipy"
+   "notes": "intake-scan: compiled-extension deps central or present: numpy, psutil, scipy",
+   "verdict": "behavioral-pass: live http end-to-end"
   },
   {
    "repo": "lablup/backend.ai",
@@ -32825,7 +32826,7 @@
   },
   {
    "repo": "miguelgrinberg/Flask-HTTPAuth",
-   "state": "skip",
+   "state": "spiked",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32850,7 +32851,7 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
+   "verdict": "behavioral-pass: live http end-to-end"
   },
   {
    "repo": "wsvincent/lithium",
@@ -36062,7 +36063,7 @@
   },
   {
    "repo": "noahgift/flask-ml-azure-serverless",
-   "state": "skip",
+   "state": "spiked",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36090,7 +36091,7 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
+   "verdict": "behavioral-pass: live http end-to-end"
   },
   {
    "repo": "tiliondev/fortress",
@@ -39765,10 +39766,11 @@
   {
    "repo": "pallets/flask",
    "name": "flask",
-   "state": "queued",
+   "state": "spiked",
    "stars": 73680,
    "why": "web framework - flask cli + dev server",
-   "wave": 5
+   "wave": 5,
+   "verdict": "behavioral-pass: live http end-to-end"
   }
  ]
 }
