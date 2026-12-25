@@ -39157,7 +39157,8 @@
    "repo": "PyCQA/flake8",
    "state": "spiked",
    "source": "neighbor-discovery",
-   "notes": "island success post-shim; byte-exact; #2519 second instance"
+   "notes": "island success post-shim; byte-exact; #2519 second instance",
+   "verdict": "behavioral-pass: byte-exact"
   },
   {
    "repo": "pypa/pip",
@@ -39721,10 +39722,11 @@
   {
    "repo": "ipython/ipython",
    "name": "ipython",
-   "state": "queued",
+   "state": "spiked",
    "stars": 16830,
    "why": "enhanced repl - heavy pure closure",
-   "wave": 4
+   "wave": 4,
+   "verdict": "fences: shim-counterexample compile refusal"
   },
   {
    "repo": "ansible/ansible",
