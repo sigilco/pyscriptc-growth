@@ -39526,10 +39526,11 @@
   },
   {
    "repo": "desgeeko/pdfsyntax",
-   "state": "queued",
+   "state": "spiked",
    "stars": 1010,
    "desc": "A Python library to inspect and modify the internal structur",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "behavioral-pass: byte-exact overview+hexdump"
   }
  ]
 }
