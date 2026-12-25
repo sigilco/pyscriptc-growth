@@ -94,3 +94,4 @@
 {"project": "mycli", "verdict": "skip", "ts": "2026-12-25T08:21:31Z", "notes": "cryptography unconditional module-level import in config.py \u2014 true extension gate"}
 {"project": "pgcli", "verdict": "behavioral-pass", "ts": "2026-12-25T08:26:08Z", "notes": "version+help byte-exact; psycopg-pure+libpq shape validated; 5x smaller"}
 {"project": "python-qrcode", "verdict": "behavioral-pass", "ts": "2026-12-25T08:27:36Z", "notes": "generated PNG bit-identical"}
+{"project": "pipenv", "verdict": "behavioral-pass", "ts": "2026-12-25T08:38:16Z", "notes": "install+graph end-to-end; drove extensionless/dir emulation widening"}

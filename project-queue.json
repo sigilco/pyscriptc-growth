@@ -39541,8 +39541,9 @@
   },
   {
    "repo": "pypa/pipenv",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "spiked",
+   "source": "neighbor-wave-2",
+   "verdict": "behavioral-pass: install+graph end-to-end"
   },
   {
    "repo": "aristocratos/bpytop",
