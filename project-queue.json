@@ -39271,10 +39271,11 @@
   },
   {
    "repo": "gnebbia/kb",
-   "state": "queued",
+   "state": "spiked",
    "stars": 3436,
    "desc": "A minimalist command line knowledge base manager",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "behavioral-pass: byte-exact list/view/grep"
   },
   {
    "repo": "archivy/archivy",
