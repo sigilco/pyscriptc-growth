@@ -39687,6 +39687,46 @@
    "state": "spiked",
    "source": "wave-3-verified",
    "verdict": "fences: backend subprocess chain"
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "name": "pytest",
+   "state": "queued",
+   "stars": 15037,
+   "why": "the python test runner - pure closure, marquee",
+   "wave": 4
+  },
+  {
+   "repo": "sphinx-doc/sphinx",
+   "name": "sphinx",
+   "state": "queued",
+   "stars": 8133,
+   "why": "documentation generator - pure closure, heavy",
+   "wave": 4
+  },
+  {
+   "repo": "mkdocs/mkdocs",
+   "name": "mkdocs",
+   "state": "queued",
+   "stars": 22618,
+   "why": "static site generator - pure closure",
+   "wave": 4
+  },
+  {
+   "repo": "ipython/ipython",
+   "name": "ipython",
+   "state": "queued",
+   "stars": 16830,
+   "why": "enhanced repl - heavy pure closure",
+   "wave": 4
+  },
+  {
+   "repo": "ansible/ansible",
+   "name": "ansible",
+   "state": "queued",
+   "stars": 72058,
+   "why": "the automation flagship - largest pure closure in the ecosystem",
+   "wave": 4
   }
  ]
 }
