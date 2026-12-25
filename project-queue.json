@@ -6360,7 +6360,7 @@
   },
   {
    "repo": "ceccopierangiolieugenio/pyTermTk",
-   "state": "skip",
+   "state": "spiked",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
@@ -6391,7 +6391,8 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "skip_reason": "library (TUI toolkit) - no application entry point"
+   "skip_reason": "library (TUI toolkit) - no application entry point",
+   "verdict": "fences: pydantic-core extension wall"
   },
   {
    "repo": "pavdmyt/yaspin",
@@ -39672,8 +39673,9 @@
   },
   {
    "repo": "copier-org/copier",
-   "state": "queued",
-   "source": "wave-3-verified"
+   "state": "spiked",
+   "source": "wave-3-verified",
+   "verdict": "fences: pydantic-core extension wall"
   },
   {
    "repo": "commitizen-tools/commitizen",
