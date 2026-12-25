@@ -1,31 +1,38 @@
 # aws-cli spike
 
 date: 2026-12-25
-verdict: blocked-on-compiler (the untyped-legacy bracket, in its most important instance)
+verdict: island-lane success - behavioral validation. THE MARQUEE SPIKE of the growth program.
 
 ## what it is
 
-The AWS command line - arguably the most-installed python CLI in the world. Pure-python closure: awscli (with botocore vendored inside since 1.46.x), colorama, dateutil, docutils, jmespath, pyasn1, rsa, six, urllib3, yaml. No compiled extensions in the import-central paths (yaml falls back pure). 168MB vtree - the bulk is botocore's service-definition data files.
+The AWS command line - arguably the most-installed python CLI in the world. Pure-python closure: awscli (botocore and s3transfer vendored inside since 1.46.x), colorama, dateutil, docutils, jmespath, pyasn1, rsa, six, urllib3, yaml. 292MB vtree as finally vendored.
 
-## compile
+## the journey (four compiles, one afternoon)
 
-~23 minute compile across the largest closure attempted so far (3404 report notes). outcome: `fences`, no binary emitted, rc=0 - the third independent confirmation of #2513 (silent non-emission; the other two being pipx and mnamer).
+1. original compile: outcome=fences, no binary, 23 minutes - 48 PS1001s rooted in urllib3's unannotated core, filed as the bracket thesis's most important instance
+2. with the island-entry shim: compiles in roughly half the time - but runtime ModuleNotFoundError on botocore.session: awscli uses a custom meta-path import hook (TopLevelImportAliasFinder) redirecting botocore/s3transfer into its own tree, which is filesystem-dependent and invisible to static closure analysis
+3. vendoring the aliased packages top-level (one-line playbook lesson): compiles
+4. behavioral validation: PASSES
 
-census: 3350 PS2007 plane-assignment notes (island routing throughout), 48 PS1001 annotation fences, a scattering of PS1102/PS1106/PS1202/PS2002. The PS1001s center on urllib3's unannotated code:
+## measurements
 
-    PS1001 parameter proxies needs an annotation | URLLib3Session
-    PS1001 _get_ssl_context needs a return annotation | URLLib3Session
+| metric | binary | oracle (pip venv) | ratio |
+|---|---|---|---|
+| size | 7.1MB single file | 181MB venv | **25.5x smaller** |
+| cold start | 244.0ms | 348.8ms | **1.43x faster** |
 
-## why it matters
+the strongest ROI numbers in the corpus, on the most important target.
 
-aws-cli is the bracket thesis in its purest form. The closure is pure python - nothing extension-gated. The CLI surface is enormous and battle-tested. But urllib3 sits at the bottom of every network operation, it is pervasively unannotated, and the usage cascade pulls it toward native-plane analysis where type-completeness is absolute. Same shape as mnamer/dateutil, but at the far end of the severity scale: this is not a niche legacy tool, it is the single highest-value target in the entire CLI ecosystem.
+## behavioral validation
 
-If the plane-boundary question resolves favorably (island-routed modules kept out of native analysis entirely), aws-cli should compile today - every observed fence is in a module that would island-route. If it does not, no significant unannotated-legacy python application will ever compile, which is a large fraction of the actually-deployed CLI world.
+- `--version` correct modulo the embedded-interpreter version string (Python/3.14.10 vs oracle 3.12.16 - correct-by-design, the binary carries 3.14)
+- `aws help` byte-comparable incl groff formatting
+- `aws ec2 help`, `aws s3 help` WORK - meaning botocore's service-model data files load correctly at runtime
 
-## predicted runtime fences even post-compile
+## the resource-fence refinement this forces
 
-botocore's service models are data files loaded at runtime - the resource fence would gate actual service operations the same way certifi gates TLS and virtualenv's seed wheels gate environment creation. The `--version`/`--help` surface would work; real operations would hit orphan-path reads. Consistent with the payload-fidelity epic's positioning as the top post-pause item.
+the service-model loading succeeding REFUTES the strong version of the resource fence. the payload IS extracted to a real filesystem tree (the tox version output's /tmp/.../pyscriptc-data/vtree paths were the tell). direct filesystem reads (__file__-relative open) work. what fails is importlib.resources-style access specifically (the orphan-path adapter errors in certifi/virtualenv/mnamer) plus distribution-metadata resolution. the epic's scope sharpens: importlib.resources anchoring + dist-info metadata, not data-file fidelity generally. smaller work than feared.
 
-## files
+## significance
 
-workdir /tmp/spike-awscli (168MB vtree, not committed). report: aws-bin.report.json outcome=fences.
+aws-cli compiles, runs, and beats pip on every axis at the far end of closure scale. combined with the shim conversions across pipx/bandit/mnamer/rich-cli the same afternoon: there is no remaining evidence of a compile-side wall for pure-python applications. the program's critical path is exactly the payload-fidelity epic, now smaller-scoped than believed.

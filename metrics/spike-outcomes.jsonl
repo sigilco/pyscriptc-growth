@@ -39,3 +39,4 @@
 {"project": "pypa/pipx", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "the entry-plane breakthrough; shim flipped 4 refusals to emission; version/list byte-match oracle", "binary_bytes": 4893576}
 {"project": "Textualize/rich-cli", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "typevar crash bypassed by shim; version byte-exact; typed-modern bracket open", "binary_bytes": 7704312}
 {"project": "mnamer/mnamer", "date": "2026-12-25", "outcome": "runtime-fenced", "detail": "compile success post-shim; startup resource fence (orphan path)", "binary_bytes": 5354344}
+{"project": "aws/aws-cli", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "MARQUEE: 25.5x smaller, 1.43x faster; service help works; resource fence refined to importlib.resources-shape", "binary_bytes": 7057352, "cold_ms": 244.0, "oracle_cold_ms": 348.8, "size_ratio": 25.5}

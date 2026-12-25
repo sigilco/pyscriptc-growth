@@ -3659,7 +3659,7 @@
     },
     {
       "repo": "aws/aws-cli",
-      "state": "blocked",
+      "state": "spiked",
       "score": 33,
       "scorecard": {
         "distribution_pain": 10,
@@ -3682,11 +3682,8 @@
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
       "next": "queued",
-      "blocked_by": [
-        "pyscriptc#2513",
-        "untyped-legacy-bracket"
-      ],
-      "notes": "outcome=fences no-binary; 48 PS1001 in urllib3 core; largest closure attempted (168MB); the bracket thesis's most important instance"
+      "blocked_by": [],
+      "notes": "MARQUEE: island success post-shim; 25.5x smaller 1.43x faster; service-model data loads correct"
     },
     {
       "repo": "dgtlmoon/changedetection.io",
