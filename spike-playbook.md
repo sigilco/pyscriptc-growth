@@ -126,3 +126,17 @@ the compiler discovery excludes package `__main__.py` files, so any console entr
 2. logic-in-main shape: `main()` is defined inside `pkg/__main__.py` itself - copy the file as `pkg/_main_impl.py` in the vtree (the rename makes it discoverable; the internal imports are absolute so the copy is behavior-identical) and import from there. example: linecast.
 
 either way, read the actual console script and the actual `__main__.py` - never guess the entry module.
+
+## vendor pattern: mypyc-wheel pure rebuild (2026-12-25)
+
+some pure-python packages ship mypyc-accelerated wheels (tomli, boolean.py, license-expression). the .so is then startup-central and the closure looks extension-fenced - but it is a WHEEL ACCIDENT, not a source requirement. fix at vendor time:
+
+```
+pip install --force-reinstall --no-cache-dir --no-binary :all: <pkg>
+```
+
+verify with the hide-the-.so probe before compiling. this re-opens closures that naive intake scans mark extension-central: scan hits for tomli/boolean/license-expression shaped packages are not real fences. does NOT apply to pydantic-core/cryptography-style rust cores - those have no pure fallback.
+
+## vendor pattern: PEP 420 namespace subpackage discovery gap (2026-12-25)
+
+packages with `__init__.py`-less subpackage directories (observed: `path/compat/` shipping only `py38.py`) are not discovered by the compiler's closure walk - the runtime finder then raises ModuleNotFoundError on the subpackage import even though the files were vendored. vendor fix: `touch <pkg>/<subpkg>/__init__.py` - semantically identical for these shim-style subpackages, makes the tree regular-package shaped and discoverable.
