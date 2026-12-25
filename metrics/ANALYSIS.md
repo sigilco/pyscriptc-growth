@@ -193,6 +193,17 @@ issues are now the queue's critical path, and they are compiler work.
 | pypyr/pypyr | 3.6MB | 1.07x (faster) | ~1.3-1.6x (measured on subset) |
 | reorx/httpstat | 13MB venv to 3.1MB | 0.89x (slower) | ~1.3-1.6x (measured on subset) |
 | wustho/epr | 3.0MB | 0.97x (slower) | ~1.3-1.6x (measured on subset) |
+| aws-cli (shim) | 181MB venv to 7.1MB (25.5x) | 1.43x (faster) | - |
+| tox (round 5) | 32MB venv to 5.6MB | 2.2x (faster, 0.28 vs 0.62s) | - |
+| sqlite-utils | 14MB venv to 3.9MB (3.6x) | 1.00x (parity) | - |
+| radon | 1.1MB venv vs 3.3MB bin (binary larger) | 1.00x (parity) | - |
+| stainful | 3.6MB venv vs 3.9MB bin (parity) | 0.95x (parity) | - |
+| kb | 4.4MB venv vs 3.9MB bin (parity) | - | - |
+
+The post-emulation cohort's shape: size wins hold at 3.6-25x for real closures; cold-start wins
+track import-work exactly as the model predicts, with parity at the floor. The env-management
+conversions (tox/hatch/pipx) are workflow validations rather than microbenchmarks - their cold
+numbers matter less than that the workflows exist at all.
 
 
 ## the aws-cli instance (2026-12-25)
