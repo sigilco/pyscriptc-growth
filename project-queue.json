@@ -11465,7 +11465,7 @@
   },
   {
    "repo": "kizniche/Mycodo",
-   "state": "queued",
+   "state": "skip",
    "score": 29,
    "scorecard": {
     "distribution_pain": 5,
@@ -11495,7 +11495,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "IoT server platform, not a CLI; hardware/environment-gated"
   },
   {
    "repo": "joeyism/linkedin_scraper",
@@ -11629,7 +11630,7 @@
   },
   {
    "repo": "RhinoSecurityLabs/pacu",
-   "state": "queued",
+   "state": "skip",
    "score": 29,
    "scorecard": {
     "distribution_pain": 5,
@@ -11652,7 +11653,8 @@
     "license": "BSD-3-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "offensive security exploitation framework - outside defensive-scope"
   },
   {
    "repo": "nabla-c0d3/sslyze",
@@ -11998,7 +12000,7 @@
   },
   {
    "repo": "pantsbuild/pants",
-   "state": "queued",
+   "state": "skip",
    "score": 29,
    "scorecard": {
     "distribution_pain": 5,
@@ -12028,7 +12030,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "native rust engine is the core - python is orchestration over a downloaded native binary; not a pure-python application in the island sense"
   },
   {
    "repo": "speaches-ai/speaches",
@@ -12229,7 +12232,7 @@
   },
   {
    "repo": "zappa/Zappa",
-   "state": "queued",
+   "state": "skip",
    "score": 29,
    "scorecard": {
     "distribution_pain": 5,
@@ -12259,7 +12262,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "AWS credential-gated serverless deployment"
   },
   {
    "repo": "aws-powertools/powertools-lambda-python",
@@ -12290,7 +12294,7 @@
   },
   {
    "repo": "jwadow/kiro-gateway",
-   "state": "queued",
+   "state": "skip",
    "score": 29,
    "scorecard": {
     "distribution_pain": 10,
@@ -12320,11 +12324,12 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "server platform"
   },
   {
    "repo": "django-commons/django-silk",
-   "state": "queued",
+   "state": "skip",
    "score": 29,
    "scorecard": {
     "distribution_pain": 5,
@@ -12354,7 +12359,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "django middleware library, not an application"
   },
   {
    "repo": "robusta-dev/krr",
@@ -12422,7 +12428,7 @@
   },
   {
    "repo": "TheHive-Project/TheHive4py",
-   "state": "queued",
+   "state": "skip",
    "score": 29,
    "scorecard": {
     "distribution_pain": 10,
@@ -12450,11 +12456,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "API client library, not an application"
   },
   {
    "repo": "hfaran/piazza-api",
-   "state": "queued",
+   "state": "skip",
    "score": 29,
    "scorecard": {
     "distribution_pain": 10,
@@ -12476,11 +12483,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "API client library, not an application"
   },
   {
    "repo": "felix-hilden/tekore",
-   "state": "queued",
+   "state": "skip",
    "score": 29,
    "scorecard": {
     "distribution_pain": 10,
@@ -12501,7 +12509,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "spotify client library, not an application"
   },
   {
    "repo": "pyinat/pyinaturalist",
@@ -12629,7 +12638,7 @@
   },
   {
    "repo": "isso-comments/isso",
-   "state": "queued",
+   "state": "skip",
    "score": 29,
    "scorecard": {
     "distribution_pain": 5,
@@ -12652,7 +12661,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "commenting server platform"
   },
   {
    "repo": "mediacms-io/mediacms",
@@ -12690,7 +12700,7 @@
   },
   {
    "repo": "wasi-master/13ft",
-   "state": "queued",
+   "state": "skip",
    "score": 29,
    "scorecard": {
     "distribution_pain": 5,
@@ -12716,7 +12726,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "paywall-bypass proxy server - server shape plus questionable purpose"
   },
   {
    "repo": "maziggy/bambuddy",
@@ -12818,7 +12829,7 @@
   },
   {
    "repo": "mahmoud/glom",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -12846,7 +12857,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "data-manipulation library, not an application"
   },
   {
    "repo": "absadiki/subsai",
@@ -12947,7 +12959,7 @@
   },
   {
    "repo": "kronenthaler/mod-pbxproj",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -12971,11 +12983,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "xcode project library, not an application"
   },
   {
    "repo": "shx2005/codex-account-switcher",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -12998,11 +13011,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated interactive account switching"
   },
   {
    "repo": "bellingcat/telegram-phone-number-checker",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -13025,7 +13039,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "telegram credential-gated osint probe"
   },
   {
    "repo": "kblin/ncbi-genome-download",
@@ -13059,7 +13074,7 @@
   },
   {
    "repo": "rahiel/telegram-send",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -13080,7 +13095,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "telegram bot-token credential-gated"
   },
   {
    "repo": "chr15m/runprompt",
@@ -13146,7 +13162,7 @@
   },
   {
    "repo": "Tlaloc-Es/killpy",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -13176,7 +13192,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "thin interactive process-killer TUI - marginal spike value"
   },
   {
    "repo": "Vortrix5/sifty",
@@ -13350,7 +13367,7 @@
   },
   {
    "repo": "fasouto/termaid",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -13376,7 +13393,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "AI-terminal, credential-gated (llm api keys)"
   },
   {
    "repo": "salt-die/batgrl",
@@ -13411,7 +13429,7 @@
   },
   {
    "repo": "marekkowalczyk/breathe-cli",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -13440,7 +13458,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "thin interactive breathing-exercise TUI - marginal spike value"
   },
   {
    "repo": "mezbaul-h/june",
@@ -13478,7 +13497,7 @@
   },
   {
    "repo": "amoffat/sh",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -13499,7 +13518,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "subprocess library, not an application"
   },
   {
    "repo": "robusta-dev/robusta",
@@ -13538,7 +13558,7 @@
   },
   {
    "repo": "mitogen-hq/mitogen",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -13560,11 +13580,12 @@
     "license": "BSD-3-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "ansible acceleration library, not an application"
   },
   {
    "repo": "pytest-dev/pytest-testinfra",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -13594,7 +13615,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "pytest plugin requiring docker/ssh infrastructure targets - environment-gated"
   },
   {
    "repo": "hystax/optscale",
@@ -13735,7 +13757,7 @@
   },
   {
    "repo": "stephrobert/dsoxlab",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -13763,7 +13785,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "devops lab tooling, environment-gated infrastructure"
   },
   {
    "repo": "ansible/awx",
@@ -13832,7 +13855,7 @@
   },
   {
    "repo": "sixtysevenlf/dsh-blender-plugin",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -13859,7 +13882,8 @@
     "license": "BSD-3-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "blender host plugin - requires blender installation"
   },
   {
    "repo": "DavidoTek/ProtonUp-Qt",
@@ -14042,7 +14066,7 @@
   },
   {
    "repo": "zakirkun/guardian-cli",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -14064,7 +14088,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "thin scanner wrapper - marginal spike value"
   },
   {
    "repo": "yaojingang/yao-geo-skills",
@@ -14165,7 +14190,7 @@
   },
   {
    "repo": "vil/H4X-Tools",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -14195,11 +14220,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "offensive security bundle - outside defensive scope"
   },
   {
    "repo": "Serene-Arc/bulk-downloader-for-reddit",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -14224,7 +14250,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "reddit credential-gated bulk downloader"
   },
   {
    "repo": "Zehina/Webtoon-Downloader",
