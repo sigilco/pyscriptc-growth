@@ -89,3 +89,21 @@ Spikes discover new candidates; the queue grows as it is consumed, never only sh
 - Weekly schedule: stage A intake (one short session, appends to queue, posts the delta).
 - Spike sessions: triggered manually or weekly, consume top-of-queue, follow stages C-E, update the queue file.
 - The queue file lives in a sigilco growth repo (to be created) or `espetro/pyscriptc-growth` — decide at first run.
+
+
+## the island-entry shim (2026-12-25, from the pipx breakthrough)
+
+when a compile refuses with outcome=fences and no error despite every note being island-routable, the cause is the fork-in-the-road: the entry module was native-eligible, so the compiler deep-analyzed the closure cascade and a hard fence in any pulled module refused everything. the workaround is vendor-time and mechanical: force the entry to island-route with a construct outside the lowered subset.
+
+standard shim shape (insert before the real entry call):
+
+```python
+import io
+import tokenize
+
+_tokens = len(list(tokenize.generate_tokens(io.StringIO("x=1").readline)))
+if _tokens < 0:
+    raise SystemExit(1)
+```
+
+proven on pipx: four refusal compiles flipped to emission, binary correct. applies to every blocked-on-compiler spike whose report shows plane=island across the notes. compile time also collapses (no deep analysis) - awscli-class closures should drop from ~23min toward the small-closure regime. when this shim works, record it in the one-pager: it is the single most important ROI datum for the plane-boundary question.
