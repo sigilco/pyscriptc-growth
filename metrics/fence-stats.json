@@ -89,6 +89,24 @@
       "example_shapes": [
         "sys.argv[0] seeds from the program-directory name, not the invoked binary name - argparse usage lines print the wrong prog name; multicall-dispatch binaries would misbehave semantically"
       ]
+    },
+    "PS2002-typing-cast-value": {
+      "count": 1,
+      "projects": [
+        "pypa/pipx"
+      ],
+      "example_shapes": [
+        "t.cast(t.Callable[[], str], x) in click/_termui_impl.py - typing.cast in value position fences; runtime-semantically an identity, pervasive in typed codebases; zero-cost-erasure candidate"
+      ]
+    },
+    "PS3099-class-decorator-erasure": {
+      "count": 1,
+      "projects": [
+        "pypa/pipx"
+      ],
+      "example_shapes": [
+        "packaging metadata classes: 'the class decorator is erased: the class lowers undecorated' - warning-class note; behavioral fidelity risk when decorators carry semantics"
+      ]
     }
   },
   "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."
