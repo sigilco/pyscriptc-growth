@@ -33,3 +33,17 @@ quickstart re-verified against the actual artifact 01-03, inside the 01-05 deadl
 
 Either way the clock: release cut by **01-02** or the cold quickstart re-verification (01-05)
 has no final artifact to verify.
+
+
+## Update — the cherry-pick cost evaporates (measured 2026-12-25)
+
+`git log v0.13.1..master` is exactly 29 commits, ALL of them CI-green merged increments, and
+NONE of them is the paused v0.14.0-milestone rearchitecture work — that lives in open issues
+and unmerged PRs, not on master. The island arc is the top slice (9 commits), the rest are
+self-contained native-lane increments (bytearray, hash family, sys.getrefcount, sandboxing
+layer 1, emit-lib lane, cached driver) that each shipped green and reversible.
+
+So option B collapses to: **tag master as v0.13.2 once the remaining island-line PRs merge**
+(#2532 #2539 #2544 #2545 #2547). Zero cherry-picking, zero divergence — the master the launch
+validates is byte-identical to the release. The only thing the owner is actually deciding is
+the version number, i.e. what the v0.14.0 milestone means. Recommendation stands: v0.13.2.
