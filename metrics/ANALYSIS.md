@@ -418,3 +418,12 @@ Two structural lessons:
 
 Platform note: prefix rebasing is linux-only (/proc); the cross-platform answer is argv[0]
 capture in the C boot layer — follow-up design work, not a correctness gap on linux.
+
+## Reproducibility milestone (2026-12-25)
+
+`pip install pyscriptc` (0.13.1, published this morning) compiles a working binary end-to-end —
+verified with a trivial program on the spike box. Caveat: published 0.13.1 predates the island
+fidelity arc (#2520 resources, #2521 interpreter emulation); spikes currently run on the master
+worktree. Once 0.13.2 ships with those, every spike in this repo becomes reproducible by anyone
+with pip. The upstream pitch then is fully self-service: maintainer installs, vendors, compiles,
+compares — no trust required.
