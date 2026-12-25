@@ -333,3 +333,24 @@ fuck-data-brokers exposed a confound: tools keeping state in the user home share
 ## correction: the "#2519 staging stall" was a measurement artifact (2026-12-25 night)
 
 earlier entries in this repo record staging stalls counted as total-files-staged vs total-files-in-vtree. the count was wrong: the staged tree never copies .py files BY DESIGN (the finder serves embedded sources), so .py files account for the gap in every "instance". non-.py data files stage completely and correctly. the REAL defect shape (correctly diagnosed in a controlled probe, posted on #2519): .py files read AS DATA are absent from the staged tree - virtualenv's activate_this.py templates are the marquee casualty (the actual venv-creation wall), plus inspect.getsource() on closure modules. the manual top-up workaround remains valid because it restores those .py-as-data files incidentally. all "N instances of #2519" counts in this repo should be read as instances of the .py-as-data gap where a behavioral symptom existed, or as measurement noise where none did.
+
+
+## queue vein state (2026-12-25 morning, ~45 spiked / ~400 skipped)
+
+the upper queue vein is honestly mined: positions 1-200 are processed, and the intake funnel at depth is dominated by (a) server platforms (mealie/romm/linkding/CTFd shape - extension-central plus not CLIs), (b) credential/hardware/environment-gated tools, (c) libraries. clean spikable hits now surface at roughly 1-in-15 scanned entries. the pydantic-v2-centrality pattern gained its second instance (terravision, ollama-transitive) - alongside cryptography it is the binding extension gate for post-2023 CLIs.
+
+new-measurement ROI table (post-resource-fix compiles):
+
+| project | size ratio | cold ratio | pip ms | bin ms |
+| --- | --- | --- | --- | --- |
+| khal | 5.9x smaller | 1.51x | 349 | 231 |
+| linecast | 5.4x | 1.33x | 93 | 70 |
+| ngxtop | 4.4x | 1.29x | 115 | 89 |
+| frappe-bench | 11.4x | 1.26x | 140 | 111 |
+| agent-reach | 2.4x | 1.11x | 57 | 51 |
+| f-ck_data_brokers | 4.4x | 1.11x | 91 | 82 |
+| ddgr | 4.4x | 1.10x | 78 | 71 |
+| apio | 6.6x | 0.97x | 277 | 287 |
+| streamdown | 5.1x | 0.65x | 90 | 138 |
+
+the cold-ratio scatter confirms the import-work model with more resolution: lazy-import closures (streamdown) can be net-negative since pip pays no import cost on --help either; heavy-eager closures (khal/tzdata, bench/jinja) win big. size ratios are uniformly strong (2.4-11.4x). the distribution-format argument is unconditional; the latency argument is workload-shaped.
