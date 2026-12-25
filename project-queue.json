@@ -39801,33 +39801,33 @@
   },
   {
    "repo": "sqlalchemy/sqlalchemy",
-   "state": "queued",
+   "state": "spiked",
    "score": 0,
    "facts": {
     "stars": 12375
    },
    "wave": 7,
-   "notes": "orm core of the ecosystem; pure core with optional C accel"
+   "notes": "orm core of the ecosystem; pure core with optional C accel reaped: already converted, see spike-outcomes"
   },
   {
    "repo": "sqlalchemy/alembic",
-   "state": "queued",
+   "state": "spiked",
    "score": 0,
    "facts": {
     "stars": 4515
    },
    "wave": 7,
-   "notes": "migration tooling on sqlalchemy; pure"
+   "notes": "migration tooling on sqlalchemy; pure reaped: already converted, see spike-outcomes"
   },
   {
    "repo": "benoitc/gunicorn",
-   "state": "queued",
+   "state": "spiked",
    "score": 0,
    "facts": {
     "stars": 10735
    },
    "wave": 7,
-   "notes": "wsgi server; pure python"
+   "notes": "wsgi server; pure python reaped: already converted, see spike-outcomes"
   },
   {
    "repo": "celery/celery",
@@ -39841,23 +39841,23 @@
   },
   {
    "repo": "encode/uvicorn",
-   "state": "queued",
+   "state": "spiked",
    "score": 0,
    "facts": {
     "stars": 11232
    },
    "wave": 7,
-   "notes": "asgi server; pure with optional httptools/uvloop accel"
+   "notes": "asgi server; pure with optional httptools/uvloop accel reaped: already converted, see spike-outcomes"
   },
   {
    "repo": "encode/starlette",
-   "state": "queued",
+   "state": "spiked",
    "score": 0,
    "facts": {
     "stars": 12858
    },
    "wave": 7,
-   "notes": "asgi framework; pure anyio-based"
+   "notes": "asgi framework; pure anyio-based reaped: already converted, see spike-outcomes"
   },
   {
    "repo": "evansd/whitenoise",
