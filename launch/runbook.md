@@ -1,0 +1,52 @@
+# Launch runbook — pyscriptc public launch
+
+Status: GREENLIT by owner 2026-12-25 ("proceed with your recommendation do it end to end").
+Target launch day: **Tuesday 2026-01-06** (first full attention week of January; the
+Christmas-New-Year dead zone is terrible for Show HN velocity, and GitHub Trending rewards
+concentration — one day, everything at once).
+
+## The story (honest frame, adversarially reviewed)
+
+Lead: "PyInstaller without the unpacking tax." One file, same CPython semantics, no per-launch
+tempdir extraction, smaller, faster cold — proven by byte-exact oracle diffs across 100+ real
+programs. The native-subset compiler is the roadmap upside, mentioned honestly, never the headline.
+
+Proof hierarchy, strongest first:
+1. The corpus: 100+ real CLIs, byte-exact stdout/stderr/exit semantics vs the CPython oracle,
+   methodology fully public in this repo.
+2. The head-to-head table: pyscriptc vs PyInstaller on 3 reference apps (size, first-run cold,
+   warm cold, RSS) — measured, not asserted. SEE comparison-methodology.md — MUST exist before launch.
+3. Marquee conversions: yt-dlp bit-identical media downloads; fastapi+pydantic rust-core inside
+   the payload; openai/anthropic/boto3 SDKs.
+
+## Workstreams and owners
+
+| # | workstream | artifact | owner | due |
+|---|---|---|---|---|
+| 1 | PyInstaller head-to-head benchmark | comparison table + raw data, in this repo | main thread | 12-29 |
+| 2 | GitHub Action (`uses:` one-liner) | action.yml in sigilco/pyscriptc + docs | main thread | 12-30 |
+| 3 | Homebrew formula | org tap repo pattern | main thread | 12-30 |
+| 4 | mise/aqua registry entries | registry PRs or local plugin docs | main thread | 01-02 |
+| 5 | fence-stats.json backfill | honest corpus stats | main thread | 12-29 |
+| 6 | Upstream respectful issues (5-10) | issues linking showcase artifacts | main thread, owner reviews first one before sending | 01-02 |
+| 7 | Launch content | show-hn-draft.md, devto-article-draft.md — owner edits/approves | this side chat drafts, owner final voice | 01-04 |
+| 8 | Release hygiene | v0.13.x readme quickstart verified cold on a clean machine; pyscriptc.dev landing matches the story | main thread | 01-05 |
+| 9 | `.gitattributes` linguist fix | repo trends as Python | main thread | 12-29 |
+
+## Launch day timeline (all times CET)
+
+- 07:00 — final checks: quickstart cold-run, action works from a fresh repo, showcase release links alive
+- 08:00 — Show HN posted (owner's account — a founder-posted Show HN massively outperforms)
+- 08:05 — dev.to article live (canonical link to repo)
+- 08:10 — r/Python post: the dataset angle, not the product pitch
+- 08:15 — X/Bluesky/Mastodon thread with the 15-second demo clip (compile yt-dlp, run single file)
+- rest of day — owner answers every HN comment within the hour; nothing converts like author-in-thread
+- 20:00 — measure: stars velocity, pip downloads, release asset downloads, HN position
+
+## Hard rules
+
+- No launch before workstreams 1-3 exist. A visitor who can't act in 10 minutes is lost.
+- Every public number traceable to a reproducible artifact in this repo. No rounding up.
+- Island framing discipline: "single-file repackaging with identical interpreter semantics, plus
+  a native-compile subset in active development" — never "compiles Python to native" unqualified.
+- One day, one push. No trickle.
