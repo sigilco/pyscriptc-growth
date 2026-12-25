@@ -7,11 +7,24 @@ Every upstream-facing artifact must survive these questions. If a claim can't, t
 Honest answer for island binaries:
 - **Same-interpreter packaging, like PyInstaller.** We never claim native compilation of payload
   logic in island mode. The embedded CPython executes the project's own sources.
-- Differentiators that ARE true: (1) single binary, **no tempdir unpack at runtime** (PyInstaller's
-  onefile extracts to /tmp every launch — measurable cold-start and AV-scan cost); (2) size — the
-  staging closure drops stdlib/tests and unused deps, measured 2-25x smaller than the pip venv
-  across the corpus; (3) cold-start parity-to-faster because the embedded interpreter boots with
+- Differentiators that ARE true: (1) **no tempdir unpack at runtime** — the default bundle is a
+  binary plus its `pyscriptc-data/` directory, read in place (strace-verified: zero temp writes);
+  PyInstaller's onefile extracts to /tmp every launch — measurable cold-start and AV-scan cost.
+  (2) size — the staging closure drops stdlib/tests and unused deps; even counting the data
+  directory (typically 0.1-2.4MB on top of the binary), measured 2-25x smaller than the pip venv
+  across the corpus. (3) cold-start parity-to-faster because the embedded interpreter boots with
   frozen-path imports, no site scanning.
+
+## CORRECTION (2026-12-25) — the distribution unit is a bundle, not a single file
+
+An earlier draft of this doc said "single binary". Empirically wrong: the default compile produces
+a binary that requires its sibling `pyscriptc-data/` tree at runtime (module sources embed, but
+package data and dist-info metadata live in the staged tree). The honest distribution unit is a
+two-part directory bundle, comparable to PyInstaller onedir — still self-contained, still no python
+install required, but NOT one file. A `--onefile` mode exists (payload appended to a stub,
+extracted at runtime) but currently fails metadata resolution in island payloads — treat as broken
+until the gap closes. Size numbers in spike one-pagers compare binary-only vs venv; bundle totals
+add the data sizes recorded per-spike, and the wins survive the correction.
 - Nuitka DOES compile python to C — different category. We do not compare against it in island
   mode. The native lane is pyscriptc's separate mode and is never implied in island pitches.
 
