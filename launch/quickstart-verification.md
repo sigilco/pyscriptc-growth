@@ -41,3 +41,6 @@ Caveats the quickstart must carry:
   clean, but the quickstart should say "a system C compiler" in requirements.
 - **env -i / minimal systemd environments refuse on v0.13.x** (#2543) — fixed in #2544, unreleased.
   Hard evidence the launch release must carry the island line, not v0.13.1 as-is.
+- `uv tool install pyscriptc` verified working (uv picks the 3.14 interpreter on a 3.14 host; the
+  shim lands in ~/.local/bin which needs PATH on some machines — uv prints its own hint). Caveat
+  stands: on machines where uv resolves a <3.14 python the compile hits #2546.
