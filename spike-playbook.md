@@ -264,3 +264,15 @@ deque-slot-refusal). Recreate it after each merge train lands:
 git checkout -B compile-host master
 # merge whatever fix branches remain open
 ```
+
+## the __main__.py entry rule (2026-12-25, cost an afternoon)
+
+a program compile reads `__main__.py` as the entry point - a vtree whose shim
+is named anything else compiles "successfully" into a binary that runs nothing
+(rc=0, empty output, moduleTopLevel=native with zero functions). every compile
+artifact from such a tree is a broken-invocation artifact: compile-TIME fence
+evidence stands (analysis is tree-wide, not entry-rooted), but any runtime
+silence is meaningless. name the shim `__main__.py`, keep the shim.py copy for
+readability. corollary: because analysis is tree-wide, hiding the closure from
+the compiler with dynamic imports does NOT work - every vendored module is
+analyzed regardless of reachability.
