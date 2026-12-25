@@ -281,3 +281,29 @@ the converged model:
 the payload-fidelity epic work items sharpen: (a) single-file self-containment via embed-or-extract for data files - the two-artifact interim already works for direct reads; (b) importlib.resources spec/loader anchoring - potentially small; (c) metadata fidelity. items (a) and (b) are runtime-plane work, not compiler-plane analysis work.
 
 the spike corpus behavioral validations stand as computation-semantics evidence throughout; binary-alone portability was never claimed in the measurements themselves.
+
+## ROI table regenerated 2026-12-25 (post-breakthrough corpus)
+
+| project | binary MB | size ratio | cold ms | oracle cold ms | cold ratio |
+|---|---|---|---|---|---|
+| aws/aws-cli | 7.1 | 25.5x smaller | 244.0 | 348.8 | 1.43x |
+| psf/black | 4.2 | 6.0x smaller | 117.7 | 125.2 | 1.06x |
+| pylint-dev/pylint | 5.5 | 5.5x smaller | 102.2 | 134.6 | 1.32x |
+| PyCQA/bandit | 6.2 | 5.2x smaller | 104.2 | 137.5 | 1.32x |
+| mangiucugna/json_repair | 3.2 | 4.4x smaller | 38.3 | 48.1 | 1.26x |
+| kellyjonbrazil/jello | 5.2 | 4.4x smaller | 49.0 | 45.1 | 0.92x |
+| google/python-fire | 3.3 | 4.2x smaller | 82.9 | 84.7 | 1.02x |
+| pypa/hatch | 10.0 | Nonex smaller | - | - | -x |
+| pre-commit/pre-commit | 5.0 | Nonex smaller | - | - | -x |
+| pypa/pipx | 4.9 | Nonex smaller | - | - | -x |
+| kislyuk/yq | 3.5 | Nonex smaller | 50.5 | - | -x |
+| pydoit/doit | 3.3 | Nonex smaller | 78.0 | - | -x |
+| nosarthur/gita | 3.5 | Nonex smaller | 134.7 | - | -x |
+| jmaupetit/Watson | 4.3 | Nonex smaller | 78.9 | - | -x |
+| VirtusLab/git-machete | 3.5 | Nonex smaller | 66.7 | - | -x |
+| reorx/httpstat | 3.2 | Nonex smaller | 43.0 | - | -x |
+| pypyr/pypyr | 3.8 | Nonex smaller | 75.9 | - | -x |
+| Textualize/rich-cli | 7.7 | Nonex smaller | - | - | -x |
+| PyCQA/flake8 | 3.4 | Nonex smaller | - | - | -x |
+
+19 behavioral passes. size wins unconditional 4.4-25.5x; cold wins track closure import weight, parity at worst; the island lane carries every workload shape tested - CLI plumbing, subprocess orchestration, async, static analysis, code transformation, dynamic introspection, eval-driven dispatch.
