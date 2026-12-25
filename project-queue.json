@@ -4379,7 +4379,7 @@
   },
   {
    "repo": "localstack/awscli-local",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4400,7 +4400,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "thin wrapper: execs the aws cli with endpoint overrides - the compilability evidence is the aws-cli spike itself"
   },
   {
    "repo": "BoboTiG/python-mss",
@@ -4865,7 +4866,7 @@
   },
   {
    "repo": "flozz/rivalcfg",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4893,11 +4894,12 @@
     "license": "WTFPL"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "hardware-gated (SteelSeries devices) + hidapi extension-central"
   },
   {
    "repo": "alichtman/stronghold",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4923,7 +4925,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "macOS-only system configuration - platform-gated"
   },
   {
    "repo": "Comfy-Org/comfy-cli",
@@ -4954,7 +4957,7 @@
   },
   {
    "repo": "Guake/guake",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4977,11 +4980,12 @@
     "license": "GPL-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "GTK GUI application - requires a display server"
   },
   {
    "repo": "dexpota/kitty-themes",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -5006,11 +5010,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "not an application: a theme collection"
   },
   {
    "repo": "jimmy201602/webterminal",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -5040,7 +5045,8 @@
     "license": "LGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography+pillow central, django server application rather than a CLI"
   },
   {
    "repo": "trehn/termdown",
@@ -5072,7 +5078,7 @@
   },
   {
    "repo": "rcaloras/bashhub-client",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -5097,11 +5103,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated: core behavior requires a bashhub cloud account"
   },
   {
    "repo": "mfat/sshpilot",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -5125,11 +5132,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography+lxml central, GTK GUI"
   },
   {
    "repo": "TomasTomecek/sen",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -5158,11 +5166,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "environment-gated (docker daemon) curses TUI, unmaintained"
   },
   {
    "repo": "Significant-Gravitas/AutoGPT",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 5,
@@ -5192,11 +5201,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "multi-service server platform, not a CLI application shape"
   },
   {
    "repo": "langgenius/dify",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 5,
@@ -5226,7 +5236,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "multi-service server platform, not a CLI application shape"
   },
   {
    "repo": "assafelovic/gpt-researcher",
@@ -5299,7 +5310,7 @@
   },
   {
    "repo": "Usagi-org/ai-goofish-monitor",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 5,
@@ -5329,7 +5340,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "playwright+pillow central, browser-automation environment-gated"
   },
   {
    "repo": "InstaPy/InstaPy",
