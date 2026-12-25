@@ -39395,10 +39395,11 @@
   },
   {
    "repo": "iojw/socialscan",
-   "state": "queued",
+   "state": "spiked",
    "stars": 1887,
    "desc": "Python library for accurately querying username and email us",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "cli-surface-pass; async divergence flagged"
   },
   {
    "repo": "joelibaceta/video-to-ascii",
