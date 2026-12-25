@@ -39552,13 +39552,15 @@
   },
   {
    "repo": "jtbx/caller",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "intake: repo does not exist (404) - candidate-name hallucination in wave-2, recorded"
   },
   {
    "repo": "peopledoc/vault-cli",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "intake: repo does not exist (404) - candidate-name hallucination in wave-2, recorded"
   },
   {
    "repo": "dbcli/litecli",
@@ -39580,8 +39582,9 @@
   },
   {
    "repo": "rsalmei/about-time",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "not-a-cli: library"
   },
   {
    "repo": "pypi/warehouse",
@@ -39603,8 +39606,9 @@
   },
   {
    "repo": "elviswolcott/dockly",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "intake: repo does not exist (404) - candidate-name hallucination in wave-2, recorded"
   },
   {
    "repo": "lincolnloop/python-qrcode",
@@ -39613,8 +39617,9 @@
   },
   {
    "repo": "hacckebarn/changeme",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "intake: repo does not exist (404) - candidate-name hallucination in wave-2, recorded"
   },
   {
    "repo": "goelhardik/ignore",
