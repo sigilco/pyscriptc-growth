@@ -38250,9 +38250,9 @@
     },
     {
       "repo": "PyCQA/flake8",
-      "state": "queued",
+      "state": "spiked",
       "source": "neighbor-discovery",
-      "notes": "tier-1 marquee target added post-funnel-inversion"
+      "notes": "island success post-shim; byte-exact; #2519 second instance"
     }
   ]
 }
