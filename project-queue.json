@@ -1744,7 +1744,7 @@
     },
     {
       "repo": "TheR1D/shell_gpt",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -1774,7 +1774,8 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "intake re-score: pydantic_core + jiter compiled extensions are central (openai client core), plus rich in closure (typevar #2514); oracle itself needs API key config"
     },
     {
       "repo": "realiti4/claude-swap",
