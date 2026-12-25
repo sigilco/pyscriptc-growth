@@ -39373,10 +39373,12 @@
   },
   {
    "repo": "gitless-vcs/gitless",
-   "state": "queued",
+   "state": "skip",
    "stars": 1949,
    "desc": "A simple version control system built on top of Git",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake: pygit2/libgit2 hard extension central - oracle itself fails to build on modern toolchain; entire porcelain is the binding",
+   "fence": "extensions"
   },
   {
    "repo": "ycd/manage-fastapi",
