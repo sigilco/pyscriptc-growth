@@ -37959,6 +37959,11 @@
       "full_name": "tmuxp/tmuxp",
       "state": "skip",
       "notes": "environment-gated: libtmux requires tmux>=3.3a, box has 3.2"
+    },
+    {
+      "full_name": "kislyuk/yq",
+      "state": "spiked",
+      "notes": "behavioral pass; negative-ROI cold data point"
     }
   ]
 }
