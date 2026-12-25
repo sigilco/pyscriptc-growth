@@ -215,7 +215,7 @@
   },
   {
    "repo": "yt-dlp/yt-dlp",
-   "state": "watch",
+   "state": "queued",
    "score": 40,
    "scorecard": {
     "distribution_pain": 30,
@@ -4605,7 +4605,7 @@
   },
   {
    "repo": "jkwill87/mnamer",
-   "state": "blocked",
+   "state": "spiked",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4636,7 +4636,8 @@
     "pyscriptc#2513",
     "ps1001-needs-annotation"
    ],
-   "notes": "compile refusal on dateutil PS1001 annotation fences; partial-closure compile emits but runtime-fails on omitted modules; second #2513 silent-non-emission observation"
+   "notes": "compile refusal on dateutil PS1001 annotation fences; partial-closure compile emits but runtime-fails on omitted modules; second #2513 silent-non-emission observation",
+   "verdict": "behavioral-pass: byte-exact rename pipeline (converted post-#2520)"
   },
   {
    "repo": "pikpikcu/airecon",
