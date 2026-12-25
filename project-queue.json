@@ -6202,7 +6202,7 @@
     },
     {
       "repo": "achillesrasquinha/pipupgrade",
-      "state": "queued",
+      "state": "skip",
       "score": 31,
       "scorecard": {
         "distribution_pain": 10,
@@ -6229,7 +6229,8 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "oracle broken at intake: pipupgrade fails to import on python 3.12 (pre-py3.12-era codebase) - no baseline possible"
     },
     {
       "repo": "joeynyc/hermes-hud",
