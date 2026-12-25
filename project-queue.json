@@ -40080,6 +40080,62 @@
    "facts": {},
    "wave": 9,
    "notes": "flask dep - verify standalone depth"
+  },
+  {
+   "repo": "openai/openai-python",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 10,
+   "notes": "post-force: httpx-based pure SDK, the LLM class head"
+  },
+  {
+   "repo": "anthropics/anthropic-sdk-python",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 10,
+   "notes": "post-force: same shape as openai"
+  },
+  {
+   "repo": "fastapi/sqlmodel",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 10,
+   "notes": "post-force: pydantic+sqlalchemy bridge, fastapi ecosystem"
+  },
+  {
+   "repo": "pydantic/pydantic-settings",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 10,
+   "notes": "post-force: pydantic ecosystem core"
+  },
+  {
+   "repo": "python-cattrs/cattrs",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 10,
+   "notes": "post-force: attrs-based serialization"
+  },
+  {
+   "repo": "boto/boto3",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 10,
+   "notes": "aws-sdk class head; aws-cli closure partially proven"
+  },
+  {
+   "repo": "boto/botocore",
+   "state": "queued",
+   "score": 0,
+   "facts": {},
+   "wave": 10,
+   "notes": "boto3 core"
   }
  ]
 }
