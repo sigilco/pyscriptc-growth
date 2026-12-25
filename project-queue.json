@@ -3146,7 +3146,7 @@
   },
   {
    "repo": "vulnersCom/getsploit",
-   "state": "queued",
+   "state": "skip",
    "score": 33,
    "scorecard": {
     "distribution_pain": 10,
@@ -3176,7 +3176,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "extension-central at startup: pydantic_core (rust) loads on the --help path, no pure fallback in pydantic v2; brotli/ijson/isal extensions also in closure. evidence: probe run of the console entry loads pydantic_core before any output. unrealized prize: pip cold start 1040ms - the heaviest measured - which is what extension-centrality costs the program."
   },
   {
    "repo": "lxgr-linux/pokete",
@@ -3210,7 +3211,7 @@
   },
   {
    "repo": "pimutils/khal",
-   "state": "queued",
+   "state": "spiked",
    "score": 33,
    "scorecard": {
     "distribution_pain": 10,
