@@ -295,3 +295,14 @@ vs `-m` execution - rc=120 silent death for poetry. the correct shim replicates
 the exact `-m` context: `runpy.run_module("poetry", run_name="__main__")`
 inside the program `__main__.py`. direct `main()` calls or exec'ing the
 package `__main__.py` are NOT equivalent even with identical argv.
+
+## mypyc-wheeled deps: strip the .so, keep the pure fallback (2026-12-25)
+
+charset-normalizer and similar mypyc-wheeled packages trigger PS4302 when the
+host scan resolves them - even vendored. the vendor practice: delete the
+`*.so` files from the vendored package copy. these packages ship pure-python
+fallbacks by design (slower, byte-identical behavior), so the closure compiles
+and behaves exactly. NOTE the deeper truth: extension .so loading WORKS in
+island payloads (pydantic-core/jiter/cryptography all proven), so PS4302's
+"bundle carries pure Python only" premise is outdated for vendored dists -
+the refusal is a host-scan artifact, tracked in #2527.
