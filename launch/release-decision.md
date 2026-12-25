@@ -37,16 +37,17 @@ has no final artifact to verify.
 
 ## Update — the cherry-pick cost evaporates (measured 2026-12-25)
 
-`git log v0.13.1..master` is exactly 29 commits, ALL of them CI-green merged increments, and
+`git log v0.13.1..master` is now 36 commits, ALL of them CI-green merged increments, and
 NONE of them is the paused v0.14.0-milestone rearchitecture work — that lives in open issues
-and unmerged PRs, not on master. The island arc is the top slice (9 commits), the rest are
+and unmerged PRs, not on master. The island arc is the top slice, the rest are
 self-contained native-lane increments (bytearray, hash family, sys.getrefcount, sandboxing
 layer 1, emit-lib lane, cached driver) that each shipped green and reversible.
 
-So option B collapses to: **tag master as v0.13.2 once the remaining island-line PRs merge**
-(#2532 #2539 #2544 #2545 #2551). Zero cherry-picking, zero divergence — the master the launch
-validates is byte-identical to the release. The only thing the owner is actually deciding is
-the version number, i.e. what the v0.14.0 milestone means. Recommendation stands: v0.13.2.
+So option B collapses to: **tag master as v0.13.2 at the post-train island-line commit**
+(`92aab62c`, or a later master only after re-running the launch verification). Zero
+cherry-picking, zero divergence — the master the launch validates is byte-identical to the
+release. The only thing the owner is actually deciding is the version number, i.e. what the
+v0.14.0 milestone means. Recommendation stands: v0.13.2.
 
 ## Re-measurement complete (2026-12-25)
 
@@ -56,3 +57,12 @@ used for the builds is byte-identical to that master tree. The published table
 now carries the new cells: warm starts 1.6x-3.2x for pyscriptc, PyInstaller
 creates 37-84 files under `/tmp/_MEI...` per launch versus zero for pyscriptc,
 and the size/RSS/first-cold losses ship honestly.
+
+## Release-scope freeze decision (2026-12-25)
+
+Non-launch implementation PRs should stay unmerged until v0.13.2 is cut, even when green.
+In particular the ARC allocator-hardening PR (#2557) is fully green but is memory-hardening
+scope, not island-launch scope; merging it before the cut would make the validated
+benchmark/quickstart commit stale for no launch benefit. The same freeze applies to the
+dynval stack (#2548/#2553): repair and keep it green, but merge it after the release unless
+the owner explicitly chooses to re-verify and widen scope.
