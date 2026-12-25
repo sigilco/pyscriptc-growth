@@ -39590,8 +39590,9 @@
   },
   {
    "repo": "sdispater/pendulum",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "not-a-cli: library, no application surface"
   },
   {
    "repo": "aio-libs/aiohttp-devtools",
@@ -39616,13 +39617,15 @@
   },
   {
    "repo": "goelhardik/ignore",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "intake: not a real project surface"
   },
   {
    "repo": "micheles/decorator",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "not-a-cli: library"
   },
   {
    "repo": "ZoranPandovski/al-go-rithms",
@@ -39631,8 +39634,9 @@
   },
   {
    "repo": "gilbertchen/duplicacy",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "not-python: go project"
   },
   {
    "repo": "postlund/pyatv",
