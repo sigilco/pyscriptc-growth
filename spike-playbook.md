@@ -165,3 +165,12 @@ site-packages can carry BOTH `name.py` (a compat shim) and the `name/` package �
 ships `attr.py` (re-exporting dry_attr) beside real attrs. The island finder inverts CPython's
 precedence (#2523: packages should win), binding the shim and breaking consumers. Vendor fix:
 delete the shadowing module file from the vtree when the package is the intended binding.
+
+## Vendor pattern 8: ctypes-loaded system libraries (the libpq class)
+
+psycopg3 "pure python" mode is pure-python *python code* but ctypes-loads libpq from the host at
+runtime. Such closures compile fully pure, and the island binary works — but inherits a host
+system-library dependency that neither pip venvs nor island binaries bundle. Redistribution caveat,
+not a fence: validate on a host with the library present (libpq5 for postgres), and document the
+dependency in any upstream-facing artifact. Same class: libgit2/pygit2 (harder — no pure fallback),
+sqlite3 (stdlib, always present), libssl (python's ssl handles it).
