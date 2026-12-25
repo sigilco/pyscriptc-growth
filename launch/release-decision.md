@@ -47,3 +47,13 @@ So option B collapses to: **tag master as v0.13.2 once the remaining island-line
 (#2532 #2539 #2544 #2545 #2547). Zero cherry-picking, zero divergence — the master the launch
 validates is byte-identical to the release. The only thing the owner is actually deciding is
 the version number, i.e. what the v0.14.0 milestone means. Recommendation stands: v0.13.2.
+
+## Re-measurement note (added 12-25 late)
+
+The comparison table cells for pyscriptc were measured before the
+scan-junk fix (#2545, merged 12-25): sqlite-utils carried vendored-closure
+duplication in its 15.14MB. Post-fix rebuilds shrink several payloads
+materially (ssh-audit 30.9 to 14.5MB in the spike margins). The published
+table must be re-measured against the release-candidate build, not the
+12-25 artifacts — same machine same hour, both builders, per the
+methodology. The PyInstaller column does not move.
