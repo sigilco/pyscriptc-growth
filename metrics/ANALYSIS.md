@@ -502,3 +502,11 @@ dependencies; the honest numbers live in
    fork mechanism the two counterexamples expose.
 4. The crash-class correctness bugs (#2516 span-synthesis, #2517
    lowering KeyError) as correctness work rather than gate work.
+
+## Third cycle synthesis (2026-12-25 afternoon)
+
+the compile-side wall shape changed again. after #2521 (emulation), #2525 (group resources), #2529 (transitive exclusion), #2531 (.py staging), #2532 (stdout dunder), #2534 (slot refusal) the queue no longer dies in compiler internals - it dies at exactly one place: the mixed-plane seam (#2536). vendored closures statistically guarantee a compiled/island split across their modules; the crossing refuses and no force-all-island flag exists. fastapi/pydantic is the marquee instance; the same wall stands in front of every large closure whose modules are unevenly lowerable.
+
+the seam is now the highest-ROI compiler item by a wide margin: one capability (force-all-island routing, or seam tolerance in the island->compiled direction) unblocks the entire pydantic/fastapi ecosystem plus a tail of large closures. second is the emit duplicate-collision class (#2537, textual) - smaller blast radius but a hard crash in a fully-pure closure.
+
+the open theoretical question behind the seam: extension .so loading in embed-bundle payloads. pydantic-core is a rust extension; even with the seam closed, whether the island loader can bind a .so against the statically embedded libpython is unproven. if it cannot, the pydantic ecosystem stays fenced regardless and the honest answer is the pin-route (fastapi<0.100 + pydantic<2) or the compile-native serve/App migration path. the probe ordering matters: close the seam first, then the .so question becomes measurable.
