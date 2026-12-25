@@ -28,10 +28,9 @@ with the native lane as roadmap upside, never the headline. Concrete deltas:
 - `uv tool install pyscriptc` — verified working in a clean container. The #2546 version
   coupling is properly fixed in merged PR #2551 (bytecompile through the pack's own interpreter,
   validated on a 3.13 host): no python-version pin is needed on this line.
-- ADD the second line every reader needs next: the exact compile command validated in the
-  cold container, `pyscriptc compile app.py --skip-check --emit bin -o app --embed-python bundle
-  --onefile --strip-runtime` (or the canonical `build` spelling once v0.14.0 canonizes it —
-  the deprecation hint says compile is deprecated).
+- ADD the second line every reader needs next: the exact canonical command validated on the
+  release tree, `pyscriptc build app.py --skip-check --emit bin -o app --embed-python bundle
+  --onefile --strip-runtime`. The artifact lands at `app.onefile`.
 
 ## What must not ship
 

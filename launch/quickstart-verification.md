@@ -68,3 +68,15 @@ layout - the shapes real projects carry. The bare-flat failure is silent
 (rc=0, 2ms, no output); until #2554 lands a guard, anyone hand-writing a
 minimal repro hits it. The shortest honest quickstart is therefore a
 package-layout project, not a bare file.
+
+## Release-tree cold verification (2026-12-25, master 92aab62c)
+
+The exact quickstart chain now passes on the post-merge release tree:
+
+1. clean `python:3.13` container, `pip install git+https://github.com/sigilco/pyscriptc.git@92aab62cc37d4cda181c51f644635cfb4b49f913`
+2. `python -m pyscriptc build app.py --skip-check --emit bin -o hello --embed-python bundle --onefile --strip-runtime`
+3. 14MB `hello.onefile` produced successfully on the 3.13 host
+4. binary copied into `debian:bookworm-slim` with no python, pip, or venv: correct output, rc=0
+5. the same binary under `env -i`: correct output, rc=0
+
+This closes the cold-start hazards for the launch quickstart: the host-python caveat (#2546) and the HOME-less runtime caveat (#2543) are both gone on the release tree.
