@@ -5754,7 +5754,7 @@
     },
     {
       "repo": "reorx/httpstat",
-      "state": "queued",
+      "state": "spiked",
       "score": 31,
       "scorecard": {
         "distribution_pain": 10,
@@ -5777,7 +5777,8 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "behavioral pass byte-exact (curl subprocess driving correct); validation #12"
     },
     {
       "repo": "arxhr007/Aliens_eye",
