@@ -158,3 +158,10 @@ proven on sqlitebiter (`No package metadata was found for nbformat` -> clean run
 ## vendor pattern: dash-named dynamic module rewrite (2026-12-25)
 
 rich's versioned unicode tables ship as `unicode17-0-0.py` - valid for import_module but outside payload discovery (#2522). vendor rewrite: rename the files to underscored names AND sed the constructing code consistently (`version.replace(".", "-")` -> `"_"` in rich/_unicode_data/__init__.py). semantics-preserving since the name construction and the filenames change together. generalizes to any library that computes non-identifier module names dynamically - the rewrite must cover both sides of the construction.
+
+## vendor pattern: shadowing-module deletion (2026-12-25)
+
+site-packages can carry BOTH `name.py` (a compat shim) and the `name/` package — kb's closure
+ships `attr.py` (re-exporting dry_attr) beside real attrs. The island finder inverts CPython's
+precedence (#2523: packages should win), binding the shim and breaking consumers. Vendor fix:
+delete the shadowing module file from the vtree when the package is the intended binding.
