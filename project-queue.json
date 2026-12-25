@@ -39252,10 +39252,11 @@
   },
   {
    "repo": "donnemartin/haxor-news",
-   "state": "queued",
+   "state": "skip",
    "stars": 4090,
    "desc": "Browse Hacker News like a haxor: A Hacker News command line ",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake: interactive-only surface - prompt_toolkit TUI with no batch mode; no byte-comparable oracle workflow exists"
   },
   {
    "repo": "bchao1/bullet",
@@ -39451,10 +39452,11 @@
   },
   {
    "repo": "mov-cli/mov-cli",
-   "state": "queued",
+   "state": "skip",
    "stars": 1356,
    "desc": "Watch everything from your terminal.",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake: validation-gated - core workflow scrapes streaming sites (oracle-unstable), pydantic-core central on the config path even though lazy at startup"
   },
   {
    "repo": "stampery/mongoaudit",
