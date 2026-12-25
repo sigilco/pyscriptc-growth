@@ -92,3 +92,19 @@ bundle does not carry) or extension execution.
 4. Then the breadth program (PS2002 stdlib migration) starts paying:
    with applications RUNNING correctly through the island, native-lane
    migration becomes measurable per-module instead of theoretical.
+
+
+## ROI inversion boundary (added after the yq spike)
+
+The island lane is NOT a universal cold-start win. yq (pip cold 32ms, trivial import
+work) runs 1.57x SLOWER cold and 1.6x RSS as a binary; tox (pip cold 316ms, heavy
+pluggy registration) won 115ms absolute. The island lane replaces import-time work
+with a fixed embedded-interpreter boot cost: closures whose pip cold start is already
+near the interpreter floor gain nothing and pay the boot. Estimated crossover:
+~60-80ms of pip cold start. Size wins are unconditional (4-11x across all spikes).
+RSS is consistently 1.3-1.6x worse across all spikes regardless of direction.
+
+Strategic read: the island lane is the distribution-format win; only the native
+lane removes the embedded-interpreter constant. PS2002 breadth work is what turns
+the latency regression class into a win.
+
