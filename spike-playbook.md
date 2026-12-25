@@ -210,3 +210,7 @@ Gotchas, all empirical:
 ## Exclude-file gotcha: the trailing newline
 
 `"--bundle-exclude" matching is exact-string` — and a `--bundle-exclude` list built with `"\n".join(roots)` (no trailing newline) concatenates the last root with whatever is appended later, producing a garbage token that matches nothing. Always write the trailing newline. Symptom in the compile log: `warning: pygmentscharset_normalizer declared extern` — two roots fused.
+
+## Dist-infos are plugin registries, not just version metadata
+
+Vendor pattern 4 (dist-info vendoring) matters beyond `importlib.metadata.version`: plugin systems resolve extensions through entry-point groups — markdown extensions (`markdown.extensions` group, e.g. `toc`), pytest plugins (`pytest11`), sphinx extensions, flake8 plugins. Missing dist-infos degrade these silently to fallback import paths that fail (`ModuleNotFoundError: No module named 'toc'` — markdown falling back to dot-notation import of the bare name). Vendor ALL dist-infos of the closure's packages, not only the application's.
