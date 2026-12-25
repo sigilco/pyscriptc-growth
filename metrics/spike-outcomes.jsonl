@@ -68,3 +68,5 @@
 {"repo": "jlevy/repren", "ts": "2026-12-25T06:21:09.238667Z", "verdict": "behavioral-pass", "size_mb": 3.0, "pip_size_mb": 14, "cold_ms": 73, "pip_cold_ms": 108, "notes": "byte-exact file rewrite + stdout; zero-dep lane"}
 {"repo": "kblin/ncbi-genome-download", "ts": "2026-12-25T06:25:49.153582+00:00", "verdict": "behavioral-pass", "size_mb": 3.6, "pip_size_mb": 18, "cold_ms": 130, "pip_cold_ms": 155, "notes": "byte-identical real genome download (gzip+decompressed); write path; #2509 route-around"}
 {"repo": "pybuilder/pybuilder", "ts": "2026-12-25T06:29:12.968074+00:00", "verdict": "runtime-fenced", "notes": "new #2515 shape: subprocess-to-python packaging.markers probing, startup-central"}
+{"repo": "0k/shyaml", "ts": "2026-12-25T06:31:21.450773+00:00", "verdict": "behavioral-pass", "size_mb": 3.2, "pip_size_mb": 17, "cold_ms": 36, "pip_cold_ms": 40, "notes": "6/6 query shapes byte-exact; _yaml extension payload-inert"}
+{"repo": "jarun/pdd", "ts": "2026-12-25T06:31:21.450773+00:00", "verdict": "behavioral-pass", "size_mb": 3.3, "notes": "date/time math byte-exact; dateutil island-correct"}

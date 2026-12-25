@@ -16201,7 +16201,7 @@
   },
   {
    "repo": "0k/shyaml",
-   "state": "queued",
+   "state": "spiked",
    "score": 27,
    "scorecard": {
     "distribution_pain": 10,
@@ -16318,7 +16318,7 @@
   },
   {
    "repo": "jarun/pdd",
-   "state": "queued",
+   "state": "spiked",
    "score": 27,
    "scorecard": {
     "distribution_pain": 10,
