@@ -8,3 +8,5 @@ creation, record insertion, formatted output all correct). `--version` output by
 bookmark paths (encryption features only) — vendored pure-only. The lazy-import verification
 method (stripped-venv import test) now standard practice before writing off extension-adjacent
 closures.
+
+**ROI**: 4.2MB binary vs 37MB venv (**8.8x smaller**).

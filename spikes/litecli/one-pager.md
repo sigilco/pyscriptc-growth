@@ -7,3 +7,5 @@
 __version__` idiom crashes the island finder (CPython aliases `<pkg>.__init__` onto the package
 module; the island finder looks for a literal `__init__` submodule). Filed as
 [#2524](https://github.com/sigilco/pyscriptc/issues/2524) with the one-line vendor rewrite.
+
+**ROI**: 4.3MB binary vs 15MB venv — see spike-outcomes for measurements.
