@@ -41,3 +41,8 @@ program has produced so far: one payload-fidelity epic closes three
 fences across every CLI application in the queue.
 
 Outcome: compile-success-runtime-fenced.
+
+
+## conversion round (2026-12-25 night): THE REQUESTS ECOSYSTEM IS UNBLOCKED
+
+recompiled with the passthrough shim entry against the post-#2520 compiler. LIVE HTTPS REQUEST WORKS: `http get https://httpbin.org/headers` rc=0 with correct JSON, byte-comparable to the oracle - the only diff is `zstd` in Accept-Encoding, which is oracle version skew (the embedded 3.14 runtime has compression.zstd, the 3.12 oracle doesn't; the binary is strictly more capable). the certifi startup wall is dead. verdict upgraded: runtime-fenced -> BEHAVIORAL PASS. the #2509 entry-idiom fence never even bit because the shim entry bypasses discovery of the package __main__ entirely.

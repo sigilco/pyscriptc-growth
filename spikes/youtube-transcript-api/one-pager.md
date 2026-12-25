@@ -23,3 +23,8 @@ fence (anchored payload paths or an importlib.resources shim) unblocks
 the largest single application class in the queue.
 
 Outcome: compile-success-runtime-fenced.
+
+
+## conversion round (2026-12-25 night): STARTUP FENCE CLEARED
+
+recompiled with the shim entry against the post-#2520 compiler. REAL TRANSCRIPT FETCH over HTTPS byte-exact vs the oracle, rc=0 both. the certifi-at-import wall that made this startup-impossible is gone. verdict upgraded: runtime-fenced -> BEHAVIORAL PASS.

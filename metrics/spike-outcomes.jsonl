@@ -53,3 +53,6 @@
 {"repo": "lyz-code/mnamer", "verdict": "behavioral-pass", "conversion": "resource-reader-fix", "date": "2026-12-25"}
 {"repo": "pndurette/gTTS", "verdict": "behavioral-pass", "conversion": "resource-reader-fix", "date": "2026-12-25"}
 {"repo": "gary23w/f-ck_data_brokers", "verdict": "behavioral-pass", "size_mb": 3.6, "pip_size_mb": 16, "cold_ms": 81.9, "pip_cold_ms": 90.8, "date": "2026-12-25"}
+{"repo": "httpie/cli", "verdict": "behavioral-pass", "conversion": "resource-reader-fix", "date": "2026-12-25"}
+{"repo": "jdepoix/youtube-transcript-api", "verdict": "behavioral-pass", "conversion": "resource-reader-fix", "date": "2026-12-25"}
+{"repo": "pypa/pip", "verdict": "behavioral-pass", "conversion": "resource-reader-fix", "date": "2026-12-25"}
