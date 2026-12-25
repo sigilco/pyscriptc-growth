@@ -3655,7 +3655,7 @@
     },
     {
       "repo": "aws/aws-cli",
-      "state": "queued",
+      "state": "blocked",
       "score": 33,
       "scorecard": {
         "distribution_pain": 10,
@@ -3677,7 +3677,12 @@
         "license": "NOASSERTION"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "blocked_by": [
+        "pyscriptc#2513",
+        "untyped-legacy-bracket"
+      ],
+      "notes": "outcome=fences no-binary; 48 PS1001 in urllib3 core; largest closure attempted (168MB); the bracket thesis's most important instance"
     },
     {
       "repo": "dgtlmoon/changedetection.io",

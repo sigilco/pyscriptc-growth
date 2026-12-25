@@ -31,3 +31,4 @@
 {"project": "deadc0de6/dotdrop", "date": "2026-12-25", "outcome": "runtime-fenced", "detail": "resource fence startup-critical via banner file; application-owned data shape; 191ms pip cold unrealized", "binary_bytes": 4690344, "pip_cold_ms": 191.1}
 {"project": "pre-commit/pre-commit", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "round 2 upgrade: hook execution byte-exact in pass and fail cases; argv-passthrough artifact lesson", "binary_bytes": 5022120}
 {"project": "pndurette/gTTS", "date": "2026-12-25", "outcome": "blocked-on-compiler", "detail": "span-synthesis; yielded minimal repro gtts+click for #2516", "binary_bytes": null}
+{"project": "aws/aws-cli", "date": "2026-12-25", "outcome": "blocked-on-compiler", "detail": "bracket: 48 PS1001 in urllib3; outcome=fences silent no-binary (#2513 3rd confirmation); largest closure 168MB 23min", "binary_bytes": null}
