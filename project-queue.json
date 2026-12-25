@@ -39612,8 +39612,9 @@
   },
   {
    "repo": "lincolnloop/python-qrcode",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "spiked",
+   "source": "neighbor-wave-2",
+   "verdict": "behavioral-pass: PNG bit-identical"
   },
   {
    "repo": "hacckebarn/changeme",
