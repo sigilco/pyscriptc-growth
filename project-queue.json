@@ -7354,7 +7354,7 @@
   },
   {
    "repo": "peach-mitao/peach",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 5,
@@ -7379,11 +7379,12 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography+numpy+pillow+grpcio+opencv central - extension-gated"
   },
   {
    "repo": "alexta69/metube",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 5,
@@ -7405,11 +7406,12 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "watchfiles central + yt-dlp/ffmpeg environment-gated server shape"
   },
   {
    "repo": "rommapp/romm",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 5,
@@ -7432,11 +7434,12 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography+pillow+psycopg+bcrypt central - server platform, extension-gated"
   },
   {
    "repo": "mealie-recipes/mealie",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 5,
@@ -7457,11 +7460,12 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "lxml+pillow+psycopg+pydantic_core central - server platform, extension-gated"
   },
   {
    "repo": "sissbruecker/linkding",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 5,
@@ -7483,7 +7487,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography+psycopg+playwright central - server platform, extension-gated"
   },
   {
    "repo": "a1ex4/ownfoil",
@@ -7679,7 +7684,7 @@
   },
   {
    "repo": "AaronL725/grok-register",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -7704,7 +7709,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "lxml central + automation of account registration - outside scope"
   },
   {
    "repo": "HUANGCHIHHUNGLeo/claude-real-video",
@@ -7843,7 +7849,7 @@
   },
   {
    "repo": "ihabunek/toot",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -7865,11 +7871,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated (mastodon accounts) for core behavior; pillow in closure"
   },
   {
    "repo": "wbopan/moffee",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -7894,7 +7901,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "TUI slide presenter - interactive fullscreen"
   },
   {
    "repo": "warpdotdev/themes",
@@ -8135,7 +8143,7 @@
   },
   {
    "repo": "sloria/konch",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -8161,7 +8169,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "interactive shell configurator - core behavior is launching interactive repls"
   },
   {
    "repo": "day50-dev/streamdown",
@@ -8227,7 +8236,7 @@
   },
   {
    "repo": "LazoVelko/Pokemon-Terminal",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -8256,7 +8265,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "desktop-integration: changes terminal/desktop wallpapers"
   },
   {
    "repo": "ggozad/oterm",
@@ -8364,7 +8374,7 @@
   },
   {
    "repo": "pdxlocations/contact",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -8389,7 +8399,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "hardware-gated meshtastic radio client"
   },
   {
    "repo": "ms-jpq/gay",
@@ -8633,7 +8644,7 @@
   },
   {
    "repo": "StackStorm/st2",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -8663,11 +8674,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography+pynacl+orjson central - server platform, extension-gated"
   },
   {
    "repo": "feder-cr/Jobs_Applier_AI_Agent",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -8697,11 +8709,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography+duckdb+playwright central + credential-gated automation"
   },
   {
    "repo": "Avaiga/taipy",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -8731,7 +8744,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "pyarrow central - extension-gated"
   },
   {
    "repo": "X-PLUG/MobileAgent",
@@ -8833,7 +8847,7 @@
   },
   {
    "repo": "pywinauto/pywinauto",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -8863,11 +8877,12 @@
     "license": "BSD-3-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "pywin32 - windows-only"
   },
   {
    "repo": "TideDra/zotero-arxiv-daily",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -8893,7 +8908,8 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "torch central - extension-gated"
   },
   {
    "repo": "OWASP/Nettacker",
@@ -8932,7 +8948,7 @@
   },
   {
    "repo": "Pennyw0rth/NetExec",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -8962,11 +8978,12 @@
     "license": "BSD-2-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography+psycopg central - extension-gated"
   },
   {
    "repo": "sdaqo/anipy-cli",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -8995,11 +9012,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "environment-gated: playback through external mpv/streamlink, scraping-centric workflows"
   },
   {
    "repo": "sensepost/objection",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -9025,7 +9043,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "runtime mobile-instrumentation harness requiring frida/devices - environment-gated"
   },
   {
    "repo": "stamparm/maltrail",
@@ -9090,7 +9109,7 @@
   },
   {
    "repo": "netalertx/NetAlertX",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -9120,11 +9139,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography central - server platform"
   },
   {
    "repo": "CTFd/CTFd",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -9147,7 +9167,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography+pillow+psycopg central - server platform, extension-gated"
   },
   {
    "repo": "microsoft/agent-governance-toolkit",
@@ -9368,7 +9389,7 @@
   },
   {
    "repo": "ArcReel/ArcReel",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -9398,7 +9419,8 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography+numpy+lxml+pillow central - extension-gated"
   },
   {
    "repo": "home-assistant/operating-system",
@@ -9432,7 +9454,7 @@
   },
   {
    "repo": "Yelp/dumb-init",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -9457,11 +9479,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "not python: a C init system"
   },
   {
    "repo": "xhongc/music-tag-web",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -9488,11 +9511,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "pillow central - server platform, extension-gated"
   },
   {
    "repo": "boto/boto3",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -9515,11 +9539,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "library - evidence arrived through the aws-cli spike (the closure itself compiles and runs)"
   },
   {
    "repo": "aws/serverless-application-model",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -9545,7 +9570,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "library+transform tooling - the CLI surface is the sam cli, a different repo"
   },
   {
    "repo": "getmoto/moto",
@@ -9576,7 +9602,7 @@
   },
   {
    "repo": "cloud-custodian/cloud-custodian",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -9606,7 +9632,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography central + credential-gated (cloud accounts) for all core behavior"
   },
   {
    "repo": "ChiefGyk3D/Clouds-Against-Humanity",
