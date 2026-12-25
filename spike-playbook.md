@@ -111,3 +111,8 @@ proven on pipx: four refusal compiles flipped to emission, binary correct. appli
 ## staging completeness check (2026-12-25, from #2519)
 
 before trusting any behavioral measurement, verify the staging copy completed: compare `find pyscriptc-data/vtree -type f | wc -l` against the vtree. the compile can report success with the staging stalled (#2519). if incomplete, copy the vtree over the staging tree manually and note it in the one-pager.
+
+
+### correction on the staging check (2026-12-25 night)
+
+the file-count comparison must exclude .py files: the staged tree copies only non-.py data BY DESIGN. count `find pyscriptc-data/vtree -type f ! -name "*.py"` vs the vtree equivalent. remaining gaps after that correction are real defects. the manual top-up `cp -rn vtree/* pyscriptc-data/vtree/` is still the right workaround because .py-as-data files (virtualenv templates et al) are absent by design, not by defect.

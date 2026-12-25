@@ -328,3 +328,8 @@ getsploit intake probe: pydantic_core (rust) loads on the `--help` path - startu
 ## methodology: isolated-home comparison for stateful tools
 
 fuck-data-brokers exposed a confound: tools keeping state in the user home share it between the oracle and binary runs, so run order leaks into output diffs. harness rule: stateful tools must be compared with isolated HOME directories.
+
+
+## correction: the "#2519 staging stall" was a measurement artifact (2026-12-25 night)
+
+earlier entries in this repo record staging stalls counted as total-files-staged vs total-files-in-vtree. the count was wrong: the staged tree never copies .py files BY DESIGN (the finder serves embedded sources), so .py files account for the gap in every "instance". non-.py data files stage completely and correctly. the REAL defect shape (correctly diagnosed in a controlled probe, posted on #2519): .py files read AS DATA are absent from the staged tree - virtualenv's activate_this.py templates are the marquee casualty (the actual venv-creation wall), plus inspect.getsource() on closure modules. the manual top-up workaround remains valid because it restores those .py-as-data files incidentally. all "N instances of #2519" counts in this repo should be read as instances of the .py-as-data gap where a behavioral symptom existed, or as measurement noise where none did.
