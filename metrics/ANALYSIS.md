@@ -510,3 +510,45 @@ the compile-side wall shape changed again. after #2521 (emulation), #2525 (group
 the seam is now the highest-ROI compiler item by a wide margin: one capability (force-all-island routing, or seam tolerance in the island->compiled direction) unblocks the entire pydantic/fastapi ecosystem plus a tail of large closures. second is the emit duplicate-collision class (#2537, textual) - smaller blast radius but a hard crash in a fully-pure closure.
 
 the open theoretical question behind the seam: extension .so loading in embed-bundle payloads. pydantic-core is a rust extension; even with the seam closed, whether the island loader can bind a .so against the statically embedded libpython is unproven. if it cannot, the pydantic ecosystem stays fenced regardless and the honest answer is the pin-route (fastapi<0.100 + pydantic<2) or the compile-native serve/App migration path. the probe ordering matters: close the seam first, then the .so question becomes measurable.
+
+## Fourth cycle synthesis (2026-12-25 evening): the force-island conversion event
+
+after `--force-island` landed the conversion rate went from selective to
+near-total. single afternoon-evening cascade, all byte-exact: fastapi,
+pydantic 2.x standalone, pydantic-settings, faker, textual, sqlmodel,
+openai, anthropic, boto3, cattrs, celery, jinja2, rich, werkzeug, drf,
+whitenoise, redis-py, pymongo. the count of behavioral passes crossed 95.
+
+what the cascade proves:
+
+1. **the seam (#2536) was THE wall for the ecosystem era of the program.**
+   every pydantic-ecosystem project, every web framework with a plugin
+   closure, every SDK with a validation layer - all fenced by the same
+   statistical plane-split. force-island trades native speedups these
+   closures were never going to get anyway (their hot paths live in
+   extensions: pydantic-core, jiter, cryptography) for a compile that
+   always answers.
+
+2. **rust extensions in-payload are the quiet enabler.** pydantic-core,
+   jiter, cryptography+cffi all load from the onefile extraction cache
+   with zero host dependency. the PS4302 refusal premise ("a bundle
+   carries pure Python only") is outdated for the vendored shape - the
+   host-scan refuses what the payload would happily carry. this is now
+   the top artifact-shaped compiler friction: whack-a-mole excludes on
+   every compile (hypothesis/mypy/charset-normalizer).
+
+3. **the vendoring practice matters more than compiler features now.**
+   full-pip-closure vendoring (diff site-packages vs vtree) eliminates
+   the ModuleNotFoundError iteration loop; runpy shims replicate `-m`
+   execution for console scripts that misbehave under direct import
+   (poetry); `__main__.py` naming is load-bearing.
+
+4. **what still fences**: process-model shapes (ansible's ansiballz
+   worker fork hangs - not payload, not extensions, but fork+exec
+   semantics of the module-shipping machinery), GUI/eventloop binds
+   untested, and the host-scan/PS4302 artifact family above.
+
+5. **honest framing check**: island binaries are same-interpreter
+   packaging. the pitch upstream is size/cold-start/no-tempdir-unpack,
+   never native compilation. binaries run 13-32MB for real closures
+   (vs 60-180MB venvs) with byte-exact behavior as the validation bar.
