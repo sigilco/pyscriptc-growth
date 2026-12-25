@@ -174,3 +174,9 @@ system-library dependency that neither pip venvs nor island binaries bundle. Red
 not a fence: validate on a host with the library present (libpq5 for postgres), and document the
 dependency in any upstream-facing artifact. Same class: libgit2/pygit2 (harder — no pure fallback),
 sqlite3 (stdlib, always present), libssl (python's ssl handles it).
+
+## Vendor pattern 9: the `from .__init__ import` idiom (#2524)
+
+`grep -rn "^from \.__init__ import" vtree/` in the standard scan; sed each hit to `from . import`.
+Behaviorally identical under both CPython and the island finder. Recurring across dbcli-family
+projects (litecli, pgcli). Retires when the finder fix lands.
