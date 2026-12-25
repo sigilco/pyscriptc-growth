@@ -1,11 +1,36 @@
-# pyscriptc-growth
+# pyscriptc validation corpus
 
-The pyscriptc adoption program: target discovery, spike queue, fence statistics, ROI metrics.
+Public validation program for [pyscriptc](https://github.com/sigilco/pyscriptc): compile real-world
+Python CLI tools, byte-compare their behavior against the CPython oracle, and publish the evidence.
 
-- `growth-plan.md` - the GTM strategy: phased funnel, discovery channels, launch gates.
-- `spike-playbook.md` - the spike workflow: assess, queue, implement, measure, contribute.
-- `project-queue.json` - the priority-ordered candidate queue (1200+ projects, consume top-down).
-- `metrics/` - rolling statistics collected from spikes: fence frequency, what compiles, ROI distributions.
-- `spikes/` - one directory per spiked project with the one-pager (baseline vs native, fences, next steps).
+## What's here
 
-Operating rules: scores in the bulk queue are provisional until spike intake re-scores them. Consume top-down among `state=queued`. One project at a time. Metrics land here after every spike, success or failure.
+- `spikes/` — one directory per validated project: behavioral verdict, byte-exactness evidence,
+  baseline vs compiled metrics (size, cold start, RSS), fences hit, honest caveats.
+- `metrics/` — rolling statistics across the corpus: fence frequency (which missing language
+  surfaces block the most projects), outcome distribution, ROI aggregates.
+- `project-queue.json` — the candidate queue, 1200+ Python CLI projects discovered through
+  GitHub topic/code search, scored and consumed top-down.
+- `spike-playbook.md` — the validation methodology: how projects are assessed, compiled,
+  measured, and what contribution etiquette follows (no unsolicited PRs; artifacts first,
+  maintainer opt-in always).
+- `growth-plan.md` — the adoption strategy notes behind the program.
+
+## Reading the evidence
+
+Every spike reports behavioral fidelity first and performance second. "Byte-exact" means the
+compiled binary's stdout/stderr/exit semantics match the CPython oracle on the tested surface —
+including failure paths. Where compilation fails or diverges, the fences are catalogued instead:
+that data drives the compiler's roadmap, and it's published because it's the honest picture.
+
+Island-mode conversions run the same CPython interpreter, repackaged — the pitch for those is
+distribution size, cold-start, and no-tempdir unpacking, never "native compilation".
+Positioning corrections are documented in the spike one-pagers as they happen.
+
+## For maintainers of projects in the queue
+
+If your project appears here: no action is required or expected. Validation is permissionless
+read-only analysis of public code. We never open unsolicited PRs; where a conversion shows real
+value for your users we may open a single respectful issue with the numbers and artifacts,
+and you can ignore it without cost. Want your project validated sooner, or removed from the
+queue? Open an issue here.
