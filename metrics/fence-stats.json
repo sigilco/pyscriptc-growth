@@ -58,13 +58,15 @@
       ]
     },
     "package-data-resources": {
-      "count": 2,
+      "count": 3,
       "projects": [
         "httpie/cli",
-        "jdepoix/youtube-transcript-api"
+        "jdepoix/youtube-transcript-api",
+        "deadc0de6/dotdrop"
       ],
       "example_shapes": [
-        "certifi cacert.pem / pygments+rich data files - payload embeds code not data; FileNotFoundError at startup; same family as importlib.metadata-relocation"
+        "certifi cacert.pem / pygments+rich data files - payload embeds code not data; FileNotFoundError at startup; same family as importlib.metadata-relocation",
+        "dotdrop reads its startup banner from package data - even pure-logic commands die at startup; application-owned data shape distinct from certifi transitive shape"
       ],
       "root_cause": "importlib/resources/_adapters.py:139 Can't open orphan path - payload modules lack filesystem anchors; certifi resolves cacert.pem eagerly at import time, making the fence startup-impossible for the whole requests/httpx ecosystem"
     },

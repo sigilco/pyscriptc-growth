@@ -7826,7 +7826,7 @@
     },
     {
       "repo": "deadc0de6/dotdrop",
-      "state": "queued",
+      "state": "spiked",
       "score": 30,
       "scorecard": {
         "distribution_pain": 10,
@@ -7856,7 +7856,8 @@
         "license": "GPL-3.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "runtime-fenced: startup banner reads package data - resource fence is general startup-critical wall, not certifi-specific; 191ms pip cold = large unrealized win"
     },
     {
       "repo": "JosephLai241/URS",

@@ -28,3 +28,4 @@
 {"project": "pypyr/pypyr", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "byte-exact pipeline execution; dateutil non-gating confirms usage-dependence of bracket fences", "binary_bytes": 3804216, "cold_ms": 75.9, "pip_cold_ms": 81.1}
 {"project": "pypa/hatch", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "round 4 upgrade: hatch new scaffolding byte-exact after argv-passthrough fix; heaviest closure in program", "binary_bytes": 10031912}
 {"project": "PyCQA/bandit", "date": "2026-12-25", "outcome": "blocked-on-compiler", "detail": "span-synthesis #2516; isolated pygments compiles - context-dependent internal error", "binary_bytes": null, "cold_ms": null, "rss_mb": null}
+{"project": "deadc0de6/dotdrop", "date": "2026-12-25", "outcome": "runtime-fenced", "detail": "resource fence startup-critical via banner file; application-owned data shape; 191ms pip cold unrealized", "binary_bytes": 4690344, "pip_cold_ms": 191.1}
