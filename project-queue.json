@@ -4166,7 +4166,7 @@
     },
     {
       "repo": "hauntsaninja/pyp",
-      "state": "queued",
+      "state": "spiked",
       "score": 32,
       "scorecard": {
         "distribution_pain": 10,
@@ -4189,7 +4189,8 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "runtime-fenced: dynamic-codegen namespace failure (PypError NameError); baseline exec confirmed correct in island - application-specific divergence"
     },
     {
       "repo": "zackees/transcribe-anything",
