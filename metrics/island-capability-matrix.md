@@ -19,6 +19,7 @@ oracle. status as of 2026-12-25.
 | package __main__ entry idiom | FENCED - compile-side | #2509: vendored around by module rename |
 | argv[0] fidelity | divergent artifact | #2512: seeded from program directory name |
 | interpreter version identity | divergent by design | embedded 3.14 vs oracle 3.12: warning semantics, sqlite versions, version strings - correct for a self-contained binary, breaks naive byte-oracles |
+| binary relocation | FENCED for metadata-reading apps | watson relocated dies with 'No package metadata was found for td-watson' (#2508 systematic confirmation); apps with source-baked versions (doit) survive relocation |
 
 read: the island lane's execution semantics are essentially complete for
 single-process python. every hole in the matrix is a payload-fidelity or
