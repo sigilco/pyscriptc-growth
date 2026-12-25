@@ -3527,7 +3527,7 @@
     },
     {
       "repo": "GitGuardian/ggshield",
-      "state": "skip",
+      "state": "spiked",
       "score": 33,
       "scorecard": {
         "distribution_pain": 10,
@@ -3557,7 +3557,7 @@
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
       "next": "queued",
-      "notes": "intake-scan: compiled-extension deps central or present: cryptography"
+      "notes": "compile success post-shim; resource-fenced at startup; the compile-time-contrast datapoint"
     },
     {
       "repo": "AstrBotDevs/AstrBot",
