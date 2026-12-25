@@ -3826,7 +3826,7 @@
     },
     {
       "repo": "google/python-fire",
-      "state": "queued",
+      "state": "spiked",
       "score": 32,
       "scorecard": {
         "distribution_pain": 10,
@@ -3846,7 +3846,8 @@
         "license": "NOASSERTION"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "island-lane success; introspection stress test passed; first library-consumption-shape spike"
     },
     {
       "repo": "harelba/q",
