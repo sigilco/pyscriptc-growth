@@ -38185,7 +38185,7 @@
     },
     {
       "repo": "psf/black",
-      "state": "watch",
+      "state": "spiked",
       "score": 36,
       "scorecard": {
         "distribution_pain": 20,
@@ -38198,7 +38198,8 @@
         "note": "ships mypyc-compiled wheels"
       },
       "assessment": "Pain already solved via mypyc - the differentiation story is harder. blib2to3 parser is deeply dynamic. Watch only.",
-      "next": "skip unless mypyc pain emerges in their tracker"
+      "next": "skip unless mypyc pain emerges in their tracker",
+      "notes": "island success post-shim; byte-exact formatting; pure-python beats mypyc cold"
     },
     {
       "repo": "nvbn/thefuck",
