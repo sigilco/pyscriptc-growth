@@ -66,9 +66,11 @@
       ],
       "example_shapes": [
         "certifi cacert.pem / pygments+rich data files - payload embeds code not data; FileNotFoundError at startup; same family as importlib.metadata-relocation",
-        "dotdrop reads its startup banner from package data - even pure-logic commands die at startup; application-owned data shape distinct from certifi transitive shape"
+        "dotdrop reads its startup banner from package data - even pure-logic commands die at startup; application-owned data shape distinct from certifi transitive shape",
+        "virtualenv seed wheels (tox/pipx/hatch/pre-commit/poetry env creation - core workflow impossible in island, wheels present in vtree but anchorless)"
       ],
-      "root_cause": "importlib/resources/_adapters.py:139 Can't open orphan path - payload modules lack filesystem anchors; certifi resolves cacert.pem eagerly at import time, making the fence startup-impossible for the whole requests/httpx ecosystem"
+      "root_cause": "importlib/resources/_adapters.py:139 Can't open orphan path - payload modules lack filesystem anchors; certifi resolves cacert.pem eagerly at import time, making the fence startup-impossible for the whole requests/httpx ecosystem",
+      "note": "Environment-management tool class fully gated: virtualenv reads seed wheels via importlib.resources."
     },
     "compiled-extension-payload": {
       "count": 1,

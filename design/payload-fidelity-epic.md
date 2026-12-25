@@ -27,7 +27,7 @@ five artifact classes, each with measured casualties:
    teach the island's importlib.metadata to resolve them (a meta-path hook or
    a payload-relative fast-path in the embedded interpreter startup).
 
-2. **package data resources** (certifi, dotdrop banner). importlib.resources
+2. **package data resources** (certifi, virtualenv seed wheels (the whole env-management class), dotdrop banner). importlib.resources
    anchor resolution fails with 'Can't open orphan path' because payload
    modules carry no filesystem anchor. startup-critical, not degrading:
    certifi resolves cacert.pem eagerly enough to wall the entire requests/httpx
