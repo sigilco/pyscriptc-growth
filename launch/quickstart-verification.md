@@ -52,3 +52,20 @@ container: python:3.13 + pip install of the branch compiles hello-world to a wor
 onefile. **The python-3.14-host caveat evaporates for the quickstart once #2551 merges**;
 `pip install pyscriptc` on any python >= 3.11 compiles working binaries. The landing install
 line no longer needs the version pin.
+
+## Console-script adoption shapes (2026-12-25 evening)
+
+Validated on master pre-release, `--embed-python bundle --onefile --strip-runtime`:
+
+| shape | entry | result |
+| --- | --- | --- |
+| package layout (`pkg/pkg/main.py`, script `pkg.main:main`) | console script | byte-correct, deps in-payload |
+| src layout (`pkg/src/pkg/main.py`) | console script | byte-correct, deps in-payload |
+| program directory (`__main__.py`) | module body | byte-correct, deps in-payload |
+| bare flat layout (`main.py` at root, no package dir) | console script | DEAD BINARY - #2554 |
+
+The quickstart and the Action's examples should use the package or src
+layout - the shapes real projects carry. The bare-flat failure is silent
+(rc=0, 2ms, no output); until #2554 lands a guard, anyone hand-writing a
+minimal repro hits it. The shortest honest quickstart is therefore a
+package-layout project, not a bare file.
