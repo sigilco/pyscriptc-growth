@@ -34,3 +34,14 @@ functional for client-side probing shapes.
 
 Outcome: island-lane-success-behavioral (live network audit byte-exact;
 argv[0] artifact noted).
+
+## Round 3 (2026-12-25 evening): proper distribution shape
+
+the 3.3MB figure above is the legacy host-mode shape (requires host libpython).
+the proper distribution shape - `--embed-python bundle --onefile --strip-runtime`,
+zero host dependency - measures **13.8MB** for this zero-dependency closure:
+near-parity with the 15MB pip venv, the win being zero-install distribution,
+not size. `--help` byte-exact with the correct usage line (the vendor shim
+assigns sys.argv[0] explicitly, closing the #2512 artifact at vendor level),
+and the live github.com audit byte-exact again in this shape. showcase artifact
+on release showcase-v0.1.

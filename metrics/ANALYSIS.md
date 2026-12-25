@@ -552,3 +552,15 @@ what the cascade proves:
    packaging. the pitch upstream is size/cold-start/no-tempdir-unpack,
    never native compilation. binaries run 13-32MB for real closures
    (vs 60-180MB venvs) with byte-exact behavior as the validation bar.
+
+## sizing correction of record (2026-12-25 evening)
+
+early spike one-pagers report host-mode binary sizes (3-8MB typical) - those
+binaries require a host libpython and are NOT the distribution shape. the
+proper onefile shape adds the embedded CPython runtime payload: real closures
+measure 13-32MB. all launch-facing numbers must come from the proper shape.
+the pip-venv comparisons shift accordingly: for dependency-light closures the
+size story is near-parity (ssh-audit 13.8 vs 15MB), for heavy closures a win
+(fastapi 21 vs 60+MB, boto3 32.5 vs 181MB class). the distribution story -
+zero install, no python on target, no per-launch unpack - is unchanged and is
+the actual pitch.
