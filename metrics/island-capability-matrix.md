@@ -17,7 +17,7 @@ oracle. status as of 2026-12-25.
 | package data resources | FENCED - startup-critical | certifi, dotdrop banner, orphan paths |
 | dist-info metadata | FENCED - relocation | #2508: version queries resolve against compile-time tree |
 | package __main__ entry idiom | FENCED - compile-side | #2509: vendored around by module rename |
-| argv[0] fidelity | divergent artifact | #2512: seeded from program directory name |
+| argv passthrough | works byte-exact (corrected) | direct probe: argv[0] is the invocation path, argv[1:] intact; #2512's original claim does not reproduce - correction comment posted |
 | interpreter version identity | divergent by design | embedded 3.14 vs oracle 3.12: warning semantics, sqlite versions, version strings - correct for a self-contained binary, breaks naive byte-oracles |
 | binary relocation | FENCED for metadata-reading apps | watson relocated dies with 'No package metadata was found for td-watson' (#2508 systematic confirmation); apps with source-baked versions (doit) survive relocation |
 
