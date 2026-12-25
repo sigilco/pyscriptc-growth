@@ -14,8 +14,10 @@ often lands on machines where python isn't installed or shouldn't be touched —
 
 **Measured** (linux x86-64, ssh-audit 3.9.0, pip venv oracle):
 
-- binary size: 3.3MB single file vs 15MB pip venv (4.5x smaller)
-- cold start: 60.1ms vs 62.7ms pip-installed (parity)
+- binary size: 13.8MB single file, zero-install, vs a 15MB pip venv that also requires a python
+  install on the target machine. the honest size story for a zero-dependency closure is
+  near-parity, not a win - the win is no-python-needed distribution
+- cold start: parity with the pip-installed invocation (both ~60ms)
 - behavioral validation: a **live network audit against github.com byte-exact** vs the oracle —
   real TCP sockets, full SSH handshake analysis, 70/70 output lines identical, warnings and all.
   `--help` output line-for-line identical.
@@ -23,7 +25,7 @@ often lands on machines where python isn't installed or shouldn't be touched —
   PyInstaller onefile which re-unpacks every launch (measured in our head-to-head: 3-44 tempdir
   write syscalls per launch for PyInstaller, zero here).
 
-Binary + validation writeup: <showcase-release-link> — the exact vendor steps are in the writeup;
+Binary + validation writeup: https://github.com/sigilco/pyscriptc-growth/releases/tag/showcase-v0.1 — the exact vendor steps are in the writeup;
 the only touch needed was a conventional `__main__.py` entry shim, no source changes.
 
 **The question**: would you want this as a PR — e.g. a release workflow lane that attaches
