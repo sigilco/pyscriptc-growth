@@ -44,3 +44,11 @@ Caveats the quickstart must carry:
 - `uv tool install pyscriptc` verified working (uv picks the 3.14 interpreter on a 3.14 host; the
   shim lands in ~/.local/bin which needs PATH on some machines — uv prints its own hint). Caveat
   stands: on machines where uv resolves a <3.14 python the compile hits #2546.
+
+## #2546 properly fixed (2026-12-25, PR #2551)
+
+The bytecompile now runs through the pack's own CPython — validated in the exact failure
+container: python:3.13 + pip install of the branch compiles hello-world to a working 14MB
+onefile. **The python-3.14-host caveat evaporates for the quickstart once #2551 merges**;
+`pip install pyscriptc` on any python >= 3.11 compiles working binaries. The landing install
+line no longer needs the version pin.

@@ -25,10 +25,9 @@ with the native lane as roadmap upside, never the headline. Concrete deltas:
 
 ## Install line
 
-- `uv tool install pyscriptc` — verify on the cold machine: uv tool install resolves a python
-  for the tool; per #2546 the compile then needs a 3.14 host. Either the quickstart pins
-  `uv tool install --python 3.14 pyscriptc` or #2546's proper fix lands first. This line is
-  load-bearing — it is the first thing every launch reader types.
+- `uv tool install pyscriptc` — verified working in a clean container. The #2546 version
+  coupling is properly fixed in PR #2551 (bytecompile through the pack's own interpreter,
+  validated on a 3.13 host): once merged, no python-version pin is needed on this line at all.
 - ADD the second line every reader needs next: the exact compile command validated in the
   cold container, `pyscriptc compile app.py --skip-check --emit bin -o app --embed-python bundle
   --onefile --strip-runtime` (or the canonical `build` spelling once v0.14.0 canonizes it —
