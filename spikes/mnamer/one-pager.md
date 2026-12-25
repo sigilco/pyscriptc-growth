@@ -18,3 +18,8 @@ startup dies on `FileNotFoundError: Can't open orphan path` - a package-resource
 ## significance
 
 third independent conversion of a blocked-on-compiler spike by the shim (pipx refusal-class, bandit crash-class-span, mnamer refusal-class-untyped) plus rich-cli (crash-class-typevar). the shim's generality across both failure modes and both bracket halves is now established.
+
+
+## conversion round (2026-12-25 evening): RUNTIME FENCE CLEARED
+
+recompiled against the devin/2518-resource-reader compiler (PR #2520). the startup resource fence is gone: `--help` byte-exact, and the full rename pipeline works - `--batch --test` against a fixture directory produced byte-exact output vs the oracle including correct episode/movie renames ("Breaking Bad - S01E01 - Pilot.mp4", "The Matrix (1999).mkv"), ANSI colors, exit code 0. verdict upgraded: runtime-fenced -> BEHAVIORAL PASS. direct evidence of the resource-reader fix's conversion power.
