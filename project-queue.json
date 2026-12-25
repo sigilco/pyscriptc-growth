@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-24",
+ "updated": "2026-12-25T11:04:51.032925Z",
  "notes": [
   "1200+ candidates from GitHub topic/code discovery (see growth-plan.md discovery section).",
   "Scores are provisional: distribution-pain and compilability in bulk entries are heuristic proxies; stage-B spike intake measures ground truth (typed density, dynamic features, dependency closure).",
@@ -39798,6 +39798,126 @@
    "why": "ssh automation - paramiko dependency, cryptography-adjacent",
    "wave": 6,
    "verdict": "fences: paramiko/cryptography extension wall"
+  },
+  {
+   "repo": "sqlalchemy/sqlalchemy",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 12375
+   },
+   "wave": 7,
+   "notes": "orm core of the ecosystem; pure core with optional C accel"
+  },
+  {
+   "repo": "sqlalchemy/alembic",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 4515
+   },
+   "wave": 7,
+   "notes": "migration tooling on sqlalchemy; pure"
+  },
+  {
+   "repo": "benoitc/gunicorn",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 10735
+   },
+   "wave": 7,
+   "notes": "wsgi server; pure python"
+  },
+  {
+   "repo": "celery/celery",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 29434
+   },
+   "wave": 7,
+   "notes": "task queue; pure kombu chain"
+  },
+  {
+   "repo": "encode/uvicorn",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 11232
+   },
+   "wave": 7,
+   "notes": "asgi server; pure with optional httptools/uvloop accel"
+  },
+  {
+   "repo": "encode/starlette",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 12858
+   },
+   "wave": 7,
+   "notes": "asgi framework; pure anyio-based"
+  },
+  {
+   "repo": "evansd/whitenoise",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 2773
+   },
+   "wave": 7,
+   "notes": "static serving; pure"
+  },
+  {
+   "repo": "encode/django-rest-framework",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 30297
+   },
+   "wave": 7,
+   "notes": "drf on django; pure"
+  },
+  {
+   "repo": "redis/redis-py",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 13684
+   },
+   "wave": 7,
+   "notes": "redis client; pure"
+  },
+  {
+   "repo": "mongodb/mongo-python-driver",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 4359
+   },
+   "wave": 7,
+   "notes": "mongo driver; C optional"
+  },
+  {
+   "repo": "pallets/werkzeug",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 6894
+   },
+   "wave": 7,
+   "notes": "wsgi utility core under flask; pure"
+  },
+  {
+   "repo": "pallets/jinja",
+   "state": "queued",
+   "score": 0,
+   "facts": {
+    "stars": 11858
+   },
+   "wave": 7,
+   "notes": "templating; pure"
   }
  ]
 }
