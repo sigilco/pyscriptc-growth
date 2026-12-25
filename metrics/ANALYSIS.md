@@ -249,3 +249,19 @@ the central finding of the growth program so far. everything before this section
 5. the remaining vendoring-shape lesson: runtime import-hook aliasing (awscli's TopLevelImportAliasFinder redirecting botocore/s3transfer into its own tree) is filesystem-dependent and invisible to static closure analysis - the workaround is vendoring the aliased packages top-level. one-line playbook addition.
 
 **revised post-pause priority** (unchanged in ordering, now far better evidenced): payload-fidelity epic first, island-entry compiler surface second (small effort, removes the shim), THEN the crash/refusal bugs as correctness work rather than gate work.
+
+
+## correction 2026-12-25 late afternoon: binaries are not self-contained for data
+
+isolation testing (binary copied to a clean directory) reveals: data-file access resolves against the COMPILE-TIME STAGED vtree path baked at compile time, not against anything embedded or extracted at runtime:
+
+- aws-cli isolated: `aws ec2 help` fails KeyError: 's3' - the service-model data was being read from /tmp/spike-awscli/pyscriptc-data/vtree all along
+- black isolated: dies FileNotFoundError on .../pyscriptc-data/vtree/blib2to3/Grammar.txt - black's grammar data file
+
+what IS self-contained: the python code itself (the island payload modules execute anywhere - botocore's logic demonstrably ran in isolation, failing only on data). what is NOT: any file access by path, whether direct (__file__-relative open) or importlib.resources-shaped. the earlier validations passed because the binaries ran in the presence of their staging directories.
+
+this REVERSES the afternoon's resource-fence refinement: the fence is not narrower than believed but broader - it covers all data-file access, and the relocation defect is not metadata-specific but universal for any data-reading application. the payload-fidelity epic's scope is the full artifact family after all: embed-or-extract data files with correct anchoring, or the binaries are not really binaries.
+
+the compile-time staging dir (pyscriptc-data/vtree next to the output) also explains the tox version-string leak: module __file__ values point into the staged tree because that IS the modules' filesystem anchor at runtime. the island payload is anchored to the staging dir, not embedded-anchored.
+
+the behavioral validations already recorded remain valid as SEMANTIC evidence (the computation is correct when data resolves); what changes is the portability claim. no binary validated so far is distribution-ready.
