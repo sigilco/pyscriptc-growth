@@ -13821,7 +13821,7 @@
   },
   {
    "repo": "GodsScion/Auto_job_applier_linkedIn",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -13851,7 +13851,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "linkedin credential-gated automation plus selenium browser dependency"
   },
   {
    "repo": "sixtysevenlf/dsh-blender-plugin",
@@ -14445,7 +14446,7 @@
   },
   {
    "repo": "nielsfaber/alarmo",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -14470,7 +14471,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "home-assistant integration component - requires HA host"
   },
   {
    "repo": "salesforce/policy_sentry",
@@ -14563,7 +14565,7 @@
   },
   {
    "repo": "mukul975/cve-mcp-server",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -14593,7 +14595,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "MCP server shape, not a CLI application"
   },
   {
    "repo": "budtmo/docker-android",
@@ -14631,7 +14634,7 @@
   },
   {
    "repo": "Sitoi/dailycheckin",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -14661,7 +14664,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated checkin automation across services"
   },
   {
    "repo": "ChristianLempa/boilerplates",
@@ -14721,7 +14725,7 @@
   },
   {
    "repo": "Tecnativa/docker-socket-proxy",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -14741,7 +14745,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "docker socket proxy server shape"
   },
   {
    "repo": "quay/quay",
@@ -14895,7 +14900,7 @@
   },
   {
    "repo": "Ericsson/codechecker",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -14925,7 +14930,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "requires clang static analyzer infrastructure"
   },
   {
    "repo": "tailscale-dev/ScaleTail",
@@ -14991,7 +14997,7 @@
   },
   {
    "repo": "wemake-services/wemake-django-template",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -15019,7 +15025,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "project template, not an application"
   },
   {
    "repo": "Rongronggg9/RSS-to-Telegram-Bot",
@@ -15223,7 +15230,7 @@
   },
   {
    "repo": "guillevc/yubal",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -15252,7 +15259,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "youtube music downloader, marginal plus auth-gated content"
   },
   {
    "repo": "clemcer/LoggiFly",
@@ -15315,7 +15323,7 @@
   },
   {
    "repo": "pynamodb/PynamoDB",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -15336,7 +15344,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "dynamodb ORM library, not an application"
   },
   {
    "repo": "thingsboard/thingsboard-gateway",
@@ -15375,7 +15384,7 @@
   },
   {
    "repo": "Kludex/mangum",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -15405,7 +15414,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "aws lambda ASGI adapter library"
   },
   {
    "repo": "jonrau1/ElectricEye",
@@ -15699,7 +15709,7 @@
   },
   {
    "repo": "nonecap/nonecap-py",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -15725,7 +15735,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "captcha-solving client library, questionable purpose"
   },
   {
    "repo": "frenck/python-wled",
@@ -15758,7 +15769,7 @@
   },
   {
    "repo": "ithaka/apiron",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -15783,11 +15794,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "API client library, not an application"
   },
   {
    "repo": "apify/apify-client-python",
-   "state": "queued",
+   "state": "skip",
    "score": 28,
    "scorecard": {
     "distribution_pain": 10,
@@ -15816,7 +15828,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "apify platform client library"
   },
   {
    "repo": "YunoHost/yunohost",
@@ -16350,7 +16363,7 @@
   },
   {
    "repo": "avantrec/soco-cli",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 10,
@@ -16375,7 +16388,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "sonos hardware-gated network control"
   },
   {
    "repo": "venth/aws-adfs",
@@ -16409,7 +16423,7 @@
   },
   {
    "repo": "IBM/tnz",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 10,
@@ -16435,7 +16449,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "3270 terminal emulator - interactive plus mainframe-host-gated"
   },
   {
    "repo": "cloudsmith-io/cloudsmith-cli",
@@ -16527,7 +16542,7 @@
   },
   {
    "repo": "pwittchen/spotify-cli-linux",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 10,
@@ -16551,7 +16566,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "spotify credential-gated dbus control"
   },
   {
    "repo": "pimutils/todoman",
@@ -16873,7 +16889,7 @@
   },
   {
    "repo": "thombashi/tcconfig",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 10,
@@ -16898,11 +16914,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "linux traffic control - requires root plus network namespaces"
   },
   {
    "repo": "hartwork/grub2-theme-preview",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 10,
@@ -16928,7 +16945,8 @@
     "license": "GPL-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "requires qemu plus grub environment"
   },
   {
    "repo": "georgekhananaev/google-reviews-scraper-pro",
@@ -16966,7 +16984,7 @@
   },
   {
    "repo": "Zaloog/kanban-python",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 10,
@@ -16990,11 +17008,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "interactive TUI - marginal spike value"
   },
   {
    "repo": "vypivshiy/ani-cli-ru",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 10,
@@ -17020,7 +17039,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "media scraping, marginal"
   },
   {
    "repo": "xonsh/xonsh",
@@ -17058,7 +17078,7 @@
   },
   {
    "repo": "idoavrah/terraform-tui",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 5,
@@ -17082,7 +17102,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "interactive TUI - marginal spike value"
   },
   {
    "repo": "FujiwaraChoki/MoneyPrinter",
@@ -17469,7 +17490,7 @@
   },
   {
    "repo": "martinrusev/imbox",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 5,
@@ -17492,7 +17513,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "imap client library, not an application"
   },
   {
    "repo": "certtools/intelmq",
@@ -17566,7 +17588,7 @@
   },
   {
    "repo": "spyoungtech/ahk",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 5,
@@ -17590,7 +17612,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "autohotkey bridge - windows-only plus ahk-runtime-gated"
   },
   {
    "repo": "browser-use/macos-harness",
@@ -17623,7 +17646,7 @@
   },
   {
    "repo": "AzeemIdrisi/PhoneSploit-Pro",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 5,
@@ -17653,11 +17676,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "android exploitation tooling - outside defensive scope"
   },
   {
    "repo": "LyleMi/Learn-Web-Hacking",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 5,
@@ -17681,11 +17705,12 @@
     "license": "CC0-1.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "documentation repo, not an application"
   },
   {
    "repo": "AsjadOooO/Zero-attacker",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 5,
@@ -17715,7 +17740,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "offensive exploitation tooling - outside defensive scope"
   },
   {
    "repo": "mariostoev/finviz",
@@ -17787,7 +17813,7 @@
   },
   {
    "repo": "JoMingyu/google-play-scraper",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 5,
@@ -17811,7 +17837,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "scraping library with thin CLI - marginal"
   },
   {
    "repo": "slive777/OpenAver",
@@ -17948,7 +17975,7 @@
   },
   {
    "repo": "theupdateframework/python-tuf",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 5,
@@ -17975,7 +18002,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "security framework library - CLI surface thin"
   },
   {
    "repo": "Sec-Link/Argus-Agentic-SOC-Platform",
@@ -18070,7 +18098,7 @@
   },
   {
    "repo": "fkie-cad/FACT_core",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 5,
@@ -18092,7 +18120,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "firmware analysis platform - heavyweight server shape"
   },
   {
    "repo": "pypa/pip-audit",
@@ -18215,7 +18244,7 @@
   },
   {
    "repo": "Mailu/Mailu",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 5,
@@ -18245,7 +18274,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "mail server distribution - server platform"
   },
   {
    "repo": "HisMax/RedInk",
