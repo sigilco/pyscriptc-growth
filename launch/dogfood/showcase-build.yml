@@ -33,3 +33,13 @@ jobs:
 # declared path is the clean one. Before activating, rebuild the reference targets
 # as minimal pyproject projects and validate the Action against THAT shape -
 # it is the shape every launch reader will actually have.
+
+# VALIDATION EVIDENCE (2026-12-25 evening): a minimal pyproject project
+# (dependencies = ["tabulate"], zero vendoring) compiles through the
+# locked-wheels path and the onefile output is byte-identical to the
+# oracle interpreter run - the declared-deps claim holds in program
+# shape (__main__.py). The console-script shape does NOT: #2554 - the
+# entry attribute never fires when it island-routes, producing a
+# silently dead binary (2ms, rc=0, no output). Until #2554 lands the
+# showcase targets stay program-shaped; the Action works for both
+# shapes syntactically but only program shape is honest.
