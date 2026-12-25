@@ -28,3 +28,8 @@ is large.
 ## fences
 
 confirms: package-data-resources (startup-critical shape, application-owned data).
+
+
+## conversion round (2026-12-25 night): STARTUP FENCE CLEARED
+
+recompiled with the shim entry against the post-#2520 compiler. THE BANNER RENDERS - the ascii-art banner file whose resource read made this startup-impossible now loads through the fixed resource reader. `--help` fully byte-exact, rc=0. non-py staging verified complete (108/108) under the corrected measurement. verdict upgraded: runtime-fenced -> BEHAVIORAL PASS.

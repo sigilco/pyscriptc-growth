@@ -56,3 +56,4 @@
 {"repo": "httpie/cli", "verdict": "behavioral-pass", "conversion": "resource-reader-fix", "date": "2026-12-25"}
 {"repo": "jdepoix/youtube-transcript-api", "verdict": "behavioral-pass", "conversion": "resource-reader-fix", "date": "2026-12-25"}
 {"repo": "pypa/pip", "verdict": "behavioral-pass", "conversion": "resource-reader-fix", "date": "2026-12-25"}
+{"repo": "deadc0de6/dotdrop", "verdict": "behavioral-pass", "conversion": "resource-reader-fix", "date": "2026-12-25"}
