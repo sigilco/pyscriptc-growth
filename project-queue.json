@@ -1674,7 +1674,7 @@
     },
     {
       "repo": "Aider-AI/aider",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -1704,7 +1704,9 @@
         "license": "Apache-2.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: cffi+numpy+pillow+psutil hard-required - #2510 closes island fallback. skip until extension-payload epic lands."
     },
     {
       "repo": "tqdm/tqdm",
@@ -1806,7 +1808,7 @@
     },
     {
       "repo": "amanusk/s-tui",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -1836,7 +1838,9 @@
         "license": "GPL-2.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: no python dependency manifest - not a python application or nonstandard layout. skip."
     },
     {
       "repo": "tmux-python/tmuxp",
@@ -1872,7 +1876,7 @@
     },
     {
       "repo": "gptme/gptme",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -1902,11 +1906,13 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: tree-sitter hard-required - #2510 closes island fallback. skip until extension-payload epic lands."
     },
     {
       "repo": "evalstate/fast-agent",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -1936,11 +1942,13 @@
         "license": "Apache-2.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: cryptography+duckdb+numpy hard-required - #2510 closes island fallback. skip until extension-payload epic lands."
     },
     {
       "repo": "tox-dev/tox",
-      "state": "queued",
+      "state": "spiked",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -1966,11 +1974,13 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "island-lane-success-behavioral",
+      "notes": "spiked: behavioral byte-exact tox list; 5.7x smaller, 1.57x faster; needed #2511 vendor workaround"
     },
     {
       "repo": "schemathesis/schemathesis",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -2000,11 +2010,13 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: grpcio hard-required - #2510 closes island fallback. skip until extension-payload epic lands."
     },
     {
       "repo": "yb2460/harness-anything",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -2031,7 +2043,9 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: no python dependency manifest - not a python application or nonstandard layout. skip."
     },
     {
       "repo": "sloria/doitlive",
@@ -2068,7 +2082,7 @@
     },
     {
       "repo": "xlang-ai/OSWorld",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -2098,7 +2112,9 @@
         "license": "Apache-2.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: lxml+pygame hard-required; VM orchestration shape - #2510 closes island fallback. skip until extension-payload epic lands."
     },
     {
       "repo": "av/harbor",
@@ -2136,7 +2152,7 @@
     },
     {
       "repo": "wookayin/gpustat",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -2160,11 +2176,13 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: no python dependency manifest - not a python application or nonstandard layout. skip."
     },
     {
       "repo": "peterbrittain/asciimatics",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -2189,7 +2207,9 @@
         "license": "Apache-2.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: pillow hard-required - #2510 closes island fallback. skip until extension-payload epic lands."
     },
     {
       "repo": "Textualize/rich-cli",
@@ -2288,7 +2308,7 @@
     },
     {
       "repo": "usestrix/strix",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 5,
@@ -2318,7 +2338,9 @@
         "license": "Apache-2.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: cryptography hard-required - #2510 closes island fallback. skip until extension-payload epic lands."
     },
     {
       "repo": "jtesta/ssh-audit",
@@ -2347,7 +2369,7 @@
     },
     {
       "repo": "swar/nba_api",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -2377,11 +2399,13 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: pandas hard-required - #2510 closes island fallback. skip until extension-payload epic lands."
     },
     {
       "repo": "superdesigndev/treg",
-      "state": "queued",
+      "state": "skip",
       "score": 33,
       "scorecard": {
         "distribution_pain": 10,
@@ -2410,7 +2434,9 @@
         "license": "NOASSERTION"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: cryptography+numpy+pillow hard-required - #2510 closes island fallback. skip until extension-payload epic lands."
     },
     {
       "repo": "jackwener/twitter-cli",
@@ -2448,7 +2474,7 @@
     },
     {
       "repo": "dalibo/pg_activity",
-      "state": "queued",
+      "state": "skip",
       "score": 33,
       "scorecard": {
         "distribution_pain": 10,
@@ -2472,7 +2498,9 @@
         "license": "PostgreSQL"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "intake-rescore",
+      "notes": "batch scan tier 2: psutil hard-required - #2510 closes island fallback. skip until extension-payload epic lands."
     },
     {
       "repo": "eli64s/readme-ai",
