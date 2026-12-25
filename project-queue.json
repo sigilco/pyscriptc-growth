@@ -39366,10 +39366,11 @@
   },
   {
    "repo": "rubik/radon",
-   "state": "queued",
+   "state": "spiked",
    "stars": 2048,
    "desc": "Various code metrics for Python code",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "behavioral-pass: byte-exact cc/mi/raw"
   },
   {
    "repo": "gitless-vcs/gitless",

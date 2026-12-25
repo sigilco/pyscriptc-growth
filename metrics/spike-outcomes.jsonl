@@ -83,3 +83,4 @@
 {"project": "tox", "verdict": "behavioral-pass", "ts": "2026-12-25T07:41:53Z", "notes": "round 5 conversion: full run lifecycle; env-management trio complete"}
 {"project": "sqlite-utils", "verdict": "behavioral-pass", "ts": "2026-12-25T07:42:33Z", "notes": "byte-exact rows+schema; 3.6x smaller; cold parity"}
 {"project": "kb", "verdict": "behavioral-pass", "ts": "2026-12-25T07:48:37Z", "notes": "byte-exact list/view/grep; namespace-subpackage + attr-shadow vendor lessons"}
+{"project": "radon", "verdict": "behavioral-pass", "ts": "2026-12-25T07:55:26Z", "notes": "byte-exact cc/mi/raw"}
