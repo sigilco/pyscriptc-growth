@@ -37,3 +37,5 @@
 {"project": "kellyjonbrazil/jello", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "eval-driven query execution byte-exact incl user comprehensions; sharpens exec/eval matrix row", "binary_bytes": 5188184, "cold_ms": 49.0, "oracle_cold_ms": 45.1, "size_ratio": 4.4}
 {"project": "PyCQA/bandit", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "shim bypassed span-synthesis crash; byte-exact scanning modulo timestamp; static-analysis workload", "binary_bytes": 6238792, "cold_ms": 104.2, "oracle_cold_ms": 137.5, "size_ratio": 5.2}
 {"project": "pypa/pipx", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "the entry-plane breakthrough; shim flipped 4 refusals to emission; version/list byte-match oracle", "binary_bytes": 4893576}
+{"project": "Textualize/rich-cli", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "typevar crash bypassed by shim; version byte-exact; typed-modern bracket open", "binary_bytes": 7704312}
+{"project": "mnamer/mnamer", "date": "2026-12-25", "outcome": "runtime-fenced", "detail": "compile success post-shim; startup resource fence (orphan path)", "binary_bytes": 5354344}

@@ -2225,7 +2225,7 @@
     },
     {
       "repo": "Textualize/rich-cli",
-      "state": "blocked",
+      "state": "spiked",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -2249,10 +2249,8 @@
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
       "next": "queued",
-      "blocked_by": [
-        "pyscriptc#2514"
-      ],
-      "notes": "compile hard error typevar"
+      "blocked_by": [],
+      "notes": "island success post-shim; typed-modern bracket bypassed; version byte-exact"
     },
     {
       "repo": "Integuru-AI/Integuru",
@@ -38233,6 +38231,11 @@
       "notes": "dependency-promotion: gates hatch and the async ecosystem through the compiler crash pyscriptc#2505 (KeyError in _task_method); +10 per dependent already queued. Transitive in httpx/starlette/fastapi. | spiked: async core runtime executes byte-correct through island lane; native blocked by stdlib table breadth",
       "bonus": 10,
       "outcome": "island-lane-byte-correct"
+    },
+    {
+      "repo": "mnamer/mnamer",
+      "state": "spiked",
+      "notes": "compile success post-shim; runtime-fenced on resources at startup"
     }
   ]
 }

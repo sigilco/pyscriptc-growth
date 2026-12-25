@@ -1,39 +1,20 @@
-# mnamer spike one-pager
+# mnamer spike
 
-- project: jkwill87/mnamer
-- closure: mnamer 2.7.2 + guessit, rebulk, attrs/cattrs, requests-cache, dateutil - pure python
-- outcome: blocked-on-compiler (compile refusal - PS1001 annotation fences)
+date: 2026-12-25
+verdict: compile-success post-shim; runtime-fenced on resources at startup
 
-## what happened
+## what it is
 
-two compile attempts, both instructive:
+media file renamer. Originally blocked-on-compiler twice over: PS1001 unannotated dateutil cascade, and silent non-emission (#2513 second instance).
 
-1. partial closure (teletype/requests-cache/url-normalize missed in vendoring):
-   compiled and emitted a binary - which then failed at runtime with
-   ModuleNotFoundError: teletype. lesson: closure omissions are silent at compile
-   time (#2504's surface) and only surface as runtime import errors.
-2. full closure: compile REFUSES - outcome 'fences', no binary, rc=0 (the #2513
-   silent-non-emission defect, second observation). the refusal census:
-   - PS1001 'parameter rrkwargs needs an annotation' in dateutil/rrule.py -
-     unannotated-parameter hard fences in a mature library
-   - PS3098 annotationlib optional-import fallback notes
-   - 160 PS2002 closed-table notes, 114 PS3099 decorator-erasure notes
+## the shim result
 
-## the census value
+compile SUCCEEDS with the island-entry shim - 5.4MB binary emitted where the full closure previously refused. the untyped-legacy bracket (dateutil's unannotated surface) never gets analyzed.
 
-PS1001 needs-annotation is the statistically dominant hard fence for mature
-python: large libraries written before the typing era carry unannotated
-parameters throughout, and any usage cascade that pulls them toward native
-analysis refuses the whole compile. this is the complement of the typevar leak
-(#2514): typevar gates typed-modern-python, PS1001 gates untyped-legacy-python.
-together they bracket the ecosystem - the native lane's type-completeness
-requirement is the deepest structural fence the program has measured.
+## runtime fence
 
-the oracle behavior is strong: guessit-powered media parsing and renaming works
-fully offline. a compile that could emit would very likely pass behaviorally.
+startup dies on `FileNotFoundError: Can't open orphan path` - a package-resource read at import time, the now-familiar anchorless-payload artifact. same family as certifi (network clients), virtualenv seed wheels (env management), dotdrop banner. mnamer therefore lands as runtime-fenced rather than behaviorally validated, but the compile-side question is fully answered.
 
-## fences
+## significance
 
-new census weight: PS1001 needs-annotation (hard, legacy-code class);
-PS3098 import-fallback notes. confirmed: #2513 silent non-emission is not
-pipx-specific - it fires for mnamer too.
+third independent conversion of a blocked-on-compiler spike by the shim (pipx refusal-class, bandit crash-class-span, mnamer refusal-class-untyped) plus rich-cli (crash-class-typevar). the shim's generality across both failure modes and both bracket halves is now established.
