@@ -37954,6 +37954,11 @@
       "notes": "dependency-promotion: gates hatch and the async ecosystem through the compiler crash pyscriptc#2505 (KeyError in _task_method); +10 per dependent already queued. Transitive in httpx/starlette/fastapi. | spiked: async core runtime executes byte-correct through island lane; native blocked by stdlib table breadth",
       "bonus": 10,
       "outcome": "island-lane-byte-correct"
+    },
+    {
+      "full_name": "tmuxp/tmuxp",
+      "state": "skip",
+      "notes": "environment-gated: libtmux requires tmux>=3.3a, box has 3.2"
     }
   ]
 }
