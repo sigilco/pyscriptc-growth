@@ -3543,7 +3543,7 @@
   },
   {
    "repo": "GitGuardian/ggshield",
-   "state": "spiked",
+   "state": "skip",
    "score": 33,
    "scorecard": {
     "distribution_pain": 10,
@@ -3573,7 +3573,8 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "notes": "compile success post-shim; resource-fenced at startup; the compile-time-contrast datapoint"
+   "notes": "compile success post-shim; resource-fenced at startup; the compile-time-contrast datapoint",
+   "skip_reason": "extension-central at startup: _cffi_backend import dies in the island lane (cryptography/cffi transitive); corrected verdict after the resource-fix conversion attempt"
   },
   {
    "repo": "AstrBotDevs/AstrBot",
@@ -4833,7 +4834,7 @@
   },
   {
    "repo": "FPGAwars/apio",
-   "state": "queued",
+   "state": "spiked",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,

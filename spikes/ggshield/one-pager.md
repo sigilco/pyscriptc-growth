@@ -17,3 +17,8 @@ this is the starkest measurement of what the deep closure-wide analysis costs on
 ## runtime fence
 
 startup dies on the orphan-path resource read (certifi-family; ggshield is network-first). consistent with the refined fence model: importlib.resources anchoring is the epic's first artifact class.
+
+
+## conversion attempt (2026-12-25 night): NOT convertible - extension-central
+
+recompiled with the shim entry against the post-#2520 compiler. startup dies on `ModuleNotFoundError: No module named '_cffi_backend'` - cffi/cryptography are in the closure and import-central at startup. the resource fence this project was filed under was real but downstream: the binding constraint is the extension payload (#2510), which no resource fix can lift. verdict corrected: extension-fenced, not resource-fenced. note for the census: ggshield is the pygit2/cffi shape - scanning tools that shell to git plumbing avoid this, scanning tools binding crypto/git libraries hit it.

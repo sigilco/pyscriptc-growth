@@ -57,3 +57,4 @@
 {"repo": "jdepoix/youtube-transcript-api", "verdict": "behavioral-pass", "conversion": "resource-reader-fix", "date": "2026-12-25"}
 {"repo": "pypa/pip", "verdict": "behavioral-pass", "conversion": "resource-reader-fix", "date": "2026-12-25"}
 {"repo": "deadc0de6/dotdrop", "verdict": "behavioral-pass", "conversion": "resource-reader-fix", "date": "2026-12-25"}
+{"repo": "FPGAwars/apio", "verdict": "behavioral-pass", "depth": "cli-surface", "date": "2026-12-25"}
