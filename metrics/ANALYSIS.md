@@ -359,3 +359,16 @@ the cold-ratio scatter confirms the import-work model with more resolution: lazy
 ## pydantic-v2 centrality census (2026-12-25)
 
 three probe-verified instances in one scan batch: getsploit, terravision (ollama-transitive), iSubRip (pydantic-settings). the mechanism in each: pydantic v2's rust core loads at import time of the config-validation layer, which modern CLIs initialize before argument parsing - so the extension is startup-central, not path-lazy, and no island routing can save the closure. as pydantic v2 adoption compounds in the post-2023 CLI generation, this single dependency family now rivals cryptography as the binding extension gate for new queue entries. reinforces the extension-module epic (#2510) as the dominant post-pause unblock: a pydantic-core offload alone would reopen a measurable fraction of the modern-CLI segment.
+
+
+## vendor-time closure of fences (2026-12-25 afternoon) - the funnel math changes
+
+two discoveries this cycle moved fences from compiler-gated to vendor-time-solvable:
+
+1. **dist-info vendoring closes #2508**: copying site-packages `*.dist-info` directories into the vtree makes importlib.metadata resolve in the compiled binary (the staged tree carries non-.py files and sits on sys.path). proven on sqlitebiter. every version-fallback degradation in the census is retestable now, and metadata-gated startups (nbformat class) unblock without compiler work.
+
+2. **frozen-interpreter emulation (#2521) closes the subprocess-probe shape**: the payload boot now answers `-m`/`-c` re-exec as a python. pip-audit's `[sys.executable, -m, pip, --version]` probe returns real output (`pip 25.0.1 ... python 3.14`) from inside the compiled binary. three flagship instances (pip-audit, pybuilder, virtualenv-class) share this shape. multiprocessing re-exec remains open (needs fresh-process semantics).
+
+3. **the mypyc pure rebuild + dependency-pin patterns**: tomli/boolean/license-expression wheels are wheel accidents, rebuildable pure with --no-binary; jsonschema>=4.18's rpds-py dependency is avoidable by pinning 4.17.3 when validation paths are peripheral.
+
+the composite effect: closures previously censused as fenced at three independent layers (extensions + metadata + subprocess-probing) can compile AND run today with vendor-time work. pip-audit is the live demonstration chain: pure rebuild (unblocks compile) + dist-info vendoring (unblocks metadata) + #2521 emulation (unblocks env probing). what remains genuinely compiler-gated after this wave: true extension cores with no pure fallback (pydantic-core, cryptography, numpy class), the multiprocessing fresh-process shape, and the .py-as-data staging gap.
