@@ -30,9 +30,9 @@ the strongest ROI numbers in the corpus, on the most important target.
 - `aws help` byte-comparable incl groff formatting
 - `aws ec2 help`, `aws s3 help` WORK - meaning botocore's service-model data files load correctly at runtime
 
-## the resource-fence refinement this forces
+## the resource-fence correction this forced (same-day reversal)
 
-the service-model loading succeeding REFUTES the strong version of the resource fence. the payload IS extracted to a real filesystem tree (the tox version output's /tmp/.../pyscriptc-data/vtree paths were the tell). direct filesystem reads (__file__-relative open) work. what fails is importlib.resources-style access specifically (the orphan-path adapter errors in certifi/virtualenv/mnamer) plus distribution-metadata resolution. the epic's scope sharpens: importlib.resources anchoring + dist-info metadata, not data-file fidelity generally. smaller work than feared.
+initial read: service-model loading succeeds, so direct file access works and the fence is narrow. WRONG - isolation testing (binary copied to a clean dir) showed `aws ec2 help` fails KeyError: 's3' there. the data was being read from the compile-time staging dir (pyscriptc-data/vtree) baked as an absolute path. nothing data-shaped is embedded. corrected in ANALYSIS.md: the fence covers ALL data-file access; no validated binary is distribution-ready. the validation stands as computation-semantics evidence only.
 
 ## significance
 
