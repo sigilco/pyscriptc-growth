@@ -11,15 +11,18 @@ Body draft:
 PyInstaller onefile binaries unpack themselves into a fresh temp directory on every launch —
 that's most of their startup cost, and it's why antivirus scanners hate them. pyscriptc produces
 a single file that runs in place: same CPython interpreter semantics, nothing extracted per launch,
-typically several times smaller.
+comparable in size to PyInstaller's output (it honestly loses some of those cells — the table ships them as-is).
 
-Numbers from real programs (full methodology + raw data linked below):
+Numbers measured head-to-head against PyInstaller on the same machine (full methodology +
+raw data linked below — the honest losses ship in the table too):
 
-- yt-dlp: 8.8MB single file vs 17MB venv, 1.22x faster cold — and a real media download produces
-  bit-identical files vs pip-installed yt-dlp
-- pgcli: 7.8MB vs 39MB, byte-identical query output
-- fastapi + pydantic v2: the rust validation core works inside the payload; requests and 422
-  validation errors byte-match the oracle
+- warm cold start 1.6x-3.7x faster across three reference apps (yt-dlp: 180ms vs 329ms;
+  sqlite-utils: 211ms vs 345ms) — PyInstaller pays its bootstrap tax on every launch,
+  pyscriptc reads in place from the extraction cache
+- zero tempdir writes per launch, strace-verified, vs 3-44 for PyInstaller onefile
+- byte-exact behavior: yt-dlp live extraction + a real media download bit-identical vs
+  pip-installed yt-dlp; fastapi + pydantic v2 validation (the rust core works inside the
+  payload); openai/anthropic SDKs; the django stack; 100+ programs in the corpus
 
 The part we're proudest of isn't the size — it's the validation. We ran 100+ real Python CLI
 programs through the compiler and byte-compared stdout, stderr, and exit codes against the
