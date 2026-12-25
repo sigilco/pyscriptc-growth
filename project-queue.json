@@ -2366,7 +2366,7 @@
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
       "next": "queued",
-      "outcome": "island-lane-success",
+      "outcome": "island-lane-success-behavioral",
       "notes": "spiked: zero-dep closure works; argv[0] artifact noted"
     },
     {

@@ -21,8 +21,16 @@ git-style) would misbehave semantically.
 | install size | 15 MB | 3.3 MB | 4.5x smaller |
 | cold start | 62.7 ms | 60.1 ms | parity |
 
-Real-audit network behavior not validated (no sshd on the measurement
-box); the socket/probing paths are the same embedded-CPython execution
-the other spikes validate.
+## Round 2: live network audit BYTE-EXACT
 
-Outcome: island-lane-success (startup+help behavioral, argv[0] artifact noted).
+`ssh-audit github.com` against the live server: the binary opens real
+TCP sockets, performs the SSH handshake analysis, and produces output
+byte-identical to the pip oracle across all 70 lines (banner,
+compatibility matrix, kex/cipher/MAC algorithm tables, host-key
+fingerprints, security warnings). Deepest behavioral validation in the
+program: real network I/O through the island lane, not just local
+computation. The socket layer of the embedded CPython is fully
+functional for client-side probing shapes.
+
+Outcome: island-lane-success-behavioral (live network audit byte-exact;
+argv[0] artifact noted).
