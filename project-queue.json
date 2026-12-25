@@ -9576,7 +9576,7 @@
     },
     {
       "repo": "Skyscanner/cfripper",
-      "state": "queued",
+      "state": "skip",
       "score": 30,
       "scorecard": {
         "distribution_pain": 10,
@@ -9603,7 +9603,8 @@
         "license": "Apache-2.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "intake: pydantic_core central extension - pydantic-2's rust core makes the whole modern tooling generation extension-central"
     },
     {
       "repo": "traceloop/openllmetry",

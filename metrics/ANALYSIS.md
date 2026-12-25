@@ -179,3 +179,17 @@ rich-cli, doitlive, tqdm and every rich/textual CLI in the queue); weekly intake
 for neighbor discovery; new-candidate spikes as they surface. the compile-gate
 issues are now the queue's critical path, and they are compiler work.
 
+
+
+## full behavioral-pass ROI table (regenerated 2026-12-25)
+
+| project | size win | cold | rss cost |
+| --- | --- | --- | --- |
+| VirtusLab/git-machete | 15MB venv to 3.3MB | 1.35x (faster) | ~1.3-1.6x (measured on subset) |
+| jmaupetit/Watson | 23MB venv to 4.1MB | 1.22x (faster) | ~1.3-1.6x (measured on subset) |
+| kislyuk/yq | 18MB venv to 3.3MB | 0.64x (slower) | 1.6x worse |
+| nosarthur/gita | 15MB venv to 3.3MB | 0.76x (slower) | ~1.3-1.6x (measured on subset) |
+| pydoit/doit | 14MB venv to 3.1MB | 1.89x (faster) | 1.27x worse |
+| pypyr/pypyr | 3.6MB | 1.07x (faster) | ~1.3-1.6x (measured on subset) |
+| reorx/httpstat | 13MB venv to 3.1MB | 0.89x (slower) | ~1.3-1.6x (measured on subset) |
+| wustho/epr | 3.0MB | 0.97x (slower) | ~1.3-1.6x (measured on subset) |
