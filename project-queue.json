@@ -10755,7 +10755,7 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "verdict": "fences: #2530 submodule enumeration"
+   "verdict": "behavioral-pass: runserver live http end-to-end"
   },
   {
    "repo": "jacebrowning/gitman",
@@ -11314,7 +11314,7 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "verdict": "fences: #2530 submodule enumeration"
+   "verdict": "behavioral-pass: runserver live http end-to-end"
   },
   {
    "repo": "GuanYixuan/pyJianYingDraft",
@@ -12462,7 +12462,7 @@
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
    "skip_reason": "django middleware library, not an application",
-   "verdict": "fences: #2530 submodule enumeration"
+   "verdict": "behavioral-pass: runserver live http end-to-end"
   },
   {
    "repo": "robusta-dev/krr",
@@ -15170,7 +15170,7 @@
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
    "skip_reason": "project template, not an application",
-   "verdict": "fences: #2530 submodule enumeration"
+   "verdict": "behavioral-pass: runserver live http end-to-end"
   },
   {
    "repo": "Rongronggg9/RSS-to-Telegram-Bot",
@@ -19021,7 +19021,7 @@
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
    "skip_reason": "compiled-extension closure (scan6: mysqlclient,psycopg) - #2510 import-central census",
-   "verdict": "fences: #2530 submodule enumeration"
+   "verdict": "behavioral-pass: runserver live http end-to-end"
   },
   {
    "repo": "line/promgen",
@@ -19900,7 +19900,7 @@
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
    "skip_reason": "django plugin for admin interfaces - requires django project host",
-   "verdict": "fences: #2530 submodule enumeration"
+   "verdict": "behavioral-pass: runserver live http end-to-end"
   },
   {
    "repo": "navig-me/telert",
@@ -24969,7 +24969,7 @@
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
    "skip_reason": "compiled-extension closure (scan7: mysqlclient) - #2510 import-central census",
-   "verdict": "fences: #2530 submodule enumeration"
+   "verdict": "behavioral-pass: runserver live http end-to-end"
   },
   {
    "repo": "jasonacox/Powerwall-Dashboard",
@@ -27971,7 +27971,7 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "verdict": "fences: #2530 submodule enumeration"
+   "verdict": "behavioral-pass: runserver live http end-to-end"
   },
   {
    "repo": "import-ai/omnibox",
@@ -28130,7 +28130,7 @@
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
    "skip_reason": "compiled-extension closure (scan7: psycopg) - #2510 import-central census",
-   "verdict": "fences: #2530 submodule enumeration"
+   "verdict": "behavioral-pass: runserver live http end-to-end"
   },
   {
    "repo": "codingjoe/django-health-check",
@@ -28158,7 +28158,7 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "verdict": "fences: #2530 submodule enumeration"
+   "verdict": "behavioral-pass: runserver live http end-to-end"
   },
   {
    "repo": "sarvarbekabdupattoyev/dictator-win",
@@ -35240,7 +35240,7 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "verdict": "fences: #2530 submodule enumeration"
+   "verdict": "behavioral-pass: runserver live http end-to-end"
   },
   {
    "repo": "MegaManSec/LDAP-Monitoring-Watchdog",
@@ -39761,7 +39761,7 @@
    "stars": 90270,
    "why": "the web framework flagship - django-admin + dev server, heavy pure closure",
    "wave": 5,
-   "verdict": "fences: #2530 submodule enumeration"
+   "verdict": "behavioral-pass: runserver live http end-to-end"
   },
   {
    "repo": "pallets/flask",
