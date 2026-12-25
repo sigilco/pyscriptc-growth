@@ -4033,7 +4033,7 @@
   },
   {
    "repo": "bubbuild/bub",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4060,7 +4060,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "extension-central in the base closure: cffi+cryptography+pydantic_core present before the app extra; agent-runtime behavior additionally credential-gated"
   },
   {
    "repo": "nerevu/riko",
