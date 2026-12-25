@@ -354,3 +354,8 @@ new-measurement ROI table (post-resource-fix compiles):
 | streamdown | 5.1x | 0.65x | 90 | 138 |
 
 the cold-ratio scatter confirms the import-work model with more resolution: lazy-import closures (streamdown) can be net-negative since pip pays no import cost on --help either; heavy-eager closures (khal/tzdata, bench/jinja) win big. size ratios are uniformly strong (2.4-11.4x). the distribution-format argument is unconditional; the latency argument is workload-shaped.
+
+
+## pydantic-v2 centrality census (2026-12-25)
+
+three probe-verified instances in one scan batch: getsploit, terravision (ollama-transitive), iSubRip (pydantic-settings). the mechanism in each: pydantic v2's rust core loads at import time of the config-validation layer, which modern CLIs initialize before argument parsing - so the extension is startup-central, not path-lazy, and no island routing can save the closure. as pydantic v2 adoption compounds in the post-2023 CLI generation, this single dependency family now rivals cryptography as the binding extension gate for new queue entries. reinforces the extension-module epic (#2510) as the dominant post-pause unblock: a pydantic-core offload alone would reopen a measurable fraction of the modern-CLI segment.
