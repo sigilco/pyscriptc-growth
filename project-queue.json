@@ -39546,8 +39546,9 @@
   },
   {
    "repo": "aristocratos/bpytop",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "intake-scan: psutil hard extension"
   },
   {
    "repo": "jtbx/caller",
@@ -39572,8 +39573,9 @@
   },
   {
    "repo": "dbcli/mycli",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "extension-gated: cryptography unconditional in mycli/config.py"
   },
   {
    "repo": "rsalmei/about-time",
@@ -39582,8 +39584,9 @@
   },
   {
    "repo": "pypi/warehouse",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "intake-scan: full web service, not a CLI"
   },
   {
    "repo": "sdispater/pendulum",
@@ -39592,8 +39595,9 @@
   },
   {
    "repo": "aio-libs/aiohttp-devtools",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "intake-scan: aiohttp hard extension (multidict/yarl/frozenlist)"
   },
   {
    "repo": "elviswolcott/dockly",
@@ -39632,13 +39636,15 @@
   },
   {
    "repo": "postlund/pyatv",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "intake-scan: cryptography central (airplay crypto)"
   },
   {
    "repo": "nolar/kopf",
-   "state": "queued",
-   "source": "neighbor-wave-2"
+   "state": "skip",
+   "source": "neighbor-wave-2",
+   "verdict": "intake-scan: kubernetes client, pyyaml ok but cryptography via urllib3? needs scan"
   }
  ]
 }
