@@ -1844,7 +1844,7 @@
     },
     {
       "repo": "tmux-python/tmuxp",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -1872,7 +1872,8 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "environment-gated: libtmux requires tmux>=3.3a, box has 3.2"
     },
     {
       "repo": "gptme/gptme",
@@ -2049,7 +2050,7 @@
     },
     {
       "repo": "sloria/doitlive",
-      "state": "queued",
+      "state": "blocked",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -2078,7 +2079,11 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "blocked_by": [
+        "pyscriptc#2514"
+      ],
+      "notes": "typevar hard abort"
     },
     {
       "repo": "xlang-ai/OSWorld",
@@ -2213,7 +2218,7 @@
     },
     {
       "repo": "Textualize/rich-cli",
-      "state": "queued",
+      "state": "blocked",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -2236,7 +2241,11 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "blocked_by": [
+        "pyscriptc#2514"
+      ],
+      "notes": "compile hard error typevar"
     },
     {
       "repo": "Integuru-AI/Integuru",
@@ -2540,7 +2549,7 @@
     },
     {
       "repo": "kislyuk/yq",
-      "state": "queued",
+      "state": "spiked",
       "score": 33,
       "scorecard": {
         "distribution_pain": 10,
@@ -2565,7 +2574,8 @@
         "license": "Apache-2.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "behavioral pass; negative-ROI cold data point"
     },
     {
       "repo": "readbeyond/aeneas",
@@ -37954,32 +37964,6 @@
       "notes": "dependency-promotion: gates hatch and the async ecosystem through the compiler crash pyscriptc#2505 (KeyError in _task_method); +10 per dependent already queued. Transitive in httpx/starlette/fastapi. | spiked: async core runtime executes byte-correct through island lane; native blocked by stdlib table breadth",
       "bonus": 10,
       "outcome": "island-lane-byte-correct"
-    },
-    {
-      "full_name": "tmuxp/tmuxp",
-      "state": "skip",
-      "notes": "environment-gated: libtmux requires tmux>=3.3a, box has 3.2"
-    },
-    {
-      "full_name": "kislyuk/yq",
-      "state": "spiked",
-      "notes": "behavioral pass; negative-ROI cold data point"
-    },
-    {
-      "full_name": "Textualize/rich-cli",
-      "state": "blocked",
-      "blocked_by": [
-        "pyscriptc#2514"
-      ],
-      "notes": "compile hard error typevar"
-    },
-    {
-      "full_name": "sloria/doitlive",
-      "state": "blocked",
-      "blocked_by": [
-        "pyscriptc#2514"
-      ],
-      "notes": "typevar hard abort"
     }
   ]
 }
