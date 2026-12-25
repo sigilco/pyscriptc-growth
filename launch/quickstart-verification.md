@@ -25,5 +25,19 @@ Clean-container harness: `python:X-slim` + `pip install pyscriptc==0.13.1` + com
 
 1. **python:3.13 host: compile FAILS** — filed as [#2546](https://github.com/sigilco/pyscriptc/issues/2546). The embedded 3.14 stdlib is bytecompiled with the host interpreter; t-string syntax in annotationlib kills the compile on any host below 3.14, and `requires-python = ">=3.11"` means pip installs there happily. **Launch quickstart readers on non-3.14 pythons hit this as their first experience — the top cold-start hazard found so far.**
 2. `--emit bin` is required in the spelling — without it the compile stops at LLVM IR (a `.ll` text file at the `-o` path, no error). Launch content must carry the exact validated command.
-3. Output naming: the onefile lands at `<output>` exactly as passed (no `.onefile` suffix appended when `-o` is explicit).
+3. Output naming: with `--onefile` the artifact lands at `<output>.onefile` (the suffix IS appended even when `-o` is explicit); without onefile, `<output>` is the bundle directory. Correction of an earlier wrong note in this log.
 4. ssh-audit proper-shape onefile validated end-to-end meanwhile: byte-exact 70/70-line live audit of github.com vs the pip oracle, runs under `env -i` post-#2544, 31MB (carries pip in the vtree — the closure vendoring predates the narrow-staging practice).
+
+
+## Cold end-to-end VERIFIED (2026-12-25, python:3.14 full image)
+
+The full chain works on a clean machine whose only deviation from a reader laptop is docker:
+`pip install pyscriptc==0.13.1` → compile hello-world → **13.9MB hello.onefile** → copied into
+`debian:bookworm-slim` (NO python, NO pip, NO venv) → runs correct output, rc=0.
+
+Caveats the quickstart must carry:
+- **python 3.14 host required** (#2546; 3.13-slim dies mid-compile). Full `python:3.14` image works.
+- **slim images lack cc** — onefile needs a C compiler on PATH to build the stub. Error message is
+  clean, but the quickstart should say "a system C compiler" in requirements.
+- **env -i / minimal systemd environments refuse on v0.13.x** (#2543) — fixed in #2544, unreleased.
+  Hard evidence the launch release must carry the island line, not v0.13.1 as-is.
