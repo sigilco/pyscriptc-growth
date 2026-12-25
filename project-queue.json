@@ -39434,10 +39434,11 @@
   },
   {
    "repo": "bloomreach/s4cmd",
-   "state": "queued",
+   "state": "spiked",
    "stars": 1391,
    "desc": "Super S3 command line tool",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "cli-surface-pass: help byte-exact modulo argv0 artifact"
   },
   {
    "repo": "gorilla-llm/gorilla-cli",
