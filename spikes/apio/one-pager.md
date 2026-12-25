@@ -14,8 +14,10 @@ FPGA toolchain manager: click CLI orchestrating scons, toolchain downloads, boar
 
 | metric | pip | island binary | ratio |
 | --- | --- | --- | --- |
-| size | 105MB venv | not measured | - |
-| cold start | 277.2ms | not measured | - |
+| size | 105MB venv | 15.8MB single file | 6.6x smaller |
+| cold start | 277.2ms | 286.6ms | 0.97x (parity) |
+
+cold parity despite the heavy closure: the island's frozen-import savings are offset by the embedded-interpreter boot constant - consistent with the model's prediction for closures whose import work is concentrated in already-fast paths.
 
 ## incidents
 

@@ -3972,7 +3972,7 @@
   },
   {
    "repo": "frappe/bench",
-   "state": "queued",
+   "state": "spiked",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
