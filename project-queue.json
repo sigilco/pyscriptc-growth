@@ -39415,10 +39415,11 @@
   },
   {
    "repo": "HFrost0/bilix",
-   "state": "queued",
+   "state": "spiked",
    "stars": 1775,
    "desc": "\u26a1\ufe0fLightning-fast async download tool for bilibili and more",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "behavioral-pass: byte-exact help; 5.6x smaller"
   },
   {
    "repo": "cookiy-ai/user-research-skill",
