@@ -39347,10 +39347,11 @@
   },
   {
    "repo": "simonw/sqlite-utils",
-   "state": "queued",
+   "state": "spiked",
    "stars": 2296,
    "desc": "Python CLI utility and library for manipulating SQLite datab",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "behavioral-pass: byte-exact rows+schema"
   },
   {
    "repo": "dronesploit/dronesploit",

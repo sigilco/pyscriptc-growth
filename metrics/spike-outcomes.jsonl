@@ -81,3 +81,4 @@
 {"project": "hatch", "verdict": "behavioral-pass", "ts": "2026-12-25T07:37:45Z", "notes": "round 3 conversion: full env-management chain closed via interpreter emulation arc"}
 {"project": "pipx", "verdict": "behavioral-pass", "ts": "2026-12-25T07:38:04Z", "notes": "round 2 conversion: install/list/run end-to-end; shim mandatory for pip-vendoring closures"}
 {"project": "tox", "verdict": "behavioral-pass", "ts": "2026-12-25T07:41:53Z", "notes": "round 5 conversion: full run lifecycle; env-management trio complete"}
+{"project": "sqlite-utils", "verdict": "behavioral-pass", "ts": "2026-12-25T07:42:33Z", "notes": "byte-exact rows+schema; 3.6x smaller; cold parity"}
