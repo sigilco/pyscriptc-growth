@@ -36,6 +36,8 @@ https://github.com/sigilco/pyscriptc-growth
   cross-compile mismatches refuse early with PS4303 instead of dying inside annotationlib.
 - **GitHub Action** (#2542): `uses: sigilco/pyscriptc@<tag>` compiles a target and artifacts
   the binary in CI with one line.
+- **Bundle exclusion is transitive** (#2529): `--bundle-exclude` prunes the requirement walk,
+  so excluding a distribution no longer leaves its orphaned dependencies in the payload.
 
 ## Native lane increments
 
@@ -50,6 +52,8 @@ https://github.com/sigilco/pyscriptc-growth
 - Packaging: prebuilt runtime object tier — first-compile cold cost gone (#2474);
   `--emit lib` desktop lane, libpyscriptc.a host+cross (#2382);
   cached native driver opt-in (#2495).
+- CLI: per-diagnostic `--warn` selectivity (#2479), so projects can silence one
+  warning family without losing the rest.
 - Sandboxing: compile-time permission policy, layer 1 (#2497); position doc (#2494).
 
 ## Upgrade notes
