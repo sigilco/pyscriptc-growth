@@ -20,6 +20,7 @@ The AWS command line - arguably the most-installed python CLI in the world. Pure
 |---|---|---|---|
 | size | 7.1MB single file | 181MB venv | **25.5x smaller** |
 | cold start | 244.0ms | 348.8ms | **1.43x faster** |
+| RSS peak | 51.8MB | 45.2MB | 1.15x - better than the small-closure 1.3-1.6x, the embedded-interpreter constant amortizes at scale |
 
 the strongest ROI numbers in the corpus, on the most important target.
 
