@@ -8,8 +8,9 @@ concentration — one day, everything at once).
 ## The story (honest frame, adversarially reviewed)
 
 Lead: "PyInstaller without the unpacking tax." One file, same CPython semantics, no per-launch
-tempdir extraction, smaller, faster cold — proven by byte-exact oracle diffs across 100+ real
-programs. The native-subset compiler is the roadmap upside, mentioned honestly, never the headline.
+tempdir extraction, faster warm starts — proven by byte-exact oracle diffs across 100+ real
+programs. Size, RSS and first-run cold results are reported exactly as measured, including the
+honest losses. The native-subset compiler is the roadmap upside, mentioned honestly, never the headline.
 
 Proof hierarchy, strongest first:
 1. The corpus: 100+ real CLIs, byte-exact stdout/stderr/exit semantics vs the CPython oracle,
