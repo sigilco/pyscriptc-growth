@@ -214,3 +214,7 @@ Gotchas, all empirical:
 ## Dist-infos are plugin registries, not just version metadata
 
 Vendor pattern 4 (dist-info vendoring) matters beyond `importlib.metadata.version`: plugin systems resolve extensions through entry-point groups — markdown extensions (`markdown.extensions` group, e.g. `toc`), pytest plugins (`pytest11`), sphinx extensions, flake8 plugins. Missing dist-infos degrade these silently to fallback import paths that fail (`ModuleNotFoundError: No module named 'toc'` — markdown falling back to dot-notation import of the bare name). Vendor ALL dist-infos of the closure's packages, not only the application's.
+
+## Exclude practice for fully-vendored closures: every scan root
+
+For a fully-vendored closure the correct `--bundle-exclude` list is EVERY third-party import root, not only roots absent from the vtree. Two independent staging paths exist: the vtree data tree (the program's own files — vendored package data rides here, always staged) and the host-scan site-packages staging. Vendored packages need nothing from the host scan; leaving them unexcluded makes the scan copy the HOST's copies of the same packages plus their host-resolved transitive dependencies — duplicated weight at best, compiler-host junk (the ziglang-class leak) at worst. Symptom: a 7MB closure producing a 106MB onefile. Compile-time check: `third_party_roots(vtree, [])` is the exclude list.
