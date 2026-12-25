@@ -1383,7 +1383,7 @@
   },
   {
    "repo": "PyCQA/isort",
-   "state": "skip",
+   "state": "spiked",
    "score": 35,
    "scorecard": {
     "distribution_pain": 10,
@@ -1413,7 +1413,8 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "skip_reason": "duplicate of timothycrosley/isort (repo transferred to the PyCQA org; same project, already spiked: behavioral pass)"
+   "skip_reason": "duplicate of timothycrosley/isort (repo transferred to the PyCQA org; same project, already spiked: behavioral pass)",
+   "verdict": "behavioral-pass"
   },
   {
    "repo": "tconbeer/harlequin",
@@ -39083,7 +39084,8 @@
    "assessment": "Pure-Python parsing and sorting - the closest to subset-shaped of the seeds. No binary distribution today (weak pain signal) but a clean compilability test. Good early spike for the metrics pipeline even if the adoption story is thinner.",
    "next": "candidate for first pipeline-validation spike",
    "outcome": "island-lane-success-behavioral",
-   "notes": "spiked: BYTE-EXACT behavioral validation - binary sorts correctly; 5.7x smaller, 1.54x faster cold; pure-fallback degradation for mypyc core"
+   "notes": "spiked: BYTE-EXACT behavioral validation - binary sorts correctly; 5.7x smaller, 1.54x faster cold; pure-fallback degradation for mypyc core",
+   "verdict": "behavioral-pass"
   },
   {
    "repo": "psf/black",
@@ -39679,8 +39681,9 @@
   },
   {
    "repo": "commitizen-tools/commitizen",
-   "state": "queued",
-   "source": "wave-3-verified"
+   "state": "spiked",
+   "source": "wave-3-verified",
+   "verdict": "behavioral-pass"
   },
   {
    "repo": "pypa/build",
