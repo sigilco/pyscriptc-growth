@@ -112,6 +112,15 @@
       "example_shapes": [
         "packaging metadata classes: 'the class decorator is erased: the class lowers undecorated' - warning-class note; behavioral fidelity risk when decorators carry semantics"
       ]
+    },
+    "multiprocessing-reexec": {
+      "count": 1,
+      "projects": [
+        "tqdm/tqdm"
+      ],
+      "example_shapes": [
+        "binary re-execs itself as -c resource_tracker spawn and hangs; freeze-support interception missing; island-wide runtime fence (pyscriptc#2515)"
+      ]
     }
   },
   "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."

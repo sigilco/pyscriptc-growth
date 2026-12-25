@@ -1710,7 +1710,7 @@
     },
     {
       "repo": "tqdm/tqdm",
-      "state": "queued",
+      "state": "spiked",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -1740,7 +1740,8 @@
         "license": "NOASSERTION"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "compiles clean but runtime-fenced: multiprocessing re-exec hang, filed pyscriptc#2515 - island-wide fence class"
     },
     {
       "repo": "TheR1D/shell_gpt",
