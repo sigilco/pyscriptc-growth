@@ -39168,10 +39168,11 @@
   },
   {
    "repo": "acheong08/ChatGPT",
-   "state": "queued",
+   "state": "skip",
    "stars": 28075,
    "desc": "Reverse engineered ChatGPT API",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake: obsolete - reverse-engineered ChatGPT web API revoked upstream years ago; no oracle possible"
   },
   {
    "repo": "nbedos/termtosvg",
@@ -39344,10 +39345,11 @@
   },
   {
    "repo": "haskellcamargo/sclack",
-   "state": "queued",
+   "state": "skip",
    "stars": 2476,
    "desc": "The best CLI client for Slack, because everything is terribl",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake: secret-gated - requires Slack workspace tokens; interactive TUI on top"
   },
   {
    "repo": "simonw/sqlite-utils",
@@ -39359,10 +39361,11 @@
   },
   {
    "repo": "dronesploit/dronesploit",
-   "state": "queued",
+   "state": "skip",
    "stars": 2218,
    "desc": "Drone pentesting framework console",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake: hardware/service-gated - drone pentest console needs radio hardware or complex service mocking"
   },
   {
    "repo": "rubik/radon",
@@ -39421,10 +39424,11 @@
   },
   {
    "repo": "dbcli/mssql-cli",
-   "state": "queued",
+   "state": "skip",
    "stars": 1425,
    "desc": "A command-line client for SQL Server with auto-completion an",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake: service-gated - requires a SQL Server instance; no oracle workflow without the database"
   },
   {
    "repo": "bloomreach/s4cmd",
@@ -39435,10 +39439,11 @@
   },
   {
    "repo": "gorilla-llm/gorilla-cli",
-   "state": "queued",
+   "state": "skip",
    "stars": 1375,
    "desc": "LLMs for your CLI",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake: secret-gated - requires LLM API keys for its core function"
   },
   {
    "repo": "mov-cli/mov-cli",
@@ -39449,17 +39454,19 @@
   },
   {
    "repo": "stampery/mongoaudit",
-   "state": "queued",
+   "state": "skip",
    "stars": 1324,
    "desc": "\ud83d\udd25 A powerful MongoDB auditing and pentesting tool \ud83d\udd25",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake: service-gated - requires a MongoDB instance; provisioning one is environment work beyond spike timebox"
   },
   {
    "repo": "ricklamers/shell-ai",
-   "state": "queued",
+   "state": "skip",
    "stars": 1159,
    "desc": "LangChain powered shell command generator and runner CLI",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake: secret-gated - requires LLM API keys for its core function"
   },
   {
    "repo": "whchien/ai-trader",
