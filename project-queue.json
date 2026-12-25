@@ -24696,7 +24696,7 @@
   },
   {
    "repo": "lmacken/pyrasite",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24718,7 +24718,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "injects code into running python processes - debugging payload tooling, marginal plus gray"
   },
   {
    "repo": "alerta/alerta",
@@ -24912,7 +24913,7 @@
   },
   {
    "repo": "patman15/BMS_BLE-HA",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24942,11 +24943,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "home-assistant integration, bluetooth hardware-gated"
   },
   {
    "repo": "Salamek/huawei-lte-api",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24966,11 +24968,12 @@
     "license": "LGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "API client library"
   },
   {
    "repo": "browniebroke/deezer-python",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 10,
@@ -24992,11 +24995,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "API client library"
   },
   {
    "repo": "jellyfin/jellyfin-apiclient-python",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 10,
@@ -25016,7 +25020,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "API client library"
   },
   {
    "repo": "tradingeconomics/tradingeconomics-python",
@@ -25083,7 +25088,7 @@
   },
   {
    "repo": "hedgertronic/whoop",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 10,
@@ -25109,11 +25114,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "whoop api scraping, credential-gated"
   },
   {
    "repo": "smixs/agent-second-brain",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -25143,7 +25149,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "llm credential-gated agent tooling"
   },
   {
    "repo": "davekilleen/Dex",
@@ -25379,7 +25386,7 @@
   },
   {
    "repo": "rangermix/TwitchDropsMiner",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -25408,11 +25415,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "twitch credential-gated automation"
   },
   {
    "repo": "woefe/ytcc",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -25436,11 +25444,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "youtube subscription tui - interactive plus mpv-player-gated"
   },
   {
    "repo": "RhetTbull/osxmetadata",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -25466,7 +25475,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "macos-only library"
   },
   {
    "repo": "csv2db/csv2db",
@@ -25709,7 +25719,7 @@
   },
   {
    "repo": "mcrute/pydora",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -25738,11 +25748,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "pandora credential-gated client"
   },
   {
    "repo": "Gheat1/tuistore",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -25770,7 +25781,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "thin store tui, marginal"
   },
   {
    "repo": "bharinosha/t3code",
@@ -25839,7 +25851,7 @@
   },
   {
    "repo": "mennylevinski/net_scanner_core",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -25867,11 +25879,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "network scanning, offensive-adjacent marginal"
   },
   {
    "repo": "hetari/pyutube",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -25901,7 +25914,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "youtube download tui, marginal"
   },
   {
    "repo": "np4abdou1/ani-cli-arabic",
@@ -26129,7 +26143,7 @@
   },
   {
    "repo": "sepandhaghighi/clox",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -26158,11 +26172,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "thin timezone clock tui - marginal spike value"
   },
   {
    "repo": "scross01/searxngr",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 10,
@@ -26189,7 +26204,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "searxng search cli - depends on third-party public instances, flaky oracle"
   },
   {
    "repo": "Quenary/tugtainer",
@@ -26289,7 +26305,7 @@
   },
   {
    "repo": "derisk-ai/OpenDerisk",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26318,7 +26334,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "ai risk platform - server shape plus llm credentials"
   },
   {
    "repo": "ossillate-inc/packj",
@@ -26457,7 +26474,7 @@
   },
   {
    "repo": "grafana/grafana-ansible-collection",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -26487,7 +26504,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "ansible collection"
   },
   {
    "repo": "hequan2017/chain",
@@ -27022,7 +27040,7 @@
   },
   {
    "repo": "blackhillsinfosec/WifiForge",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27052,11 +27070,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "wifi exploitation training - offensive scope"
   },
   {
    "repo": "laluka/bypass-url-parser",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27086,7 +27105,8 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "url-filter bypass probing - offensive-adjacent"
   },
   {
    "repo": "rushter/selectolax",
@@ -27155,7 +27175,7 @@
   },
   {
    "repo": "timf34/Substack2Markdown",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27183,7 +27203,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "substack scraping, marginal plus anti-bot flaky"
   },
   {
    "repo": "new92/instatools",
@@ -27334,7 +27355,7 @@
   },
   {
    "repo": "reddelexc/hackerone-reports",
-   "state": "queued",
+   "state": "skip",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27364,7 +27385,8 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "reports dataset repo, not an application"
   },
   {
    "repo": "JPCERTCC/LogonTracer",
