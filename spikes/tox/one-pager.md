@@ -37,3 +37,20 @@ no filesystem reality. Applications that DISPLAY their own module paths
 will leak this to users.
 
 Outcome: island-lane-success-behavioral (with documented #2511 workaround).
+
+
+## deep validation round 2: real environment creation (2026-12-25)
+
+Follow-up beyond `tox list`: exercised the core workflow - creating a real virtualenv and running commands in it.
+
+oracle (`pip install tox`): full success - virtualenv created offline in 0.45s (virtualenv seeds pip/setuptools from bundled wheels), command output correct, `congratulations :)`.
+
+binary (`tox-bin2`, recompiled with correct passthrough entry): FAILS at environment creation:
+
+    File ".../importlib/resources/_adapters.py", line 139, in open
+        raise FileNotFoundError("Can't open orphan path")
+      py: FAIL code 2
+
+mechanism, fully traced: virtualenv bundles its seed wheels as package data files inside the package tree (`virtualenv/seed/wheels/embed/pip-26.3.1-py3-none-any.whl`, `setuptools-84.2.1`). Creating any virtualenv requires reading those wheels through importlib.resources. The island payload is anchorless, so resource reads die on the orphan path - even though the wheel files ARE physically present in the vtree and payload.
+
+consequence for the roadmap: this is the resource fence in its most load-bearing shape yet. certifi was a network-client wall; this is the wall for the ENTIRE environment-management tool class - tox, pipx, hatch envs, pre-commit hook envs, poetry, pdm - every tool whose core job is materializing virtualenvs. virtualenv itself is the shared dependency of all of them, and it cannot function at all in the island lane until resource fidelity lands. `tox list` (byte-exact) shows the CLI machinery works; the workflow fails only at the resource read. This is now the single strongest argument for prioritizing the payload-fidelity epic: one fix unblocks the entire class.
