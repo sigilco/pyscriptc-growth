@@ -1,4 +1,4 @@
-**Title**: Measurements: sqlite-utils as a single-file binary — 4.7x faster repeat-start than PyInstaller, zero tempdir writes
+**Title**: Measurements: sqlite-utils as a single-file binary — 1.8x faster repeat-start than PyInstaller, zero per-launch /tmp file creation
 
 Hi Simon — I've been validating a Python application packager,
 [pyscriptc](https://github.com/sigilco/pyscriptc), against real-world CLIs, and sqlite-utils
@@ -16,16 +16,17 @@ public at https://github.com/sigilco/pyscriptc-growth/blob/main/launch/compariso
 
 | | PyInstaller --onefile | pyscriptc onefile |
 | --- | --- | --- |
-| size | 14.66 MB | 15.14 MB |
-| warm cold start, median of 20 | 345 ms | 211 ms |
-| tempdir write syscalls per launch (strace) | 44 | 0 |
+| size | 15.34 MB | 15.50 MB |
+| first-run cold start | 424 ms | 397 ms |
+| warm cold start, median of 20 | 366 ms | 207 ms |
+| files created in `/tmp` per launch (strace) | 84 | 0 |
 
 - The PyInstaller comparison needed `--collect-all sqlite_utils` before the binary would run
   at all — the stock `--onefile` build dies on missing dist-info metadata. That per-project
   flag tax is exactly the friction this tool removes: the closure stages complete by construction.
 - Behavioral validation: real database operations byte-exact vs the pip-installed oracle —
   insert/query/output formatting identical.
-- The honest reading of the table: pyscriptc loses the size cell slightly (3%) and wins the
+- The honest reading of the table: pyscriptc loses the size cell slightly (1%) and wins the
   repeat-start cell because there is no per-launch unpacking. For a tool often invoked in
   shell loops and pipelines, the per-launch cost is the one that compounds.
 

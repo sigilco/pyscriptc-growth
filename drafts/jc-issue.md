@@ -23,8 +23,8 @@ and one binary per platform could simplify that packaging labor.
   oracle; `--ls` output correct; `--version` correct under `env -i` (no HOME, no environment —
   the systemd-unit shape).
 - no per-launch tempdir extraction: after first run the payload reads in place, unlike
-  PyInstaller onefile which re-unpacks every launch (measured in our head-to-head: 3-44 tempdir
-  write syscalls per launch for PyInstaller, zero here).
+  PyInstaller onefile which re-unpacks every launch (measured in our head-to-head: 37-84 files
+  created under `/tmp` per launch for PyInstaller, zero here).
 
 Binary + validation writeup: https://github.com/sigilco/pyscriptc-growth/releases/tag/showcase-v0.1
 — the exact vendor steps are in the writeup; the only touch needed was a conventional

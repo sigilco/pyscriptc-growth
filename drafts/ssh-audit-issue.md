@@ -22,8 +22,8 @@ often lands on machines where python isn't installed or shouldn't be touched —
   real TCP sockets, full SSH handshake analysis, 70/70 output lines identical, warnings and all.
   `--help` output line-for-line identical.
 - no per-launch tempdir extraction: the payload reads in place after first run, unlike
-  PyInstaller onefile which re-unpacks every launch (measured in our head-to-head: 3-44 tempdir
-  write syscalls per launch for PyInstaller, zero here).
+  PyInstaller onefile which re-unpacks every launch (measured in our head-to-head: 37-84 files
+  created under `/tmp` per launch for PyInstaller, zero here).
 
 Binary + validation writeup: https://github.com/sigilco/pyscriptc-growth/releases/tag/showcase-v0.1 — the exact vendor steps are in the writeup;
 the only touch needed was a conventional `__main__.py` entry shim, no source changes.
