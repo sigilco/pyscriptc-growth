@@ -2754,7 +2754,7 @@
     },
     {
       "repo": "dosisod/refurb",
-      "state": "queued",
+      "state": "skip",
       "score": 33,
       "scorecard": {
         "distribution_pain": 10,
@@ -2780,7 +2780,8 @@
         "license": "GPL-3.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "intake: mypy ships mypyc-compiled extensions + librt - extension-central closure (80MB venv)"
     },
     {
       "repo": "landing-ai/ade-cli",
@@ -3836,7 +3837,7 @@
     },
     {
       "repo": "harelba/q",
-      "state": "queued",
+      "state": "skip",
       "score": 32,
       "scorecard": {
         "distribution_pain": 10,
@@ -3866,7 +3867,8 @@
         "license": "GPL-3.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "intake: not pip-installable under its own name (pypi 'q' 2.7 is the unrelated debug-logger); distributed as standalone binary/rpm - outside the spike recipe"
     },
     {
       "repo": "wiltodelta/remove-ai-watermarks",
