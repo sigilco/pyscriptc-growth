@@ -14,7 +14,7 @@ often lands on machines where python isn't installed or shouldn't be touched —
 
 **Measured** (linux x86-64, ssh-audit 3.9.0, pip venv oracle):
 
-- binary size: 13.8MB single file, zero-install, vs a 15MB pip venv that also requires a python
+- binary size: 14.5MB single file, zero-install, vs a 15MB pip venv that also requires a python
   install on the target machine. the honest size story for a zero-dependency closure is
   near-parity, not a win - the win is no-python-needed distribution
 - cold start: parity with the pip-installed invocation (both ~60ms)
