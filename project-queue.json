@@ -31973,7 +31973,7 @@
   },
   {
    "repo": "HighnessAtharva/VocabCLI",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 10,
@@ -31995,7 +31995,9 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (numpy,pandas,pillow,regex,torch)",
+   "fence": "extensions"
   },
   {
    "repo": "opsdroid/opsdroid",
@@ -32034,7 +32036,7 @@
   },
   {
    "repo": "hequan2017/autoops",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32064,7 +32066,9 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (cryptography)",
+   "fence": "extensions"
   },
   {
    "repo": "mipmip/inkscape-cloud-architect",
@@ -32148,7 +32152,7 @@
   },
   {
    "repo": "CodMughees/envradar",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 10,
@@ -32171,7 +32175,9 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (pyyaml)",
+   "fence": "extensions"
   },
   {
    "repo": "bmwant/hapless",
@@ -32210,7 +32216,7 @@
   },
   {
    "repo": "gyptazy/ProxLB",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32240,11 +32246,13 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (pyyaml)",
+   "fence": "extensions"
   },
   {
    "repo": "wkaisertexas/tiktok-uploader",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32269,11 +32277,13 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (pandas,playwright)",
+   "fence": "extensions"
   },
   {
    "repo": "HacxGPT-Official/HacxGPT-CLI",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 10,
@@ -32303,11 +32313,13 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (cryptography)",
+   "fence": "extensions"
   },
   {
    "repo": "capture0x/XSS-LOADER",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32337,7 +32349,9 @@
     "license": "CC0-1.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (lxml)",
+   "fence": "extensions"
   },
   {
    "repo": "Vasco0x4/AIDA",
@@ -32438,7 +32452,7 @@
   },
   {
    "repo": "JeffersonQin/lightnovel_epub",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 10,
@@ -32468,7 +32482,9 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (lxml,numpy,opencv,pillow)",
+   "fence": "extensions"
   },
   {
    "repo": "meilisearch/docs-scraper",
@@ -32581,7 +32597,7 @@
   },
   {
    "repo": "wsvincent/lithium",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32605,7 +32621,9 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (cffi,cryptography)",
+   "fence": "extensions"
   },
   {
    "repo": "PINTO0309/onnx2tf",
@@ -32730,7 +32748,7 @@
   },
   {
    "repo": "fcakyon/yolov5-pip",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 10,
@@ -32760,7 +32778,9 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (numpy,opencv,pandas,pillow,protobuf,pyyaml,scikit-learn,scip)",
+   "fence": "extensions"
   },
   {
    "repo": "HA-Pulse/home-assistant-global-health-score",
@@ -32852,7 +32872,7 @@
   },
   {
    "repo": "PaperMtn/slack-watchman",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32882,7 +32902,9 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (pyyaml)",
+   "fence": "extensions"
   },
   {
    "repo": "doganarif/fastapi-radar",
@@ -32951,7 +32973,7 @@
   },
   {
    "repo": "HorlogeSkynet/archey4",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32978,7 +33000,9 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (netifaces)",
+   "fence": "extensions"
   },
   {
    "repo": "hjelev/rpi-mqtt-monitor",
@@ -33218,7 +33242,7 @@
   },
   {
    "repo": "refgenie/refgenie",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33239,7 +33263,9 @@
     "license": "BSD-2-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (cryptography,psycopg,pyyaml,sqlalchemy)",
+   "fence": "extensions"
   },
   {
    "repo": "martinn/quickapiclient",
@@ -33305,7 +33331,7 @@
   },
   {
    "repo": "carsdotcom/skelebot",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 10,
@@ -33331,7 +33357,9 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (pyyaml)",
+   "fence": "extensions"
   },
   {
    "repo": "chrisblattman/claudeblattman",
@@ -33425,7 +33453,7 @@
   },
   {
    "repo": "shenhao-stu/ohmycaptcha",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33452,7 +33480,9 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (pillow,playwright)",
+   "fence": "extensions"
   },
   {
    "repo": "kibitzr/kibitzr",
@@ -33519,7 +33549,7 @@
   },
   {
    "repo": "Aseiel/VideoHighlighter",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33549,7 +33579,9 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (cryptography,numba,numpy,opencv,pandas,pillow,playwright,pro)",
+   "fence": "extensions"
   },
   {
    "repo": "mantisfury/ArkhamMirror",
@@ -33803,7 +33835,7 @@
   },
   {
    "repo": "sudodevdante/enchat",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 10,
@@ -33833,11 +33865,13 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (cryptography)",
+   "fence": "extensions"
   },
   {
    "repo": "TheItsProjects/ItsPrompt",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 10,
@@ -33865,7 +33899,9 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (pandas)",
+   "fence": "extensions"
   },
   {
    "repo": "valqore/valqore",
@@ -33898,7 +33934,7 @@
   },
   {
    "repo": "amerkurev/doku",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -33925,7 +33961,9 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (bcrypt,markupsafe,pydantic-core,pyyaml,uvloop,watchfiles)",
+   "fence": "extensions"
   },
   {
    "repo": "foremast/foremast",
@@ -33959,7 +33997,7 @@
   },
   {
    "repo": "roxy-wi/IncidentRelay",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -33989,7 +34027,9 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (cryptography,psycopg,psycopg2,regex)",
+   "fence": "extensions"
   },
   {
    "repo": "taylanbakircioglu/haproxy-openmanager",
@@ -34245,7 +34285,7 @@
   },
   {
    "repo": "oxylabs/how-to-scrape-google-jobs",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34273,7 +34313,9 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (pandas)",
+   "fence": "extensions"
   },
   {
    "repo": "oxylabs/google-play-scraper",
