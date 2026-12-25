@@ -135,3 +135,28 @@ Priority restatement for the post-pause roadmap: the compile-plane gates
 fidelity - they prevent binaries from existing at all for the majority of
 modern CLIs. Payload fidelity governs what the binaries that DO compile can do.
 
+
+
+## the bracket: type-completeness gates the whole ecosystem (added after the mnamer spike)
+
+The two compile-plane hard fences bracket the entire python ecosystem:
+
+- typed-modern-python aborts on the typevar leak (#2514) - rich/textual era
+- untyped-legacy-python refuses on PS1001 needs-annotation - dateutil-era libraries
+  carry unannotated parameters throughout
+
+Both fire through the same mechanism: the usage cascade pulls dependency modules
+toward native-plane analysis, where the compiler's type-completeness requirement
+is absolute. There is no partial-typing middle ground today - a single unannotated
+parameter or unresolved typevar in any natively-analyzed module refuses or aborts
+the compile.
+
+Strategic implication: the island lane is not a stopgap, it is the load-bearing
+design for real applications for the foreseeable future. Native-lane breadth work
+(PS2002 coverage) matters far less than the plane-boundary question: whether
+island-routed modules can be kept out of native analysis entirely (so their
+annotation/typevar state never gates emission) is now the single most valuable
+compiler question the growth program has surfaced. If yes, the bracket opens and
+most pure-python closures compile; if the cascade is inherent, the island lane
+IS the product and native migration is a per-module optimization.
+
