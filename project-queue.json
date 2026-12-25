@@ -6642,7 +6642,7 @@
     },
     {
       "repo": "pypyr/pypyr",
-      "state": "queued",
+      "state": "spiked",
       "score": 31,
       "scorecard": {
         "distribution_pain": 10,
@@ -6672,7 +6672,8 @@
         "license": "Apache-2.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "behavioral pass byte-exact; dateutil present but not gating - bracket gates are usage-dependent not presence-dependent"
     },
     {
       "repo": "microsoft/RD-Agent",
