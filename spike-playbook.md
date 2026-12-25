@@ -180,3 +180,25 @@ sqlite3 (stdlib, always present), libssl (python's ssl handles it).
 `grep -rn "^from \.__init__ import" vtree/` in the standard scan; sed each hit to `from . import`.
 Behaviorally identical under both CPython and the island finder. Recurring across dbcli-family
 projects (litecli, pgcli). Retires when the finder fix lands.
+
+## Proper distribution-shape compiles (post-2026-12-25 practice)
+
+Host-mode compiles (`--allow-host-libpython`) are build-machine-only artifacts. Anything meant
+for distribution or publication compiles in the proper shape:
+
+```
+pyscriptc compile VTREE --skip-check --emit bin -o OUT \
+  --embed-python bundle --onefile --strip-runtime
+```
+
+Gotchas, all empirical:
+- host-staged dependency scanning whack-a-moles on compiler-host junk (hypothesis, mypyc wheels)
+  for vendored closures — [#2527](https://github.com/sigilco/pyscriptc/issues/2527). Retry-loop
+  with accumulating `--bundle-exclude` roots until it lands (exclusion is safe: the closure is
+  self-contained, host staging contributes nothing).
+- `--onefile` REQUIRES `--embed-python bundle`; host+onefile silently emits a broken binary
+  ([#2526](https://github.com/sigilco/pyscriptc/issues/2526)).
+- onefile extraction: first run extracts to `~/.cache/pyscriptc/onefile/<sha256>/` — once per
+  binary version, not per launch. Verified by strace.
+- the onefile carries a fixed ~14MB embedded-interpreter+stdlib cost after stripping: size-negative
+  for ultra-light closures, amortized for real applications.
