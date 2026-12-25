@@ -8993,7 +8993,7 @@
     },
     {
       "repo": "PyCQA/bandit",
-      "state": "blocked",
+      "state": "spiked",
       "score": 30,
       "scorecard": {
         "distribution_pain": 5,
@@ -9019,10 +9019,8 @@
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
       "next": "queued",
-      "blocked_by": [
-        "pyscriptc#2516"
-      ],
-      "notes": "PS0001 span-synthesis abort in pygments.lexer - filed #2516 with isolated-vs-closure diagnostic contrast"
+      "blocked_by": [],
+      "notes": "island-lane success post-shim; span-synthesis crash bypassed; byte-exact security scanning"
     },
     {
       "repo": "netalertx/NetAlertX",
