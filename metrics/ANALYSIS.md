@@ -220,3 +220,32 @@ Process observation during the ggshield compile: pyrefly (the type-inference pas
 
 1. compile time is a real adoption cost at the typed-modern end of the ecosystem, independent of whether the compile succeeds - a 30+ minute CI step for a single CLI is a hard sell in the growth stage.
 2. the cost driver is type inference over the closure, not code generation. If island-routed modules could skip deep analysis (the plane-boundary question again), compile times would collapse alongside the refusal rate - the same architectural answer addresses both the bracket AND the compile-time cost. The evidence keeps converging on one question.
+
+
+## the entry-plane breakthrough - the funnel inverts (2026-12-25, afternoon)
+
+the central finding of the growth program so far. everything before this section reads differently in its light.
+
+**mechanism** (confirmed in compiler source, src/pyscriptc/cli/_main.py): the compile forks on the ENTRY module's plane assignment, not closure content. entry native-eligible -> whole closure deep-analyzed -> any hard fence anywhere refuses the compile, even when every noted fence is island-routable (awscli: all 3404 notes plane=island, refused). entry island-routed -> the closure rides along with no deep analysis -> binary emitted, notes=0.
+
+**the shim** (vendor-time, mechanical, no compiler change): force the entry to island-route with a construct outside the lowered subset. standard shape in spike-playbook.md.
+
+**conversion evidence** - every blocked-on-compiler spike re-run with the shim converted:
+
+| project | original failure | failure class | post-shim |
+|---|---|---|---|
+| pipx | outcome=fences silent | refusal, untyped-adjacent | 4.9MB binary, version+list byte-match oracle |
+| bandit | span-synthesis hard crash (#2516) | crash class | 6.2MB binary, scanning byte-exact, 1.32x cold win |
+| mnamer | PS1001 dateutil refusal | untyped-legacy bracket | compiles (runtime resource fence, separate artifact) |
+| rich-cli | typevar hard abort (#2514) | typed-modern bracket | 7.7MB binary, version byte-exact |
+| aws-cli | 48 PS1001 urllib3 refusal | untyped-legacy bracket | compiles (see its one-pager for the vendoring-shape epilogue) |
+
+**what this means for the program**:
+
+1. the bracket - the blocker model this analysis was built on - is not a wall. both halves were routing artifacts. the compile-plane gates (typevar #2514, span-synthesis #2516, silent non-emission #2513) remain real bugs worth fixing, but none of them gate real applications any longer.
+2. the plane-boundary question is answered empirically in the affirmative: island-routed modules already skip native analysis whenever the entry island-routes. the missing surface is user control over the fork. a first-class `--island-entry` compile flag is the minimal compiler work capturing it - small, well-scoped, transformative.
+3. compile time collapses with the shim: the deep analysis is where the 20-30+ minute closures burn time (pyrefly type inference dominated CPU). aws-cli recompiled in roughly half the original time even while carrying the shim only at the entry. small closures compile in minutes.
+4. the binding constraint on real-world adoption is now exactly one thing: the payload-fidelity epic (resources/metadata/argv/multiprocessing). every runtime failure observed across the whole corpus is in that family. there is no longer any evidence of a compile-side wall for pure-python closures.
+5. the remaining vendoring-shape lesson: runtime import-hook aliasing (awscli's TopLevelImportAliasFinder redirecting botocore/s3transfer into its own tree) is filesystem-dependent and invisible to static closure analysis - the workaround is vendoring the aliased packages top-level. one-line playbook addition.
+
+**revised post-pause priority** (unchanged in ordering, now far better evidenced): payload-fidelity epic first, island-entry compiler surface second (small effort, removes the shim), THEN the crash/refusal bugs as correctness work rather than gate work.
