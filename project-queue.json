@@ -39666,8 +39666,9 @@
   },
   {
    "repo": "jazzband/pip-tools",
-   "state": "queued",
-   "source": "wave-3-verified"
+   "state": "spiked",
+   "source": "wave-3-verified",
+   "verdict": "fences: resolver output corruption"
   },
   {
    "repo": "copier-org/copier",
@@ -39681,8 +39682,9 @@
   },
   {
    "repo": "pypa/build",
-   "state": "queued",
-   "source": "wave-3-verified"
+   "state": "spiked",
+   "source": "wave-3-verified",
+   "verdict": "fences: backend subprocess chain"
   }
  ]
 }
