@@ -10005,7 +10005,7 @@
     },
     {
       "repo": "pndurette/gTTS",
-      "state": "blocked",
+      "state": "spiked",
       "score": 29,
       "scorecard": {
         "distribution_pain": 10,
@@ -10033,10 +10033,8 @@
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
       "next": "queued",
-      "blocked_by": [
-        "pyscriptc#2516"
-      ],
-      "notes": "span-synthesis abort; yielded the minimal repro for #2516 (gtts+click two-package closure)"
+      "blocked_by": [],
+      "notes": "compile success post-shim; runtime resource fence at startup"
     },
     {
       "repo": "NotJoeMartinez/yt-fts",
