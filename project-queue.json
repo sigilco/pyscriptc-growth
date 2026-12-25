@@ -38253,6 +38253,11 @@
       "state": "spiked",
       "source": "neighbor-discovery",
       "notes": "island success post-shim; byte-exact; #2519 second instance"
+    },
+    {
+      "repo": "pypa/pip",
+      "state": "spiked",
+      "notes": "island success; ecosystem keystone"
     }
   ]
 }
