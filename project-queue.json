@@ -16272,7 +16272,7 @@
   },
   {
    "repo": "OrkoHunter/keep",
-   "state": "queued",
+   "state": "skip",
    "score": 27,
    "scorecard": {
     "distribution_pain": 10,
@@ -16295,7 +16295,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cryptography+pynacl startup-central (github gist sync backend) - extension-central"
   },
   {
    "repo": "kellyjonbrazil/jello",
