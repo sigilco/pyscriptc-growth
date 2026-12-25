@@ -23173,7 +23173,7 @@
   },
   {
    "repo": "Red5d/docker-autocompose",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -23195,7 +23195,8 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "docker-infrastructure-gated reverse engineering of running containers"
   },
   {
    "repo": "ChrispyBacon-dev/DockFlare",
@@ -23393,7 +23394,7 @@
   },
   {
    "repo": "aapatre/Automatic-Udemy-Course-Enroller-GET-PAID-UDEMY-COURSES-for-FREE",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -23416,7 +23417,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated scraping automation, questionable purpose"
   },
   {
    "repo": "KatrielMoses/MailAccess",
@@ -23513,7 +23515,7 @@
   },
   {
    "repo": "Xewdy444/CF-Clearance-Scraper",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -23538,7 +23540,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cloudflare-bypass scraping - questionable purpose"
   },
   {
    "repo": "danieldotnl/ha-multiscrape",
@@ -23726,7 +23729,7 @@
   },
   {
    "repo": "arthaud/git-dumper",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -23747,7 +23750,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "exposed-git extraction tooling - offensive-adjacent, marginal"
   },
   {
    "repo": "cisagov/Malcolm",
@@ -23849,7 +23853,7 @@
   },
   {
    "repo": "pyupio/safety",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -23878,7 +23882,8 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "cffi+cryptography startup-central through authlib/joserfc - extension-central at source level, no pure path"
   },
   {
    "repo": "Bert-JanP/Hunting-Queries-Detection-Rules",
@@ -23916,7 +23921,7 @@
   },
   {
    "repo": "dannymcc/bluehood",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -23942,7 +23947,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "osint scanning, marginal"
   },
   {
    "repo": "aaPanel/aaPanel",
@@ -24042,7 +24048,7 @@
   },
   {
    "repo": "Nriver/trilium-translation",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24072,7 +24078,8 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "translation resource repo, not an application"
   },
   {
    "repo": "wassim249/fastapi-langgraph-agent-production-ready-template",
@@ -24174,7 +24181,7 @@
   },
   {
    "repo": "benavlabs/FastAPI-boilerplate",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24204,7 +24211,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "project boilerplate, not an application"
   },
   {
    "repo": "Cloud-CV/EvalAI",
@@ -24308,7 +24316,7 @@
   },
   {
    "repo": "topcss/docker-pull-tar",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24331,7 +24339,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "thin docker image puller - marginal plus docker-api-gated"
   },
   {
    "repo": "Luctia/ezarr",
@@ -24516,7 +24525,7 @@
   },
   {
    "repo": "ansible-collections/amazon.aws",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24538,11 +24547,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "ansible collection, not an application"
   },
   {
    "repo": "aws/mcp-proxy-for-aws",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24564,7 +24574,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "MCP server shape plus aws credential-gated"
   },
   {
    "repo": "langchain-ai/langchain-aws",
@@ -24621,7 +24632,7 @@
   },
   {
    "repo": "cloudandthings/terraform-aws-clickops-notifier",
-   "state": "queued",
+   "state": "skip",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24643,7 +24654,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "aws credential-gated infrastructure auditing"
   },
   {
    "repo": "iann0036/iam-dataset",
