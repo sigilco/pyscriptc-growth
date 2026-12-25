@@ -276,3 +276,14 @@ silence is meaningless. name the shim `__main__.py`, keep the shim.py copy for
 readability. corollary: because analysis is tree-wide, hiding the closure from
 the compiler with dynamic imports does NOT work - every vendored module is
 analyzed regardless of reachability.
+
+## vendor the full pip closure, never iterate (2026-12-25, the httpcore2/truststore lesson)
+
+whack-a-mole vendoring (compile, hit ModuleNotFoundError, vendor one more,
+recompile) costs a full compile cycle per missing dep - at ~4min per compile
+that is an hour per project. the correct practice: after `uv pip install` into
+the oracle venv, diff `ls site-packages` (minus dist-info/__pycache__) against
+the vtree and vendor EVERY difference, including renamed forks (httpx2 uses
+httpcore2 not httpcore) and unconditional-import utility deps (truststore,
+docstring_parser). the Requires-Dist metadata alone is insufficient: forks
+rename their import roots.
