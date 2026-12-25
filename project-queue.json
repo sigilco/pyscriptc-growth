@@ -9950,7 +9950,7 @@
     },
     {
       "repo": "pndurette/gTTS",
-      "state": "queued",
+      "state": "blocked",
       "score": 29,
       "scorecard": {
         "distribution_pain": 10,
@@ -9977,7 +9977,11 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "blocked_by": [
+        "pyscriptc#2516"
+      ],
+      "notes": "span-synthesis abort; yielded the minimal repro for #2516 (gtts+click two-package closure)"
     },
     {
       "repo": "NotJoeMartinez/yt-fts",

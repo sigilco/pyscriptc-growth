@@ -134,10 +134,11 @@
       ]
     },
     "PS0001-span-synthesis": {
-      "count": 2,
+      "count": 3,
       "projects": [
         "PyCQA/bandit",
-        "probe-textual"
+        "probe-textual",
+        "pndurette/gTTS"
       ],
       "example_shapes": [
         "pygments.lexer init-body call args missing spans (closure-dependent, isolated compile succeeds)",
