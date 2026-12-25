@@ -18,3 +18,8 @@ this closes the loop on the bracket thesis. both halves were routing artifacts o
 - typed-modern (PS0001 typevar): bypassed - this spike
 
 the compile-plane gates documented earlier today are not walls. with the shim, the funnel inverts: every pure-python closure in the queue is a compile candidate, and the binding constraints become the runtime payload fences (resources, metadata, argv) - exactly the payload-fidelity epic. the epic's priority position is now even stronger: it is the ONLY thing standing between the current compiler and a working-island binary for most of the pure-python CLI world.
+
+
+## deep validation (same day)
+
+beyond --version: `rich file.py -o out.html` produces BYTE-EXACT html export vs oracle - pygments' full regex-driven syntax highlighting machinery rendering correctly through the island lane. pygments is incidentally one of the three historical span-synthesis crash sites (#2516) - the shim conversion plus byte-exact rendering closes the loop on that closure completely.
