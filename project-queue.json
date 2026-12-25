@@ -4223,7 +4223,7 @@
     },
     {
       "repo": "wustho/epr",
-      "state": "queued",
+      "state": "spiked",
       "score": 32,
       "scorecard": {
         "distribution_pain": 10,
@@ -4249,7 +4249,8 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "shallow pass: help content correct modulo 3.14-vs-3.12 SyntaxWarning skew artifact; oracle-version-match lesson for methodology"
     },
     {
       "repo": "python-poetry/cleo",
