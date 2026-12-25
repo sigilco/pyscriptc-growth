@@ -1,118 +1,120 @@
 {
- "updated": "2026-12-25T13:17:53.299807+00:00",
- "queue_states": {
-  "spiked": 62,
-  "skip": 1197,
-  "watch": 1,
-  "blocked": 3,
-  "queued": 1
- },
- "verdict_distribution": {
-  "?": 50,
-  "behavioral-pass": 81,
-  "runtime-fenced": 2,
-  "cli-surface-pass": 3,
-  "skip": 1,
-  "fences": 5,
-  "partial-pass": 1,
-  "compile-fenced": 1
- },
- "ps_code_frequency": {
-  "PS0001": 8,
-  "PS1001": 8,
-  "PS2002": 6,
-  "PS2514": 1
- },
- "fence_family_frequency": {
-  "extension-no-pure-fallback": 3,
-  "py-as-data-closed-by-2531": 2,
-  "compile-native-fidelity-mooted-by-force-island": 2,
-  "shim-analysis-counterexample-#2518": 1,
-  "submodule-enumeration-closed-by-2531": 1
- },
- "fence_family_examples": {
-  "py-as-data-closed-by-2531": [
-   "stainful",
-   "ansible"
+  "updated": "2026-12-25T13:17:53.299807+00:00",
+  "queue_states": {
+    "spiked": 62,
+    "skip": 1197,
+    "watch": 1,
+    "blocked": 3,
+    "queued": 1
+  },
+  "verdict_distribution": {
+    "?": 50,
+    "behavioral-pass": 81,
+    "runtime-fenced": 2,
+    "cli-surface-pass": 3,
+    "skip": 1,
+    "fences": 5,
+    "partial-pass": 1,
+    "compile-fenced": 1
+  },
+  "ps_code_frequency": {
+    "PS0001": 8,
+    "PS1001": 8,
+    "PS2002": 6,
+    "PS2514": 1
+  },
+  "fence_family_frequency": {
+    "extension-no-pure-fallback": 3,
+    "py-as-data-closed-by-2531": 2,
+    "compile-native-fidelity-mooted-by-force-island": 2,
+    "shim-analysis-counterexample-#2518": 1,
+    "submodule-enumeration-closed-by-2531": 1
+  },
+  "fence_family_examples": {
+    "py-as-data-closed-by-2531": [
+      "stainful",
+      "ansible"
+    ],
+    "compile-native-fidelity-mooted-by-force-island": [
+      "pdfsyntax",
+      "sqlalchemy"
+    ],
+    "extension-no-pure-fallback": [
+      "copier",
+      "twine",
+      "typer"
+    ],
+    "shim-analysis-counterexample-#2518": [
+      "ipython"
+    ],
+    "submodule-enumeration-closed-by-2531": [
+      "pipdeptree"
+    ]
+  },
+  "notes": [
+    "reconstructed post-hoc from spike-outcomes.jsonl notes + one-pager PS mentions",
+    "the mixed-plane seam (#2536) was statistically dominant pre-force-island: most vendored closures hit it",
+    "force-island moots the compile-native fidelity family entirely - island carries exact semantics",
+    "host-scan artifacts (#2527) are the top remaining friction: whack-a-mole excludes on nearly every compile",
+    "benchmark build reality 2026-12-25: the exclude list for a clean compile is now hypothesis+mypy+ziglang+pyrefly+charset-normalizer - 5 deep whack-a-mole. the compiler-own-toolchain staging (ziglang/pyrefly INSIDE payloads) is the most embarrassing artifact family. #2527 evidence.",
+    "CRITICAL host-scan escalation: scan-junk is not just bloat - vendored requests inside the yt-dlp payload EXECUTES and emits RequestsDependencyWarning on stderr. the scan corrupts runtime behavior, not only size. #2527 severity raised: this is a byte-fidelity hazard.",
+    "2026-12-25: PS4302's frequency in spike margins collapsed after #2545 (vendored satisfaction) - the dominant vendoring fence of the force-island era is closed in the compiler, not by workaround."
   ],
-  "compile-native-fidelity-mooted-by-force-island": [
-   "pdfsyntax",
-   "sqlalchemy"
-  ],
-  "extension-no-pure-fallback": [
-   "copier",
-   "twine",
-   "typer"
-  ],
-  "shim-analysis-counterexample-#2518": [
-   "ipython"
-  ],
-  "submodule-enumeration-closed-by-2531": [
-   "pipdeptree"
-  ]
- },
- "notes": [
-  "reconstructed post-hoc from spike-outcomes.jsonl notes + one-pager PS mentions",
-  "the mixed-plane seam (#2536) was statistically dominant pre-force-island: most vendored closures hit it",
-  "force-island moots the compile-native fidelity family entirely - island carries exact semantics",
-  "host-scan artifacts (#2527) are the top remaining friction: whack-a-mole excludes on nearly every compile",
-  "benchmark build reality 2026-12-25: the exclude list for a clean compile is now hypothesis+mypy+ziglang+pyrefly+charset-normalizer - 5 deep whack-a-mole. the compiler-own-toolchain staging (ziglang/pyrefly INSIDE payloads) is the most embarrassing artifact family. #2527 evidence.",
-  "CRITICAL host-scan escalation: scan-junk is not just bloat - vendored requests inside the yt-dlp payload EXECUTES and emits RequestsDependencyWarning on stderr. the scan corrupts runtime behavior, not only size. #2527 severity raised: this is a byte-fidelity hazard."
- ],
- "ps_code_projects": {
-  "PS0001": [
-   "agronholm/anyio",
-   "anyio",
-   "hatch",
-   "pypa/hatch",
-   "pypa/pipx",
-   "rich-cli",
-   "sloria/doitlive",
-   "textual"
-  ],
-  "PS1001": [
-   "aws-cli",
-   "aws/aws-cli",
-   "jkwill87/mnamer",
-   "mnamer",
-   "pipx",
-   "pypyr",
-   "rich-cli"
-  ],
-  "PS2002": [
-   "agronholm/anyio",
-   "anyio",
-   "hatch",
-   "pre-commit",
-   "pypa/hatch"
-  ],
-  "PS2514": [
-   "jkwill87/mnamer"
-  ]
- },
- "outcome_distribution": {
-  "behavioral-pass": 102,
-  "blocked-on-compiler": 9,
-  "runtime-fenced": 8,
-  "island-lane-success-behavioral": 5,
-  "fences": 5,
-  "compile-success-runtime-fenced": 3,
-  "cli-surface-pass": 3,
-  "no-native-compile": 1,
-  "correction": 1,
-  "island-lane-success": 1,
-  "island-lane-success-relocation-fence": 1,
-  "island-lane-byte-correct": 1,
-  "behavioral-pass-shallow": 1,
-  "skip": 1,
-  "partial-pass": 1,
-  "compile-fenced": 1
- },
- "ps_code_glossary": {
-  "PS2002": "module island-routes at the import table - the mixed-plane seam surface (#2536), mooted by --force-island",
-  "PS1001": "construct outside the compile-native subset - analysis refusal",
-  "PS0001": "generic analysis refusal / unlowerable module",
-  "PS2514": "span crash family (#2516) in deep analysis",
-  "PS4302": "host distribution cannot bundle (compiled extension) - outdated premise for vendored shapes, see #2527"
- }
+  "ps_code_projects": {
+    "PS0001": [
+      "agronholm/anyio",
+      "anyio",
+      "hatch",
+      "pypa/hatch",
+      "pypa/pipx",
+      "rich-cli",
+      "sloria/doitlive",
+      "textual"
+    ],
+    "PS1001": [
+      "aws-cli",
+      "aws/aws-cli",
+      "jkwill87/mnamer",
+      "mnamer",
+      "pipx",
+      "pypyr",
+      "rich-cli"
+    ],
+    "PS2002": [
+      "agronholm/anyio",
+      "anyio",
+      "hatch",
+      "pre-commit",
+      "pypa/hatch"
+    ],
+    "PS2514": [
+      "jkwill87/mnamer"
+    ]
+  },
+  "outcome_distribution": {
+    "behavioral-pass": 102,
+    "blocked-on-compiler": 9,
+    "runtime-fenced": 8,
+    "island-lane-success-behavioral": 5,
+    "fences": 5,
+    "compile-success-runtime-fenced": 3,
+    "cli-surface-pass": 3,
+    "no-native-compile": 1,
+    "correction": 1,
+    "island-lane-success": 1,
+    "island-lane-success-relocation-fence": 1,
+    "island-lane-byte-correct": 1,
+    "behavioral-pass-shallow": 1,
+    "skip": 1,
+    "partial-pass": 1,
+    "compile-fenced": 1
+  },
+  "ps_code_glossary": {
+    "PS2002": "module island-routes at the import table - the mixed-plane seam surface (#2536), mooted by --force-island",
+    "PS1001": "construct outside the compile-native subset - analysis refusal",
+    "PS0001": "generic analysis refusal / unlowerable module",
+    "PS2514": "span crash family (#2516) in deep analysis",
+    "PS4302": "host distribution cannot bundle (compiled extension) - outdated premise for vendored shapes, see #2527",
+    "PS4303": "compile host python minor mismatches the embed pack and the pack interpreter cannot execute (cross-compile); bytecompile coupling refusal - #2546/#2547/#2551"
+  }
 }
