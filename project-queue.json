@@ -39159,10 +39159,12 @@
   },
   {
    "repo": "Textualize/textual",
-   "state": "queued",
+   "state": "skip",
    "stars": 37957,
    "desc": "The lean application framework for Python.  Build sophistica",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (regex,tree-sitter)",
+   "fence": "extensions"
   },
   {
    "repo": "acheong08/ChatGPT",
@@ -39173,17 +39175,21 @@
   },
   {
    "repo": "nbedos/termtosvg",
-   "state": "queued",
+   "state": "skip",
    "stars": 9752,
    "desc": "Record terminal sessions as SVG animations",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (lxml)",
+   "fence": "extensions"
   },
   {
    "repo": "httpie/http-prompt",
-   "state": "queued",
+   "state": "skip",
    "stars": 9098,
    "desc": "An interactive command-line HTTP and API testing client buil",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (pyyaml)",
+   "fence": "extensions"
   },
   {
    "repo": "donnemartin/gitsome",
@@ -39194,17 +39200,19 @@
   },
   {
    "repo": "donnemartin/dev-setup",
-   "state": "queued",
+   "state": "skip",
    "stars": 6274,
    "desc": "macOS development environment setup:  Easy-to-understand ins",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "jarun/googler",
-   "state": "queued",
+   "state": "skip",
    "stars": 6207,
    "desc": ":mag: Google from the terminal",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "donnemartin/saws",
@@ -39215,17 +39223,21 @@
   },
   {
    "repo": "speedyapply/JobSpy",
-   "state": "queued",
+   "state": "skip",
    "stars": 5158,
    "desc": "Jobs scraper library for LinkedIn, Indeed, ZipRecruiter, Gla",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (cffi,pandas)",
+   "fence": "extensions"
   },
   {
    "repo": "s3tools/s3cmd",
-   "state": "queued",
+   "state": "skip",
    "stars": 4916,
    "desc": "Official s3cmd repo -- Command line tool for managing S3 com",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (python-magi)",
+   "fence": "extensions"
   },
   {
    "repo": "tlkh/asitop",
@@ -39250,10 +39262,12 @@
   },
   {
    "repo": "deepjyoti30/ytmdl",
-   "state": "queued",
+   "state": "skip",
    "stars": 3562,
    "desc": "A simple app to get songs from YouTube in mp3 format with ar",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (tensorflow)",
+   "fence": "extensions"
   },
   {
    "repo": "gnebbia/kb",
@@ -39264,52 +39278,65 @@
   },
   {
    "repo": "archivy/archivy",
-   "state": "queued",
+   "state": "skip",
    "stars": 3286,
    "desc": "Archivy is a self-hostable knowledge repository that allows ",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (lxml)",
+   "fence": "extensions"
   },
   {
    "repo": "EnhancedJax/Bagels",
-   "state": "queued",
+   "state": "skip",
    "stars": 2960,
    "desc": "Powerful expense tracker that lives in your terminal.",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (markupsafe,msgpack,numpy,pydantic-core,pyyaml,sqlalchemy)",
+   "fence": "extensions"
   },
   {
    "repo": "google/gif-for-cli",
-   "state": "queued",
+   "state": "skip",
    "stars": 2940,
    "desc": "",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (pillow)",
+   "fence": "extensions"
   },
   {
    "repo": "brennercruvinel/CCPlugins",
-   "state": "queued",
+   "state": "skip",
    "stars": 2770,
    "desc": "Best Claude Code framework that actually save time. Built by",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "freedmand/semantra-python",
-   "state": "queued",
+   "state": "skip",
    "stars": 2709,
    "desc": "Multi-tool for semantic search",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (numpy,pillow,torch)",
+   "fence": "extensions"
   },
   {
    "repo": "bczsalba/pytermgui",
-   "state": "queued",
+   "state": "skip",
    "stars": 2660,
    "desc": "Python TUI framework with mouse support, modular widget syst",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (pyyaml)",
+   "fence": "extensions"
   },
   {
    "repo": "npiv/chatblade",
-   "state": "queued",
+   "state": "skip",
    "stars": 2576,
    "desc": "A CLI Swiss Army Knife for ChatGPT",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (pyyaml)",
+   "fence": "extensions"
   },
   {
    "repo": "haskellcamargo/sclack",
@@ -39362,10 +39389,12 @@
   },
   {
    "repo": "joelibaceta/video-to-ascii",
-   "state": "queued",
+   "state": "skip",
    "stars": 1878,
    "desc": "It is a simple python package to play videos in the terminal",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (opencv,pyaudio)",
+   "fence": "extensions"
   },
   {
    "repo": "HFrost0/bilix",
@@ -39376,10 +39405,11 @@
   },
   {
    "repo": "cookiy-ai/user-research-skill",
-   "state": "queued",
+   "state": "skip",
    "stars": 1520,
    "desc": "Cookiy AI Skill for AI agents (Claude, Codex, Cursor, OpenCl",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "dbcli/mssql-cli",
@@ -39425,45 +39455,56 @@
   },
   {
    "repo": "whchien/ai-trader",
-   "state": "queued",
+   "state": "skip",
    "stars": 1152,
    "desc": "Backtrader-powered backtesting framework for algorithmic tra",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (lxml,numpy,pandas,pillow,pyyaml,scipy)",
+   "fence": "extensions"
   },
   {
    "repo": "vstorm-co/pydantic-deepagents",
-   "state": "queued",
+   "state": "skip",
    "stars": 1144,
    "desc": "Open-source, self-hosted Claude Code - a terminal AI assista",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (pillow,playwright,pyyaml)",
+   "fence": "extensions"
   },
   {
    "repo": "chubin/rate.sx",
-   "state": "queued",
+   "state": "skip",
    "stars": 1091,
    "desc": ":moneybag: curl cryptocurrencies exchange rates",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (pyyaml)",
+   "fence": "extensions"
   },
   {
    "repo": "viu-media/viu",
-   "state": "queued",
+   "state": "skip",
    "stars": 1070,
    "desc": "Your browser anime experience from the terminal",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (lxml)",
+   "fence": "extensions"
   },
   {
    "repo": "MattMoony/figaro",
-   "state": "queued",
+   "state": "skip",
    "stars": 1068,
    "desc": "Real-time voice-changer for voice-chat, etc. Will support ma",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "ythx-101/x-tweet-fetcher",
-   "state": "queued",
+   "state": "skip",
    "stars": 1039,
    "desc": "Fetch X/Twitter tweets, replies, timelines, search, Lists an",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake-scan: hard extension(s) central (playwright)",
+   "fence": "extensions"
   },
   {
    "repo": "desgeeko/pdfsyntax",
