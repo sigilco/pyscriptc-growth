@@ -82,3 +82,10 @@ the spike corpus is the test suite: watson-relocated, dotdrop-any-command,
 youtube-transcript-api-startup, tqdm-any-pipe are ready-made repro cases that
 turn green as each artifact class lands. fence-stats.json quantifies blast
 radius per class for sequencing within the epic.
+
+
+## importlib.resources root-caused to a small runtime item (2026-12-25)
+
+minimal certifi probe: the staged files are present, the module spec is nearly perfect (`__file__`, `spec.origin`, `submodule_search_locations` all correct staged paths), yet `certifi.where()` dies orphan-path. mechanism traced through importlib/resources/_adapters.py: `files()` builds `CompatibilityFiles.SpecPath(spec, reader)` where `reader = spec.loader.get_resource_reader(spec.name)`; the island's `_PsLoader` has no `get_resource_reader`, so reader is None and every joinpath degrades to OrphanPath - the literal "can't open orphan path" wall.
+
+the fix is small and precise: implement `_PsLoader.get_resource_reader` returning a `importlib.readers.FileReader` over the module's staged package directory. the loader already knows the real paths - it sets origin correctly - so this is tens of lines of runtime-plane work, no compiler analysis changes. expected cascade: certifi (the whole requests/httpx ecosystem), virtualenv seed-wheel reads (the whole env-management class), mnamer/gtts startup fences all clear at once. this is now the single highest-precision item in the epic and plausibly the highest value-per-line fix in the program.
