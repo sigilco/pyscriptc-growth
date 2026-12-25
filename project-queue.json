@@ -39156,6 +39156,321 @@
    "repo": "pypa/pip",
    "state": "spiked",
    "notes": "island success; ecosystem keystone"
+  },
+  {
+   "repo": "Textualize/textual",
+   "state": "queued",
+   "stars": 37957,
+   "desc": "The lean application framework for Python.  Build sophistica",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "acheong08/ChatGPT",
+   "state": "queued",
+   "stars": 28075,
+   "desc": "Reverse engineered ChatGPT API",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "nbedos/termtosvg",
+   "state": "queued",
+   "stars": 9752,
+   "desc": "Record terminal sessions as SVG animations",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "httpie/http-prompt",
+   "state": "queued",
+   "stars": 9098,
+   "desc": "An interactive command-line HTTP and API testing client buil",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "donnemartin/gitsome",
+   "state": "queued",
+   "stars": 7686,
+   "desc": "A supercharged Git/GitHub command line interface (CLI).  An ",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "donnemartin/dev-setup",
+   "state": "queued",
+   "stars": 6274,
+   "desc": "macOS development environment setup:  Easy-to-understand ins",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "jarun/googler",
+   "state": "queued",
+   "stars": 6207,
+   "desc": ":mag: Google from the terminal",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "donnemartin/saws",
+   "state": "queued",
+   "stars": 5290,
+   "desc": "A supercharged AWS command line interface (CLI).",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "speedyapply/JobSpy",
+   "state": "queued",
+   "stars": 5158,
+   "desc": "Jobs scraper library for LinkedIn, Indeed, ZipRecruiter, Gla",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "s3tools/s3cmd",
+   "state": "queued",
+   "stars": 4916,
+   "desc": "Official s3cmd repo -- Command line tool for managing S3 com",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "tlkh/asitop",
+   "state": "queued",
+   "stars": 4648,
+   "desc": "Perf monitoring CLI tool for Apple Silicon",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "donnemartin/haxor-news",
+   "state": "queued",
+   "stars": 4090,
+   "desc": "Browse Hacker News like a haxor: A Hacker News command line ",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "bchao1/bullet",
+   "state": "queued",
+   "stars": 3610,
+   "desc": "\ud83d\ude85 Interactive prompts made simple. Build a prompt like stack",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "deepjyoti30/ytmdl",
+   "state": "queued",
+   "stars": 3562,
+   "desc": "A simple app to get songs from YouTube in mp3 format with ar",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "gnebbia/kb",
+   "state": "queued",
+   "stars": 3436,
+   "desc": "A minimalist command line knowledge base manager",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "archivy/archivy",
+   "state": "queued",
+   "stars": 3286,
+   "desc": "Archivy is a self-hostable knowledge repository that allows ",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "EnhancedJax/Bagels",
+   "state": "queued",
+   "stars": 2960,
+   "desc": "Powerful expense tracker that lives in your terminal.",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "google/gif-for-cli",
+   "state": "queued",
+   "stars": 2940,
+   "desc": "",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "brennercruvinel/CCPlugins",
+   "state": "queued",
+   "stars": 2770,
+   "desc": "Best Claude Code framework that actually save time. Built by",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "freedmand/semantra-python",
+   "state": "queued",
+   "stars": 2709,
+   "desc": "Multi-tool for semantic search",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "bczsalba/pytermgui",
+   "state": "queued",
+   "stars": 2660,
+   "desc": "Python TUI framework with mouse support, modular widget syst",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "npiv/chatblade",
+   "state": "queued",
+   "stars": 2576,
+   "desc": "A CLI Swiss Army Knife for ChatGPT",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "haskellcamargo/sclack",
+   "state": "queued",
+   "stars": 2476,
+   "desc": "The best CLI client for Slack, because everything is terribl",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "simonw/sqlite-utils",
+   "state": "queued",
+   "stars": 2296,
+   "desc": "Python CLI utility and library for manipulating SQLite datab",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "dronesploit/dronesploit",
+   "state": "queued",
+   "stars": 2218,
+   "desc": "Drone pentesting framework console",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "rubik/radon",
+   "state": "queued",
+   "stars": 2048,
+   "desc": "Various code metrics for Python code",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "gitless-vcs/gitless",
+   "state": "queued",
+   "stars": 1949,
+   "desc": "A simple version control system built on top of Git",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "ycd/manage-fastapi",
+   "state": "queued",
+   "stars": 1906,
+   "desc": ":rocket: CLI tool for FastAPI. Generating new FastAPI projec",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "iojw/socialscan",
+   "state": "queued",
+   "stars": 1887,
+   "desc": "Python library for accurately querying username and email us",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "joelibaceta/video-to-ascii",
+   "state": "queued",
+   "stars": 1878,
+   "desc": "It is a simple python package to play videos in the terminal",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "HFrost0/bilix",
+   "state": "queued",
+   "stars": 1775,
+   "desc": "\u26a1\ufe0fLightning-fast async download tool for bilibili and more",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "cookiy-ai/user-research-skill",
+   "state": "queued",
+   "stars": 1520,
+   "desc": "Cookiy AI Skill for AI agents (Claude, Codex, Cursor, OpenCl",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "dbcli/mssql-cli",
+   "state": "queued",
+   "stars": 1425,
+   "desc": "A command-line client for SQL Server with auto-completion an",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "bloomreach/s4cmd",
+   "state": "queued",
+   "stars": 1391,
+   "desc": "Super S3 command line tool",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "gorilla-llm/gorilla-cli",
+   "state": "queued",
+   "stars": 1375,
+   "desc": "LLMs for your CLI",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "mov-cli/mov-cli",
+   "state": "queued",
+   "stars": 1356,
+   "desc": "Watch everything from your terminal.",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "stampery/mongoaudit",
+   "state": "queued",
+   "stars": 1324,
+   "desc": "\ud83d\udd25 A powerful MongoDB auditing and pentesting tool \ud83d\udd25",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "ricklamers/shell-ai",
+   "state": "queued",
+   "stars": 1159,
+   "desc": "LangChain powered shell command generator and runner CLI",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "whchien/ai-trader",
+   "state": "queued",
+   "stars": 1152,
+   "desc": "Backtrader-powered backtesting framework for algorithmic tra",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "vstorm-co/pydantic-deepagents",
+   "state": "queued",
+   "stars": 1144,
+   "desc": "Open-source, self-hosted Claude Code - a terminal AI assista",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "chubin/rate.sx",
+   "state": "queued",
+   "stars": 1091,
+   "desc": ":moneybag: curl cryptocurrencies exchange rates",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "viu-media/viu",
+   "state": "queued",
+   "stars": 1070,
+   "desc": "Your browser anime experience from the terminal",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "MattMoony/figaro",
+   "state": "queued",
+   "stars": 1068,
+   "desc": "Real-time voice-changer for voice-chat, etc. Will support ma",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "ythx-101/x-tweet-fetcher",
+   "state": "queued",
+   "stars": 1039,
+   "desc": "Fetch X/Twitter tweets, replies, timelines, search, Lists an",
+   "source": "neighbor-discovery: topic:cli wave"
+  },
+  {
+   "repo": "desgeeko/pdfsyntax",
+   "state": "queued",
+   "stars": 1010,
+   "desc": "A Python library to inspect and modify the internal structur",
+   "source": "neighbor-discovery: topic:cli wave"
   }
  ]
 }
