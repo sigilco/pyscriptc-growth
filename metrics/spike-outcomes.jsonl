@@ -27,3 +27,4 @@
 {"project": "reorx/httpstat", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "byte-exact modulo tempfile randomness; curl timing-template pipeline correct", "binary_bytes": 3200000, "cold_ms": 43.0, "pip_cold_ms": 38.3, "venv_mb": 13}
 {"project": "pypyr/pypyr", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "byte-exact pipeline execution; dateutil non-gating confirms usage-dependence of bracket fences", "binary_bytes": 3804216, "cold_ms": 75.9, "pip_cold_ms": 81.1}
 {"project": "pypa/hatch", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "round 4 upgrade: hatch new scaffolding byte-exact after argv-passthrough fix; heaviest closure in program", "binary_bytes": 10031912}
+{"project": "PyCQA/bandit", "date": "2026-12-25", "outcome": "blocked-on-compiler", "detail": "span-synthesis #2516; isolated pygments compiles - context-dependent internal error", "binary_bytes": null, "cold_ms": null, "rss_mb": null}

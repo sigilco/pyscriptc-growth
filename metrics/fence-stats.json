@@ -130,6 +130,17 @@
       "example_shapes": [
         "dateutil/rrule.py unannotated params - the legacy-code complement of the typevar leak; brackets the ecosystem: typed-modern gated by #2514, untyped-legacy gated by PS1001"
       ]
+    },
+    "PS0001-span-synthesis": {
+      "count": 2,
+      "projects": [
+        "PyCQA/bandit",
+        "probe-textual"
+      ],
+      "example_shapes": [
+        "pygments.lexer init-body call args missing spans (closure-dependent, isolated compile succeeds)",
+        "rich._cell_widths same shape - cross-module synthesis drops spans (pyscriptc#2516)"
+      ]
     }
   },
   "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."
