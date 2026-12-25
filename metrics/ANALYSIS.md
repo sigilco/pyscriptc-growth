@@ -193,3 +193,13 @@ issues are now the queue's critical path, and they are compiler work.
 | pypyr/pypyr | 3.6MB | 1.07x (faster) | ~1.3-1.6x (measured on subset) |
 | reorx/httpstat | 13MB venv to 3.1MB | 0.89x (slower) | ~1.3-1.6x (measured on subset) |
 | wustho/epr | 3.0MB | 0.97x (slower) | ~1.3-1.6x (measured on subset) |
+
+
+## the aws-cli instance (2026-12-25)
+
+aws-cli is the bracket thesis's most important single instance: the most-installed python CLI in the world, pure-python end to end, zero extension gates - and blocked entirely by 48 PS1001 annotation fences rooted in urllib3's unannotated core. The compile took ~23 minutes across a 168MB closure (the largest attempted) and ended in outcome=fences with no binary and rc=0 - the third independent confirmation of #2513's silent non-emission.
+
+Two measurements this adds beyond the bracket evidence itself:
+
+1. compile-time scaling: ~23 minutes for a 168MB / 3400-note closure vs 4-6 minutes for typical CLI closures (5-40MB). Superlinear in closure size but not catastrophically so; compile time is a CI-cost concern rather than a blocker at real-application scale.
+2. the refusal boundary is not about the entry's own quality: aws-cli's entry module was native-plane eligible (topLevel: native in the report) yet the closure-wide cascade refuses on dependency code. The decision is whole-program, which is exactly why the plane-boundary question (can island-routed modules stay out of native analysis) is the program-defining one.
