@@ -18172,7 +18172,7 @@
   },
   {
    "repo": "pypa/pip-audit",
-   "state": "queued",
+   "state": "spiked",
    "score": 27,
    "scorecard": {
     "distribution_pain": 5,
