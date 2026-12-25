@@ -4614,7 +4614,7 @@
     },
     {
       "repo": "VirtusLab/git-machete",
-      "state": "queued",
+      "state": "spiked",
       "score": 32,
       "scorecard": {
         "distribution_pain": 10,
@@ -4636,7 +4636,8 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "behavioral pass byte-exact; heaviest subprocess-driving validation - reflog walking and branch-tree rendering correct; 1.35x cold win"
     },
     {
       "repo": "splx-ai/agentic-radar",
