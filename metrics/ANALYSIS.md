@@ -265,3 +265,19 @@ this REVERSES the afternoon's resource-fence refinement: the fence is not narrow
 the compile-time staging dir (pyscriptc-data/vtree next to the output) also explains the tox version-string leak: module __file__ values point into the staged tree because that IS the modules' filesystem anchor at runtime. the island payload is anchored to the staging dir, not embedded-anchored.
 
 the behavioral validations already recorded remain valid as SEMANTIC evidence (the computation is correct when data resolves); what changes is the portability claim. no binary validated so far is distribution-ready.
+
+
+## final correction on data access (same afternoon, converged): two-artifact relocation works
+
+the isolation tests have a third act. copying the binary ALONE fails on data access - but copying the binary TOGETHER with its compile-time pyscriptc-data/ staging dir works anywhere, even with the original staging renamed away. verified for both black (grammar data) and aws-cli (ec2 service models). the runtime anchor is binary-relative: <binary-dir>/pyscriptc-data/vtree.
+
+the converged model:
+
+1. python code: embedded in the binary, self-contained everywhere
+2. data files accessed by direct path reads: NOT embedded - read from the binary-adjacent pyscriptc-data/ tree, which is relocatable as a bundle. distribution format today is two-artifact (binary + data dir), not single-file
+3. importlib.resources access: fails even when the files are present in the staging tree (the orphan-path adapter rejects the payload module specs) - a loader-API-shape problem, not an absence-of-files problem, possibly a small runtime fix
+4. dist-info metadata: the #2508 compile-time-source resolution problem, unchanged
+
+the payload-fidelity epic work items sharpen: (a) single-file self-containment via embed-or-extract for data files - the two-artifact interim already works for direct reads; (b) importlib.resources spec/loader anchoring - potentially small; (c) metadata fidelity. items (a) and (b) are runtime-plane work, not compiler-plane analysis work.
+
+the spike corpus behavioral validations stand as computation-semantics evidence throughout; binary-alone portability was never claimed in the measurements themselves.
