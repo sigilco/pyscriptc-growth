@@ -144,6 +144,19 @@
         "pygments.lexer init-body call args missing spans (closure-dependent, isolated compile succeeds)",
         "rich._cell_widths same shape - cross-module synthesis drops spans (pyscriptc#2516)"
       ]
+    },
+    "PS-census-secondary": {
+      "count": 1,
+      "projects": [
+        "pypa/pipx"
+      ],
+      "example_shapes": [
+        "PS1003 island cannot marshal TextIO - island marshalling limits",
+        "PS1106 AnyStr annotation not lowered; PS1103 generic annotations (frozenset[Path]) not lowered",
+        "PS1206 with-as not lowered",
+        "PS2001 isinstance type not in lowered subset; PS2003 multi-arg exceptions not lowered",
+        "PS2007 is the plane-assignment note class (2038 of 2258 pipx notes) - census noise not fence signal"
+      ]
     }
   },
   "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."
