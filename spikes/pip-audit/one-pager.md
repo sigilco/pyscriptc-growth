@@ -1,6 +1,6 @@
 # pip-audit (pypa/pip-audit)
 
-**verdict: runtime-fenced** - third instance of the subprocess-to-python shape (#2515 family), and the strongest case yet for interpreter-emulation mode
+**verdict: behavioral pass** (byte-exact vulnerability audits end-to-end) - converted by #2521 emulation + dist-info vendoring + pure rebuilds - third instance of the subprocess-to-python shape (#2515 family), and the strongest case yet for interpreter-emulation mode
 
 ## surface
 PyPA-official vulnerability audit tool. pure-python closure achievable: the mypyc wheels in its dependency tree (tomli, boolean.py, license-expression) are wheel accidents - rebuilt pure with `--no-binary :all:` per the playbook pattern, and the full closure then compiles clean (no extensions at startup beyond stdlib plus optional-fallback mypyc shims).
