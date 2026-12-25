@@ -28,13 +28,15 @@
       "notes": "dominant fence: stdlib modules outside the closed import table island-route wholesale; anyio alone transits a dozen+"
     },
     "PS0001-typevar": {
-      "count": 2,
+      "count": 3,
       "projects": [
         "pypa/hatch",
-        "Textualize/rich-cli"
+        "Textualize/rich-cli",
+        "sloria/doitlive"
       ],
       "example_shapes": [
-        "__init__.final.returnType: unknown type kind 'typevar' - single occurrence aborts the whole compile (rich-cli closure)"
+        "__init__.final.returnType: unknown type kind 'typevar' - single occurrence aborts the whole compile (rich-cli closure)",
+        "coro.aiter.typevar.fields[2].type - async-iterator typevar leak (doitlive closure)"
       ]
     },
     "importlib.metadata-relocation": {

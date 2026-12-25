@@ -37972,6 +37972,14 @@
         "pyscriptc#2514"
       ],
       "notes": "compile hard error typevar"
+    },
+    {
+      "full_name": "sloria/doitlive",
+      "state": "blocked",
+      "blocked_by": [
+        "pyscriptc#2514"
+      ],
+      "notes": "typevar hard abort"
     }
   ]
 }
