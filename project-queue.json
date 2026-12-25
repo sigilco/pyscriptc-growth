@@ -10724,7 +10724,7 @@
   },
   {
    "repo": "django-commons/django-typer",
-   "state": "skip",
+   "state": "spiked",
    "score": 29,
    "scorecard": {
     "distribution_pain": 10,
@@ -10755,7 +10755,7 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
+   "verdict": "fences: #2530 submodule enumeration"
   },
   {
    "repo": "jacebrowning/gitman",
@@ -11283,7 +11283,7 @@
   },
   {
    "repo": "DefectDojo/django-DefectDojo",
-   "state": "skip",
+   "state": "spiked",
    "score": 29,
    "scorecard": {
     "distribution_pain": 5,
@@ -11314,7 +11314,7 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
+   "verdict": "fences: #2530 submodule enumeration"
   },
   {
    "repo": "GuanYixuan/pyJianYingDraft",
@@ -12430,7 +12430,7 @@
   },
   {
    "repo": "django-commons/django-silk",
-   "state": "skip",
+   "state": "spiked",
    "score": 29,
    "scorecard": {
     "distribution_pain": 5,
@@ -12461,7 +12461,8 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "skip_reason": "django middleware library, not an application"
+   "skip_reason": "django middleware library, not an application",
+   "verdict": "fences: #2530 submodule enumeration"
   },
   {
    "repo": "robusta-dev/krr",
@@ -15139,7 +15140,7 @@
   },
   {
    "repo": "wemake-services/wemake-django-template",
-   "state": "skip",
+   "state": "spiked",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -15168,7 +15169,8 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "skip_reason": "project template, not an application"
+   "skip_reason": "project template, not an application",
+   "verdict": "fences: #2530 submodule enumeration"
   },
   {
    "repo": "Rongronggg9/RSS-to-Telegram-Bot",
@@ -18991,7 +18993,7 @@
   },
   {
    "repo": "django-commons/django-prometheus",
-   "state": "skip",
+   "state": "spiked",
    "score": 27,
    "scorecard": {
     "distribution_pain": 5,
@@ -19018,7 +19020,8 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "skip_reason": "compiled-extension closure (scan6: mysqlclient,psycopg) - #2510 import-central census"
+   "skip_reason": "compiled-extension closure (scan6: mysqlclient,psycopg) - #2510 import-central census",
+   "verdict": "fences: #2530 submodule enumeration"
   },
   {
    "repo": "line/promgen",
@@ -19872,7 +19875,7 @@
   },
   {
    "repo": "anze3db/django-tui",
-   "state": "skip",
+   "state": "spiked",
    "score": 26,
    "scorecard": {
     "distribution_pain": 10,
@@ -19896,7 +19899,8 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "skip_reason": "django plugin for admin interfaces - requires django project host"
+   "skip_reason": "django plugin for admin interfaces - requires django project host",
+   "verdict": "fences: #2530 submodule enumeration"
   },
   {
    "repo": "navig-me/telert",
@@ -24935,7 +24939,7 @@
   },
   {
    "repo": "mwarkentin/django-watchman",
-   "state": "skip",
+   "state": "spiked",
    "score": 25,
    "scorecard": {
     "distribution_pain": 5,
@@ -24963,7 +24967,8 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "skip_reason": "compiled-extension closure (scan7: mysqlclient) - #2510 import-central census"
+   "skip_reason": "compiled-extension closure (scan7: mysqlclient) - #2510 import-central census",
+   "verdict": "fences: #2530 submodule enumeration"
   },
   {
    "repo": "jasonacox/Powerwall-Dashboard",
@@ -27938,7 +27943,7 @@
   },
   {
    "repo": "agconti/cookiecutter-django-rest",
-   "state": "skip",
+   "state": "spiked",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -27965,7 +27970,7 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
+   "verdict": "fences: #2530 submodule enumeration"
   },
   {
    "repo": "import-ai/omnibox",
@@ -28096,7 +28101,7 @@
   },
   {
    "repo": "nickjj/docker-django-example",
-   "state": "skip",
+   "state": "spiked",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -28123,11 +28128,12 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "skip_reason": "compiled-extension closure (scan7: psycopg) - #2510 import-central census"
+   "skip_reason": "compiled-extension closure (scan7: psycopg) - #2510 import-central census",
+   "verdict": "fences: #2530 submodule enumeration"
   },
   {
    "repo": "codingjoe/django-health-check",
-   "state": "skip",
+   "state": "spiked",
    "score": 24,
    "scorecard": {
     "distribution_pain": 5,
@@ -28151,7 +28157,7 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
+   "verdict": "fences: #2530 submodule enumeration"
   },
   {
    "repo": "sarvarbekabdupattoyev/dictator-win",
@@ -35209,7 +35215,7 @@
   },
   {
    "repo": "metalogico/django-sonar",
-   "state": "skip",
+   "state": "spiked",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -35233,7 +35239,7 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
+   "verdict": "fences: #2530 submodule enumeration"
   },
   {
    "repo": "MegaManSec/LDAP-Monitoring-Watchdog",
@@ -39705,10 +39711,11 @@
   {
    "repo": "sphinx-doc/sphinx",
    "name": "sphinx",
-   "state": "queued",
+   "state": "spiked",
    "stars": 8133,
    "why": "documentation generator - pure closure, heavy",
-   "wave": 4
+   "wave": 4,
+   "verdict": "behavioral-pass: byte-comparable html"
   },
   {
    "repo": "mkdocs/mkdocs",
@@ -39740,18 +39747,20 @@
   {
    "repo": "cookiecutter/cookiecutter",
    "name": "cookiecutter",
-   "state": "queued",
+   "state": "spiked",
    "stars": 25201,
    "why": "project templating - pure closure, jinja2",
-   "wave": 5
+   "wave": 5,
+   "verdict": "behavioral-pass"
   },
   {
    "repo": "django/django",
    "name": "django",
-   "state": "queued",
+   "state": "spiked",
    "stars": 90270,
    "why": "the web framework flagship - django-admin + dev server, heavy pure closure",
-   "wave": 5
+   "wave": 5,
+   "verdict": "fences: #2530 submodule enumeration"
   },
   {
    "repo": "pallets/flask",
