@@ -1780,7 +1780,7 @@
     },
     {
       "repo": "realiti4/claude-swap",
-      "state": "queued",
+      "state": "skip",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -1806,7 +1806,8 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "intake: rich 15 + textual 8.2 + platformdirs closure - hits all three compile-plane blockers (#2514 typevar, #2511 platform-shim, span bug); no new information expected from a compile attempt"
     },
     {
       "repo": "amanusk/s-tui",

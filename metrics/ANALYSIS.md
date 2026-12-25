@@ -108,3 +108,30 @@ Strategic read: the island lane is the distribution-format win; only the native
 lane removes the embedded-interpreter constant. PS2002 breadth work is what turns
 the latency regression class into a win.
 
+
+
+## compile-plane gates now dominate the funnel (added after the second-cycle scan)
+
+The funnel has shifted. First-cycle blocks were runtime-class (payload fidelity,
+certifi resources); second-cycle intake scans show the compile plane itself is
+now the dominant gate for modern typed python CLIs:
+
+- virtually every post-2023 python CLI pulls rich, textual, or platformdirs
+- platformdirs alone triggers #2511 (PS0001 duplicate-function on the win32
+  shim idiom) - compile abort before any measurement
+- rich/textual usage cascades drag generics-bearing modules into native-plane
+  analysis where the typevar leak (#2514) and internal span errors abort compiles
+- typing.cast in value position (click, pervasive) fences native compilation of
+  the CLI-framework layer itself
+
+Consequence for spike economics: intake re-scoring can now predict most compile
+outcomes from the dependency list alone - rich/textual/platformdirs in the
+closure means blocked-on-compiler with high confidence, and the marginal value
+of running the compile is census confirmation only. The loop will intake-scan
+in batches and spike only closures predicted clean.
+
+Priority restatement for the post-pause roadmap: the compile-plane gates
+(#2511, #2514, typing.cast erasure, span synthesis) now outrank even payload
+fidelity - they prevent binaries from existing at all for the majority of
+modern CLIs. Payload fidelity governs what the binaries that DO compile can do.
+
