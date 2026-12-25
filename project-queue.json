@@ -37942,7 +37942,7 @@
       "assessment": "Small core logic, very active maintainer, but runtime function is orchestrating virtualenvs/nodeenvs - heavy subprocess and environment introspection. Medium fit.",
       "next": "queue",
       "outcome": "island-lane-success-relocation-fence",
-      "notes": "spiked: compiles+runs correct; 6.2x smaller, 1.14x faster cold; relocation fence pyscriptc#2508"
+      "notes": "UPGRADED to full behavioral pass: hook execution byte-exact pass+fail cases"
     },
     {
       "repo": "timothycrosley/isort",

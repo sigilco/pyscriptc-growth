@@ -67,3 +67,18 @@ Outcome: island-lane-success-with-relocation-fence. No native-lane
 measurement taken (same PS2002-breadth wall as hatch; pre-commit's own
 code is subprocess-orchestration that would island-route regardless).
 
+
+
+## round 2 (2026-12-25): full behavioral validation
+
+original spike validated --version only, and the first recompile attempt this
+round silently used the old baked-argv artifact (a rejected shell command never
+rewrote the entry - lesson: verify artifact contents before trusting a binary's
+behavior). with proper argv passthrough:
+
+- `pre-commit run --all-files` with a passing local system hook: byte-exact
+- same with a FAILING hook (failure output formatting, exit semantics): byte-exact
+
+hook execution, git integration, output formatting all correct in the island
+lane. pre-commit is upgraded from island-run to full behavioral pass - a tier-1
+tool validated end to end. 5.0MB binary vs 31MB venv.
