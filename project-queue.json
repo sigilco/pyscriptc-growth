@@ -2292,7 +2292,7 @@
   },
   {
    "repo": "Z4nzu/hackingtool",
-   "state": "queued",
+   "state": "skip",
    "score": 34,
    "scorecard": {
     "distribution_pain": 5,
@@ -2322,7 +2322,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "environment-gated: a launcher for external pentest tools requiring root and the tools themselves; no oracle behavior measurable in the harness"
   },
   {
    "repo": "usestrix/strix",
@@ -2660,7 +2661,7 @@
   },
   {
    "repo": "deusyu/translate-book",
-   "state": "queued",
+   "state": "skip",
    "score": 33,
    "scorecard": {
     "distribution_pain": 10,
@@ -2690,7 +2691,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "not a standalone measurable application: an agent-skill harness whose execution flows through the Claude CLI; no python package manifest"
   },
   {
    "repo": "jmaupetit/Watson",
@@ -2851,7 +2853,7 @@
   },
   {
    "repo": "randy3k/radian",
-   "state": "queued",
+   "state": "skip",
    "score": 33,
    "scorecard": {
     "distribution_pain": 10,
@@ -2876,7 +2878,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "extension-central: rchitect binds libR through cffi at import time, and R itself is a hard runtime dependency"
   },
   {
    "repo": "rupeshs/fastsdcpu",
@@ -3181,7 +3184,7 @@
   },
   {
    "repo": "lxgr-linux/pokete",
-   "state": "queued",
+   "state": "skip",
    "score": 33,
    "scorecard": {
     "distribution_pain": 10,
@@ -3207,7 +3210,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "curses-fullscreen: interactive terminal game; non-interactive surface too thin to measure"
   },
   {
    "repo": "pimutils/khal",
@@ -3334,7 +3338,7 @@
   },
   {
    "repo": "anufrievroman/calcure",
-   "state": "queued",
+   "state": "skip",
    "score": 33,
    "scorecard": {
     "distribution_pain": 10,
@@ -3359,7 +3363,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "curses-fullscreen: all core behavior is the interactive TUI; non-interactive surface too thin to measure"
   },
   {
    "repo": "kroitor/asciichart",
@@ -3468,7 +3473,7 @@
   },
   {
    "repo": "vladkens/twscrape",
-   "state": "queued",
+   "state": "skip",
    "score": 33,
    "scorecard": {
     "distribution_pain": 10,
@@ -3498,7 +3503,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated: requires twitter/X accounts for any behavior beyond --help; cffi in closure"
   },
   {
    "repo": "mitmproxy/mitmproxy",
@@ -3605,7 +3611,7 @@
   },
   {
    "repo": "Sathvik-Rao/ClipCascade",
-   "state": "queued",
+   "state": "skip",
    "score": 33,
    "scorecard": {
     "distribution_pain": 10,
@@ -3635,11 +3641,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "desktop-integration: clipboard sync daemon requiring a display session and a paired server"
   },
   {
    "repo": "mandarons/icloud-docker",
-   "state": "queued",
+   "state": "skip",
    "score": 33,
    "scorecard": {
     "distribution_pain": 10,
@@ -3664,7 +3671,8 @@
     "license": "BSD-3-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated: requires live iCloud credentials incl 2FA for all core behavior"
   },
   {
    "repo": "aws/aws-cli",
@@ -3990,7 +3998,7 @@
   },
   {
    "repo": "whyisdifficult/jiratui",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4019,7 +4027,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated: requires a live Jira instance for all core behavior"
   },
   {
    "repo": "bubbuild/bub",
