@@ -38235,9 +38235,12 @@
     },
     {
       "repo": "python-poetry/poetry",
-      "state": "queued",
+      "state": "blocked",
       "source": "neighbor-discovery",
-      "notes": "tier-1 marquee target added post-funnel-inversion"
+      "notes": "lowering-phase KeyError crash; the first shim-counterexample",
+      "blocked_by": [
+        "pyscriptc#2517"
+      ]
     },
     {
       "repo": "pylint-dev/pylint",
