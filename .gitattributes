@@ -1,3 +1,2 @@
-*.md linguist-documentation=false
-# count the python tooling/probes as python, markdown stays documentation-default
-*.py linguist-language=Python
+# markdown is documentation - keep it out of the language stats so the repo trends Python
+*.md linguist-documentation
