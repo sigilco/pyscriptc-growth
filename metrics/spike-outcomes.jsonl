@@ -60,3 +60,5 @@
 {"repo": "FPGAwars/apio", "verdict": "behavioral-pass", "depth": "cli-surface", "date": "2026-12-25"}
 {"repo": "frappe/bench", "verdict": "behavioral-pass", "depth": "cli-surface", "size_mb": 6.5, "pip_size_mb": 74, "cold_ms": 111.0, "pip_cold_ms": 139.6, "date": "2026-12-25"}
 {"repo": "FPGAwars/apio", "verdict": "behavioral-pass", "depth": "cli-surface", "size_mb": 15.8, "pip_size_mb": 105, "cold_ms": 286.6, "pip_cold_ms": 277.2, "date": "2026-12-25"}
+{"repo": "jarun/ddgr", "verdict": "behavioral-pass", "size_mb": 3.2, "pip_size_mb": 14, "cold_ms": 71.0, "pip_cold_ms": 77.8, "date": "2026-12-25"}
+{"repo": "lebinh/ngxtop", "verdict": "behavioral-pass", "size_mb": 3.4, "pip_size_mb": 15, "cold_ms": 89.0, "pip_cold_ms": 114.6, "date": "2026-12-25"}

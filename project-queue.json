@@ -5765,7 +5765,7 @@
   },
   {
    "repo": "lebinh/ngxtop",
-   "state": "queued",
+   "state": "spiked",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
@@ -6018,7 +6018,7 @@
   },
   {
    "repo": "jarun/ddgr",
-   "state": "queued",
+   "state": "spiked",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
