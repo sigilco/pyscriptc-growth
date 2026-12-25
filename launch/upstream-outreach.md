@@ -33,3 +33,19 @@ the FIRST issue before any are sent — tone is set once, correctly.
   working PR with CI green, which is a January-implementation project, not an issue.
 - No mass-sending: wave 1 is 5-10, hand-checked, spread over days. Identical timing across repos
   reads as a campaign — because it is one, but it must never read as one.
+
+## Receptivity evidence (gathered 2026-12-25)
+
+- **ssh-audit — STRONGEST**: already ships ssh-audit.exe manually per release (windows-only,
+  pyinstaller-built). the maintainer already pays the binary-packaging cost by hand; pyscriptc
+  makes an existing behavior cheaper/wider (linux+macos single files, no tempdir unpack).
+  this is the same shape as bilix (homebrew pain). wave-1 lead candidate.
+- **jc — strong**: ships rpm + darwin tarballs manually per release. linux/mac coverage exists
+  but the packaging is per-format labor; one binary per platform simplifies.
+- sqlite-utils: pip+homebrew philosophy, no binaries. simonw is a reach — the pitch must be
+  measurements-first and explicitly opt-in. keep in wave 1 but expect nothing; the cost of a
+  polite no is zero.
+- buku: pip-only, no binary assets, 7 open issues (very responsive maintainer), binary gap real.
+- watson: 129 open issues — maintainer bandwidth questionable, deprioritize within wave 1.
+- pgcli/litecli: dbcli org is pipx-oriented, professional. the pitch there is pipx-adjacent
+  (no-python-needed installs). medium.
