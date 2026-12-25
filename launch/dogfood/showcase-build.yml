@@ -25,3 +25,11 @@ jobs:
           pyscriptc-version: ""          # pin once the island-line release ships
           compile-args: "--force-island --skip-check"
           artifact-name: ${{ matrix.app }}-linux-x86_64
+
+# DESIGN NOTE (2026-12-25): the target shape matters for the adoption story.
+# Vendored-closure trees are the spike-era artifact; the realistic user adoption is
+# a project with declared deps (pyproject/lock/PEP 723), which compile resolves
+# through the locked-wheels path (#1462) - no manual vendoring. Post-#2545 the
+# declared path is the clean one. Before activating, rebuild the reference targets
+# as minimal pyproject projects and validate the Action against THAT shape -
+# it is the shape every launch reader will actually have.
