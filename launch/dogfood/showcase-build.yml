@@ -37,9 +37,12 @@ jobs:
 # VALIDATION EVIDENCE (2026-12-25 evening): a minimal pyproject project
 # (dependencies = ["tabulate"], zero vendoring) compiles through the
 # locked-wheels path and the onefile output is byte-identical to the
-# oracle interpreter run - the declared-deps claim holds in program
-# shape (__main__.py). The console-script shape does NOT: #2554 - the
-# entry attribute never fires when it island-routes, producing a
-# silently dead binary (2ms, rc=0, no output). Until #2554 lands the
-# showcase targets stay program-shaped; the Action works for both
-# shapes syntactically but only program shape is honest.
+# oracle interpreter run - the declared-deps claim holds. Validated in
+# THREE shapes: program (__main__.py), package layout (declpkg/declpkg/
+# main.py, console script declpkg.main:main) and src layout - the
+# console-script entry fires correctly in both standard layouts, no
+# force needed. The one broken shape is bare flat layout (main.py at
+# the project root): #2554, a silently dead binary; marginal in
+# practice since pip itself mishandles bare-flat projects, but the
+# compile should refuse loudly instead. showcase targets may use either
+# standard shape.
