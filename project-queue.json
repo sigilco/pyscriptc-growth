@@ -39971,7 +39971,7 @@
   },
   {
    "repo": "fastapi/fastapi",
-   "state": "queued",
+   "state": "spiked",
    "score": 0,
    "facts": {},
    "wave": 9,
@@ -39979,7 +39979,7 @@
   },
   {
    "repo": "Textualize/textual",
-   "state": "queued",
+   "state": "spiked",
    "score": 0,
    "facts": {},
    "wave": 9,
