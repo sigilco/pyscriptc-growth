@@ -65,3 +65,4 @@
 {"repo": "hartwork/git-delete-merged-branches", "verdict": "behavioral-pass", "depth": "consistency", "size_mb": 4.7, "cold_ms": 142.1, "pip_cold_ms": 148.9, "date": "2026-12-25"}
 {"repo": "day50-dev/streamdown", "verdict": "behavioral-pass", "size_mb": 6.1, "pip_size_mb": 31, "cold_ms": 137.5, "pip_cold_ms": 90.0, "date": "2026-12-25"}
 {"repo": "ashuttl/linecast", "verdict": "behavioral-pass", "size_mb": 6.7, "pip_size_mb": 36, "cold_ms": 69.9, "pip_cold_ms": 92.8, "date": "2026-12-25"}
+{"repo": "jlevy/repren", "ts": "2026-12-25T06:21:09.238667Z", "verdict": "behavioral-pass", "size_mb": 3.0, "pip_size_mb": 14, "cold_ms": 73, "pip_cold_ms": 108, "notes": "byte-exact file rewrite + stdout; zero-dep lane"}
