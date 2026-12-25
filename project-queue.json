@@ -2344,7 +2344,7 @@
     },
     {
       "repo": "jtesta/ssh-audit",
-      "state": "queued",
+      "state": "spiked",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -2365,7 +2365,9 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "outcome": "island-lane-success",
+      "notes": "spiked: zero-dep closure works; argv[0] artifact noted"
     },
     {
       "repo": "swar/nba_api",

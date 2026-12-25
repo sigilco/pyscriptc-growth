@@ -80,6 +80,15 @@
       "example_shapes": [
         "if sys.platform == X: def f() / else: from os import f - branch-exclusive definitions read as duplicates (pyscriptc#2511); platformdirs 4.x is nearly ubiquitous"
       ]
+    },
+    "argv0-artifact": {
+      "count": 1,
+      "projects": [
+        "jtesta/ssh-audit"
+      ],
+      "example_shapes": [
+        "sys.argv[0] seeds from the program-directory name, not the invoked binary name - argparse usage lines print the wrong prog name; multicall-dispatch binaries would misbehave semantically"
+      ]
     }
   },
   "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."
