@@ -4762,7 +4762,7 @@
   },
   {
    "repo": "TrenTorch/TrenTorch",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4792,7 +4792,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "not an application: educational ML content repo without a package manifest or CLI entry"
   },
   {
    "repo": "pathintegral-institute/mcpm.sh",
