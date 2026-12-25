@@ -1,0 +1,27 @@
+# Dogfood workflow for the showcase builds — ready to drop into
+# pyscriptc-growth/.github/workflows/ the moment a release carrying
+# --force-island ships (v0.14.0 or v0.13.2). Before then the action
+# would compile without the force and the closures fence on the seam.
+#
+# Adoption proof: each reference app builds with ONE uses: line.
+name: showcase-builds
+on:
+  workflow_dispatch:
+  push:
+    paths: [ "showcase/vtrees/**" ]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        app: [ yt-dlp, sqlite-utils, ssh-audit ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: sigilco/pyscriptc@master   # or the tag once releases carry action.yml
+        with:
+          target: showcase/vtrees/${{ matrix.app }}
+          output: dist/${{ matrix.app }}
+          pyscriptc-version: ""          # pin once the island-line release ships
+          compile-args: "--force-island --skip-check"
+          artifact-name: ${{ matrix.app }}-linux-x86_64
