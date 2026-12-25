@@ -86,3 +86,14 @@ do not name WHICH construct inside each module fenced. The inventory
 above comes from `--strict` refusals, not from a census artifact.
 Filed as part of pyscriptc#2504's measurement surface.
 
+
+
+## round 4 (2026-12-25): behavioral validation achieved
+
+the original entry baked `sys.argv = ["hatch", "--version"]` - a spike artifact
+that made behavioral testing impossible. corrected to argv passthrough and
+recompiled: `hatch new proj` scaffolding is byte-identical to the pip oracle
+modulo the intended project-name substitution itself (every diff line is the
+name string). template rendering, license text, directory structure all correct.
+hatch is upgraded from island-run to behavioral pass - the heaviest closure in
+the program (41 wheels) validated.
