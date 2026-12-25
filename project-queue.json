@@ -6114,7 +6114,7 @@
   },
   {
    "repo": "hartwork/git-delete-merged-branches",
-   "state": "queued",
+   "state": "spiked",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
