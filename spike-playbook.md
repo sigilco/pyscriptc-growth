@@ -154,3 +154,7 @@ for d in venv/lib/python*/site-packages/*.dist-info; do cp -r "$d" vtree/; done
 ```
 
 proven on sqlitebiter (`No package metadata was found for nbformat` -> clean run). expected to fix the version-fallback degradations census (#2508) across the spike corpus - linecast/aws-cli/tox version lookups. the compiler-side fix (embedding dist-info automatically) remains correct post-pause work, but the fence is not blocking in the meantime.
+
+## vendor pattern: dash-named dynamic module rewrite (2026-12-25)
+
+rich's versioned unicode tables ship as `unicode17-0-0.py` - valid for import_module but outside payload discovery (#2522). vendor rewrite: rename the files to underscored names AND sed the constructing code consistently (`version.replace(".", "-")` -> `"_"` in rich/_unicode_data/__init__.py). semantics-preserving since the name construction and the filenames change together. generalizes to any library that computes non-identifier module names dynamically - the rewrite must cover both sides of the construction.
