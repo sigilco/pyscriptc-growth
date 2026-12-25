@@ -11486,7 +11486,7 @@
     },
     {
       "repo": "nabla-c0d3/sslyze",
-      "state": "queued",
+      "state": "skip",
       "score": 29,
       "scorecard": {
         "distribution_pain": 5,
@@ -11515,7 +11515,8 @@
         "license": "AGPL-3.0"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "intake: cffi+cryptography+nassl+pydantic_core - maximally extension-central; scan false-negative, transitive audit corrects"
     },
     {
       "repo": "google/timesketch",
