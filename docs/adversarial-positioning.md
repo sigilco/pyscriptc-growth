@@ -15,18 +15,25 @@ Honest answer for island binaries:
   across the corpus. (3) cold-start parity-to-faster because the embedded interpreter boots with
   frozen-path imports, no site scanning.
 
-## CORRECTION (2026-12-25) — the distribution unit is a bundle, not a single file
+## The distribution shapes, verified empirically (2026-12-25)
 
-An earlier draft of this doc said "single binary". Empirically wrong: the default compile produces
-a binary that requires its sibling `pyscriptc-data/` tree at runtime (module sources embed, but
-package data and dist-info metadata live in the staged tree). The honest distribution unit is a
-two-part directory bundle, comparable to PyInstaller onedir — still self-contained, still no python
-install required, but NOT one file. A `--onefile` mode exists (payload appended to a stub,
-extracted at runtime) but currently fails metadata resolution in island payloads — treat as broken
-until the gap closes. Size numbers in spike one-pagers compare binary-only vs venv; bundle totals
-add the data sizes recorded per-spike, and the wins survive the correction.
-- Nuitka DOES compile python to C — different category. We do not compare against it in island
-  mode. The native lane is pyscriptc's separate mode and is never implied in island pitches.
+Three output shapes exist; the pitch must name which one any artifact uses:
+
+1. **host-mode binary + pyscriptc-data tree** (what the spike corpus measured): smallest artifacts,
+   but requires the exact host libpython at runtime — a build-machine shape, NOT a distribution
+   shape. Never publish these.
+2. **embed-bundle directory** (`--embed-python bundle`): binary plus a bin/lib/share tree carrying
+   the pinned CPython runtime — relocatable, no host python needed. The onedir-shape answer.
+3. **embed-bundle onefile** (`--embed-python bundle --onefile --strip-runtime`): ONE file,
+   verified bit-identical output in isolation. First run extracts the payload into a cache keyed
+   by the payload sha256 (once per binary version, not per launch — the PyInstaller onefile
+   every-launch extraction cost does NOT apply after first run). qrcode reference: 17.5MB.
+
+The honest size economics: onefile carries the embedded interpreter + stdlib (~14MB fixed cost
+after stripping). For ultra-light closures the onefile can be LARGER than the pip venv it replaces
+(qrcode: 17.5MB vs 14MB) — the pitch there is distribution convenience (zero-install single file),
+not size. For real-application closures the fixed cost amortizes: awscli-class venvs are 50-180MB
+against the same fixed cost. Size claims must therefore always name the closure weight class.
 
 ## "Your numbers are cherry-picked"
 
