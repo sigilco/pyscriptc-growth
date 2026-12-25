@@ -287,3 +287,11 @@ the vtree and vendor EVERY difference, including renamed forks (httpx2 uses
 httpcore2 not httpcore) and unconditional-import utility deps (truststore,
 docstring_parser). the Requires-Dist metadata alone is insufficient: forks
 rename their import roots.
+
+## runpy shim pattern for console scripts (2026-12-25, the poetry lesson)
+
+some console scripts (poetry) behave differently under direct-import execution
+vs `-m` execution - rc=120 silent death for poetry. the correct shim replicates
+the exact `-m` context: `runpy.run_module("poetry", run_name="__main__")`
+inside the program `__main__.py`. direct `main()` calls or exec'ing the
+package `__main__.py` are NOT equivalent even with identical argv.
