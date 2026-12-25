@@ -39775,10 +39775,11 @@
   {
    "repo": "pypa/twine",
    "name": "twine",
-   "state": "queued",
+   "state": "spiked",
    "stars": 1794,
    "why": "publish tool - pure closure, keyring optional",
-   "wave": 6
+   "wave": 6,
+   "verdict": "fences: nh3 extension-central in check path"
   },
   {
    "repo": "pyinvoke/invoke",
