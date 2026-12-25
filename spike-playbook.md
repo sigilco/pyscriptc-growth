@@ -116,3 +116,13 @@ before trusting any behavioral measurement, verify the staging copy completed: c
 ### correction on the staging check (2026-12-25 night)
 
 the file-count comparison must exclude .py files: the staged tree copies only non-.py data BY DESIGN. count `find pyscriptc-data/vtree -type f ! -name "*.py"` vs the vtree equivalent. remaining gaps after that correction are real defects. the manual top-up `cp -rn vtree/* pyscriptc-data/vtree/` is still the right workaround because .py-as-data files (virtualenv templates et al) are absent by design, not by defect.
+
+
+### #2509 route-around patterns (2026-12-25 night)
+
+the compiler discovery excludes package `__main__.py` files, so any console entry of the shape `pkg.__main__:main` compiles to a binary that dies ModuleNotFoundError. two mechanical vendor-time answers:
+
+1. re-export shape (common): `pkg/__main__.py` just does `from pkg._cli import main` - import that module directly in the vtree entry instead. example: git-delete-merged-branches (`._cli`).
+2. logic-in-main shape: `main()` is defined inside `pkg/__main__.py` itself - copy the file as `pkg/_main_impl.py` in the vtree (the rename makes it discoverable; the internal imports are absolute so the copy is behavior-identical) and import from there. example: linecast.
+
+either way, read the actual console script and the actual `__main__.py` - never guess the entry module.
