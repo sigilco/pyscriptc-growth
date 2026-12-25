@@ -5952,7 +5952,7 @@
   },
   {
    "repo": "yifanfeng97/Hyper-Extract",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
@@ -5980,7 +5980,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated LLM extraction pipeline"
   },
   {
    "repo": "SeemSeam/claude_codex_bridge",
@@ -6049,7 +6050,7 @@
   },
   {
    "repo": "dooit-org/dooit",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
@@ -6076,7 +6077,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "textual TUI - interactive fullscreen, thin non-interactive surface"
   },
   {
    "repo": "hardikvasa/google-images-download",
@@ -6182,7 +6184,7 @@
   },
   {
    "repo": "python-cmd2/cmd2",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
@@ -6211,7 +6213,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "library (cmd framework) - no application entry point"
   },
   {
    "repo": "bellingcat/ShadowFinder",
@@ -6307,7 +6310,7 @@
   },
   {
    "repo": "joeynyc/hermes-hud",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
@@ -6332,11 +6335,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "agent-monitoring HUD requiring live agent sessions"
   },
   {
    "repo": "ceccopierangiolieugenio/pyTermTk",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
@@ -6366,11 +6370,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "library (TUI toolkit) - no application entry point"
   },
   {
    "repo": "pavdmyt/yaspin",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
@@ -6399,7 +6404,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "library (spinner) - no application entry point"
   },
   {
    "repo": "zulip/zulip-terminal",
@@ -6433,7 +6439,7 @@
   },
   {
    "repo": "aisk/pick",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
@@ -6455,7 +6461,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "library (curses picker) - no application entry point"
   },
   {
    "repo": "jackwener/xhs-cli",
@@ -6622,7 +6629,7 @@
   },
   {
    "repo": "bunkerity/bunkerweb",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 5,
@@ -6652,7 +6659,8 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "nginx-based security appliance - not a python CLI application shape"
   },
   {
    "repo": "healthchecks/healthchecks",
@@ -6845,7 +6853,7 @@
   },
   {
    "repo": "SamurAIGPT/llm-wiki-agent",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
@@ -6875,11 +6883,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated agent workflow"
   },
   {
    "repo": "Datalux/Osintgram",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 5,
@@ -6909,7 +6918,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated scraping (instagram accounts)"
   },
   {
    "repo": "codelucas/newspaper",
@@ -6976,7 +6986,7 @@
   },
   {
    "repo": "wifiphisher/wifiphisher",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 5,
@@ -7004,7 +7014,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "offensive wireless tooling - outside defensive-security scope"
   },
   {
    "repo": "FlareSolverr/FlareSolverr",
@@ -7176,7 +7187,7 @@
   },
   {
    "repo": "Netflix/metaflow",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 5,
@@ -7206,7 +7217,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "data-science orchestration platform requiring AWS infrastructure for core behavior"
   },
   {
    "repo": "awslabs/mcp",
@@ -7241,7 +7253,7 @@
   },
   {
    "repo": "flosell/trailscraper",
-   "state": "queued",
+   "state": "skip",
    "score": 31,
    "scorecard": {
     "distribution_pain": 10,
@@ -7271,7 +7283,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated: AWS CloudTrail access required for core behavior"
   },
   {
    "repo": "giampaolo/psutil",
@@ -7568,7 +7581,7 @@
   },
   {
    "repo": "jackwener/xiaohongshu-cli",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -7598,7 +7611,8 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated scraping plus playwright-class browser automation"
   },
   {
    "repo": "toolleeo/awesome-cli-apps-in-a-csv",
@@ -7794,7 +7808,7 @@
   },
   {
    "repo": "PabloLec/RecoverPy",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -7824,7 +7838,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "requires raw block-device access for core behavior - environment-gated and destructive-adjacent"
   },
   {
    "repo": "ihabunek/toot",
@@ -7948,7 +7963,7 @@
   },
   {
    "repo": "JosephLai241/URS",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -7978,7 +7993,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated scraping (reddit API keys)"
   },
   {
    "repo": "balta2ar/brotab",
@@ -8052,7 +8068,7 @@
   },
   {
    "repo": "Mithil467/mitype",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -8079,11 +8095,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "interactive typing test - fully keyboard-driven"
   },
   {
    "repo": "mauvilsa/jsonargparse",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -8113,7 +8130,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "library - no application entry point"
   },
   {
    "repo": "sloria/konch",
@@ -8174,7 +8192,7 @@
   },
   {
    "repo": "trb346/cli-chess",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -8204,7 +8222,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated: play flows through lichess API accounts"
   },
   {
    "repo": "LazoVelko/Pokemon-Terminal",
@@ -8310,7 +8329,7 @@
   },
   {
    "repo": "Kohei-Wada/taskdog",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -8340,7 +8359,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "TUI task manager - interactive fullscreen"
   },
   {
    "repo": "pdxlocations/contact",
@@ -8373,7 +8393,7 @@
   },
   {
    "repo": "ms-jpq/gay",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -8403,11 +8423,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "novelty printer - marginal measurable surface"
   },
   {
    "repo": "termcolor/termcolor",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 10,
@@ -8432,7 +8453,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "library - no application entry point"
   },
   {
    "repo": "AnonymouX47/term-image",
@@ -8782,7 +8804,7 @@
   },
   {
    "repo": "phone-harness/phone-harness",
-   "state": "queued",
+   "state": "skip",
    "score": 30,
    "scorecard": {
     "distribution_pain": 5,
@@ -8806,7 +8828,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "hardware-automation harness requiring android devices"
   },
   {
    "repo": "pywinauto/pywinauto",
