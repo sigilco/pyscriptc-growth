@@ -121,6 +121,15 @@
       "example_shapes": [
         "binary re-execs itself as -c resource_tracker spawn and hangs; freeze-support interception missing; island-wide runtime fence (pyscriptc#2515)"
       ]
+    },
+    "PS1001-needs-annotation": {
+      "count": 1,
+      "projects": [
+        "jkwill87/mnamer"
+      ],
+      "example_shapes": [
+        "dateutil/rrule.py unannotated params - the legacy-code complement of the typevar leak; brackets the ecosystem: typed-modern gated by #2514, untyped-legacy gated by PS1001"
+      ]
     }
   },
   "notes": "key = PS code; value = {count, projects: [], example_shapes: []}. Updated after every spike, success or failure."

@@ -4555,7 +4555,7 @@
     },
     {
       "repo": "jkwill87/mnamer",
-      "state": "queued",
+      "state": "blocked",
       "score": 32,
       "scorecard": {
         "distribution_pain": 10,
@@ -4581,7 +4581,12 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "blocked_by": [
+        "pyscriptc#2513",
+        "ps1001-needs-annotation"
+      ],
+      "notes": "compile refusal on dateutil PS1001 annotation fences; partial-closure compile emits but runtime-fails on omitted modules; second #2513 silent-non-emission observation"
     },
     {
       "repo": "pikpikcu/airecon",
