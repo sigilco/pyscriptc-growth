@@ -82,3 +82,13 @@ behavior). with proper argv passthrough:
 hook execution, git integration, output formatting all correct in the island
 lane. pre-commit is upgraded from island-run to full behavioral pass - a tier-1
 tool validated end to end. 5.0MB binary vs 31MB venv.
+
+
+## deep validation round 3: real hook execution (2026-12-25)
+
+Beyond version/listing: exercised the actual hook-running workflow with `repo: local` hooks (language: system - no environment creation needed, avoiding the virtualenv resource fence documented in the tox spike).
+
+- pass path: two passing hooks against a real git repo - byte-exact stdout vs oracle (normalized for timing), rc=0
+- failure path: a failing hook - byte-exact output including the `- hook id:` / `- exit code: 1` detail lines, rc=1 matching oracle
+
+pre-commit joins the deep-validation tier: the compiled binary executes the real workflow correctly end to end, not just its CLI surface. The git-repo interaction (config discovery, file enumeration, hook dispatch, output formatting, exit-code propagation) all correct through the island lane. Remote-repo hooks (which clone hook repos and build virtualenvs) remain fenced by the virtualenv resource wall - same shape as the tox deep finding.
