@@ -37964,6 +37964,14 @@
       "full_name": "kislyuk/yq",
       "state": "spiked",
       "notes": "behavioral pass; negative-ROI cold data point"
+    },
+    {
+      "full_name": "Textualize/rich-cli",
+      "state": "blocked",
+      "blocked_by": [
+        "ps0001-typevar"
+      ],
+      "notes": "compile hard error typevar"
     }
   ]
 }
