@@ -144,3 +144,13 @@ packages with `__init__.py`-less subpackage directories (observed: `path/compat/
 ## vendor pattern: dependency-pin downgrade past a hard extension (2026-12-25)
 
 when a hard extension enters the closure through ONE dependency version, check whether an older version predates the extension dependency. observed: jsonschema >= 4.18 requires rpds-py (rust, no pure fallback) through referencing; jsonschema == 4.17.3 uses pyrsistent (pure, optional c accel) instead. sqlitebiter's closure converts clean with the pin. the downgrade changes validation-semantics surface slightly - acceptable when the fenced paths are peripheral to the tool's core job, unacceptable when they are the core job. note pyrsistent ships an optional pvectorc .so - do not copy it into the vtree; the pure fallback activates automatically.
+
+## vendor pattern: dist-info vendoring closes the metadata fence (#2508) at vendor time (2026-12-25)
+
+importlib.metadata resolves distributions by scanning sys.path for `*.dist-info` directories - and the payload's staged tree is on sys.path with non-.py files carried. copying the venv's dist-info directories into the vtree therefore makes `importlib.metadata.version()/entry_points()` work in the compiled binary with zero compiler changes:
+
+```
+for d in venv/lib/python*/site-packages/*.dist-info; do cp -r "$d" vtree/; done
+```
+
+proven on sqlitebiter (`No package metadata was found for nbformat` -> clean run). expected to fix the version-fallback degradations census (#2508) across the spike corpus - linecast/aws-cli/tox version lookups. the compiler-side fix (embedding dist-info automatically) remains correct post-pause work, but the fence is not blocking in the meantime.
