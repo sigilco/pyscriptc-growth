@@ -16134,7 +16134,7 @@
     },
     {
       "repo": "kellyjonbrazil/jello",
-      "state": "queued",
+      "state": "spiked",
       "score": 27,
       "scorecard": {
         "distribution_pain": 10,
@@ -16164,7 +16164,8 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "island-lane success; eval-driven queries byte-exact incl comprehensions"
     },
     {
       "repo": "techouse/sqlite3-to-mysql",

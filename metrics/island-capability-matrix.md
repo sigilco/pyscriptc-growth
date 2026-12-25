@@ -25,3 +25,5 @@ read: the island lane's execution semantics are essentially complete for
 single-process python. every hole in the matrix is a payload-fidelity or
 process-modeling artifact, not an execution-semantics gap. this is the
 strongest evidence for the load-bearing-island thesis in ANALYSIS.md.
+
+refinement 2026-12-25: eval-of-expression confirmed in real-world use (jello byte-exact incl user comprehensions); the exec-of-statement-suites-with-namespace-merging hole is specifically the pyp codegen shape, not dynamic execution generally.
