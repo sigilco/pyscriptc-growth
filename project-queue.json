@@ -3085,7 +3085,7 @@
   },
   {
    "repo": "AMAP-ML/LongHorizon-Harness",
-   "state": "queued",
+   "state": "skip",
    "score": 33,
    "scorecard": {
     "distribution_pain": 10,
@@ -3115,7 +3115,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated agent harness: core behavior is orchestrating LLM agents across desktop apps; no measurable oracle without API credentials and a display"
   },
   {
    "repo": "fsociety-team/fsociety",
@@ -4316,7 +4317,7 @@
   },
   {
    "repo": "Rimagination/scansci-pdf",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4343,11 +4344,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "lxml central (PDF/XML extraction core) - extension-gated (#2510)"
   },
   {
    "repo": "BrianPugh/cyclopts",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4370,7 +4372,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "library (CLI framework) - no application entry point; evidence arrives through dependents"
   },
   {
    "repo": "localstack/awscli-local",
@@ -4399,7 +4402,7 @@
   },
   {
    "repo": "BoboTiG/python-mss",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4429,11 +4432,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "library (screen capture) - no application entry point, and binding host display libraries through ctypes at core"
   },
   {
    "repo": "datawhores/OF-Scraper",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4463,11 +4467,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated (platform accounts) + lxml/uvloop extension-central"
   },
   {
    "repo": "Toblerity/Fiona",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4492,7 +4497,8 @@
     "license": "BSD-3-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "GDAL binding - extension-central at import (#2510)"
   },
   {
    "repo": "chinapandaman/PyPDFForm",
@@ -4566,7 +4572,7 @@
   },
   {
    "repo": "tmux-python/libtmux",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4591,7 +4597,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "library - no application entry point; evidence arrived via the tmuxp evaluation"
   },
   {
    "repo": "jkwill87/mnamer",
@@ -4630,7 +4637,7 @@
   },
   {
    "repo": "pikpikcu/airecon",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4656,7 +4663,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "orjson central (no pure fallback) + orchestrates external scanner binaries - extension and environment gated"
   },
   {
    "repo": "VirtusLab/git-machete",
@@ -4788,7 +4796,7 @@
   },
   {
    "repo": "pathintegral-institute/mcpm.sh",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -4818,7 +4826,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "duckdb+watchfiles central - extension-gated (#2510)"
   },
   {
    "repo": "FPGAwars/apio",
