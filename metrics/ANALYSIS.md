@@ -427,3 +427,78 @@ fidelity arc (#2520 resources, #2521 interpreter emulation); spikes currently ru
 worktree. Once 0.13.2 ships with those, every spike in this repo becomes reproducible by anyone
 with pip. The upstream pitch then is fully self-service: maintainer installs, vendors, compiles,
 compares — no trust required.
+
+---
+
+# Second cycle synthesis (2026-12-25)
+
+The corpus widened to ~70 spiked projects with wave-based neighbor
+discovery. Three compiler-side arcs landed or are in flight from the
+evidence this loop produced, and the funnel shape changed fundamentally.
+
+## What the loop proved
+
+**The compile-side wall barely exists for pure-python applications.**
+The tokenize-probe shim (vendor pattern: force the entry module onto the
+island lane and the whole closure rides along) converted every
+refusal-class and crash-class compile gate in the corpus except two
+counterexample instances (poetry's lowering-phase crash, ipython's
+deep-analysis cascade — both mechanisms evidence on #2518, the proposal
+for a first-class `--island-entry` flag).
+
+**The fences that remain are runtime-fidelity, not compilation.** And
+three apparently separate fence families turned out to share one root:
+the payload's `.py` files never staged into the data tree. Submodule
+enumeration (django/flask plugin discovery), `.py`-as-data reads
+(virtualenv activation templates, ansible ansiballz), and
+`inspect.getsource` all degrade from the same absence. The reversal
+(pyscriptc#2531) is a single exclusion line; django converts end-to-end
+with it (startproject + runserver answering live HTTP).
+
+**The environment-management tool class is effectively open.** The
+frozen-interpreter emulation arc (merged as pyscriptc#2521) answers the
+re-exec shapes venv/virtualenv/pip/hatch/pipx/pipenv probes use:
+`-m`/`-c`/script-path/stdin/flag-scanning, plus venv-aware prefix
+rebasing. hatch, pipx, tox, pipenv all run their core workflows.
+
+**Distribution shape is settled**: `--embed-python bundle --onefile
+--strip-runtime` produces a true single file (~14MB fixed interpreter
+cost, extraction cache once per binary version). The economics are
+size-negative for ultra-light closures and strongly positive past a few
+dependencies; the honest numbers live in
+`metrics/bundle-honest-sizes.md`.
+
+## Conversion highlights (all byte-exact-class unless noted)
+
+- **pytest** — pass/fail/fixtures/parametrize byte-exact incl exit codes
+- **django** — runserver answers live HTTP (with #2531)
+- **flask** — dev server answers live HTTP
+- **yt-dlp** — extraction byte-exact, download bit-identical
+- **sqlite-utils, black, pylint, radon, mkdocs, sphinx, cookiecutter,
+  isort, flake8, invoke, commitizen, litecli, pgcli, bilix** — see
+  `spikes/` for per-project evidence
+- **hatch / pipx / tox / pipenv** — env-management core workflows
+
+## Honest negatives that shape the roadmap
+
+- **True extension cores with no pure fallback** (pydantic-core,
+  cryptography, numpy, nh3) are the hard wall: copier, fabric, twine's
+  check path. This is the extension-module offload territory, not the
+  island lane's.
+- **nox** is one artifact away: venv creation works, `session.run`'s
+  subprocess capture dies on a stdout-buffer interaction unique to nox.
+- **ansible** needs the staging fix for ansiballz plus cryptography
+  exclusion means vault degrades — partial conversion at best.
+- **pip-tools / pypa/build / pipdeptree** — deep pip-internals fidelity
+  gaps recorded with evidence shapes.
+
+## Post-pause priority, revised by corpus evidence
+
+1. **pyscriptc#2531 (the .py-staging reversal)** — highest leverage per
+   line in the program's history: three fence families, one line.
+2. **pyscriptc#2529 (transitive exclusion pruning)** — unblocks every
+   requests-vendoring closure with mypyc-wheeled transitive deps.
+3. **#2518 (the `--island-entry` flag)** — retires the shim, settles the
+   fork mechanism the two counterexamples expose.
+4. The crash-class correctness bugs (#2516 span-synthesis, #2517
+   lowering KeyError) as correctness work rather than gate work.
