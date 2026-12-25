@@ -39784,10 +39784,11 @@
   {
    "repo": "pyinvoke/invoke",
    "name": "invoke",
-   "state": "queued",
+   "state": "spiked",
    "stars": 4788,
    "why": "task runner - pure closure",
-   "wave": 6
+   "wave": 6,
+   "verdict": "behavioral-pass"
   },
   {
    "repo": "fabric/fabric",
