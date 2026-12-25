@@ -2,8 +2,9 @@
 
 **Verdict**: behavioral pass — live YouTube extraction **byte-exact** vs oracle (`--simulate --print`
 against a real watch URL: identical warning stream, identical error handling under YouTube's 429,
-identical exit semantics). `--version` byte-identical, `--help` byte-identical modulo the #2512
-argv[0] usage-line artifact.
+identical exit semantics). **A real media download produces bit-identical files** (same md5 for a
+direct mp4 through binary vs oracle). `--version` byte-identical, `--help` byte-identical modulo
+the #2512 argv[0] usage-line artifact.
 
 **ROI**: 8.8MB binary vs 17MB venv, cold 129ms vs 158ms (**1.22x faster**).
 
