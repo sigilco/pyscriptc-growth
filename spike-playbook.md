@@ -218,3 +218,49 @@ Vendor pattern 4 (dist-info vendoring) matters beyond `importlib.metadata.versio
 ## Exclude practice for fully-vendored closures: every scan root
 
 For a fully-vendored closure the correct `--bundle-exclude` list is EVERY third-party import root, not only roots absent from the vtree. Two independent staging paths exist: the vtree data tree (the program's own files — vendored package data rides here, always staged) and the host-scan site-packages staging. Vendored packages need nothing from the host scan; leaving them unexcluded makes the scan copy the HOST's copies of the same packages plus their host-resolved transitive dependencies — duplicated weight at best, compiler-host junk (the ziglang-class leak) at worst. Symptom: a 7MB closure producing a 106MB onefile. Compile-time check: `third_party_roots(vtree, [])` is the exclude list.
+
+## Vendor pattern 11: conditional-import visibility
+
+Packages that import submodules behind `try/except ImportError` or
+`if TYPE_CHECKING: ... else:` chains (uvicorn's supervisor selection the
+canonical case) are invisible to static analysis in the fallback branch:
+the analysis resolves the first import, the fallback module never enters
+the payload, and the runtime dies `ModuleNotFoundError` when the first
+import legitimately fails. The fix is explicit imports of every
+conditional branch in the shim, themselves guarded:
+
+```python
+try:
+    import pkg.optional_branch
+except ImportError:
+    pass
+```
+
+## Fence family: sys.__stdout__ detachment (closed in pyscriptc#2532)
+
+Anything resolving the original stdout through `sys.__stdout__` -
+subprocess's `stderr=STDOUT`-over-`stdout=None` fallback the universal
+case - died `ValueError: underlying buffer has been detached` in island
+binaries. Fixed boot-side; regression test diffs against CPython.
+
+## Crash-class conversion lesson (pyscriptc#2534)
+
+A lowering crash (ValueError escaping slot_size for dynamic elements)
+kills the WHOLE compile where a refusal would island-route just the
+offending module. When a spike compile dies in compiler internals, the
+first question is never "can the construct be supported" but "can the
+crash become a refusal" - the island carries the semantics either way,
+and the conversion is usually a few lines. sqlalchemy's closure was one
+such conversion away from compiling.
+
+## Compile host integration branch
+
+Spike compiles should run off a worktree carrying every unmerged fix:
+`compile-host` in /tmp/wt-reader-fix merges the open fix branches
+(exclude-closure-prune + stage-sources + stdout-dunder-fix +
+deque-slot-refusal). Recreate it after each merge train lands:
+
+```
+git checkout -B compile-host master
+# merge whatever fix branches remain open
+```
