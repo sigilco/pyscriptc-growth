@@ -1347,7 +1347,7 @@
   },
   {
    "repo": "jarun/buku",
-   "state": "skip",
+   "state": "spiked",
    "score": 35,
    "scorecard": {
     "distribution_pain": 10,
@@ -1378,7 +1378,8 @@
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
    "outcome": "intake-rescore",
-   "notes": "batch intake scan: cryptography hard-required - pyscriptc#2510 closes the island fallback. skip until the extension-payload epic lands."
+   "notes": "batch intake scan: cryptography hard-required - pyscriptc#2510 closes the island fallback. skip until the extension-payload epic lands.",
+   "verdict": "behavioral-pass: add/list byte-exact"
   },
   {
    "repo": "PyCQA/isort",
