@@ -13702,7 +13702,7 @@
   },
   {
    "repo": "pytest-dev/pytest-testinfra",
-   "state": "skip",
+   "state": "spiked",
    "score": 28,
    "scorecard": {
     "distribution_pain": 5,
@@ -13733,7 +13733,8 @@
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
    "next": "queued",
-   "skip_reason": "pytest plugin requiring docker/ssh infrastructure targets - environment-gated"
+   "skip_reason": "pytest plugin requiring docker/ssh infrastructure targets - environment-gated",
+   "verdict": "behavioral-pass: byte-exact suite"
   },
   {
    "repo": "hystax/optscale",
@@ -39694,10 +39695,11 @@
   {
    "repo": "pytest-dev/pytest",
    "name": "pytest",
-   "state": "queued",
+   "state": "spiked",
    "stars": 15037,
    "why": "the python test runner - pure closure, marquee",
-   "wave": 4
+   "wave": 4,
+   "verdict": "behavioral-pass: byte-exact suite"
   },
   {
    "repo": "sphinx-doc/sphinx",
@@ -39710,10 +39712,11 @@
   {
    "repo": "mkdocs/mkdocs",
    "name": "mkdocs",
-   "state": "queued",
+   "state": "spiked",
    "stars": 22618,
    "why": "static site generator - pure closure",
-   "wave": 4
+   "wave": 4,
+   "verdict": "behavioral-pass: byte-exact modulo build timestamp"
   },
   {
    "repo": "ipython/ipython",
