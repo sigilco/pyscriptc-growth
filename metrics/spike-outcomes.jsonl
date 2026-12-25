@@ -48,3 +48,4 @@
 {"project": "PyCQA/flake8", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "byte-exact plugin-composition linting; #2519 second instance", "binary_bytes": 3427752}
 {"project": "sloria/doitlive", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "typevar abort bypassed post-shim; version byte-exact; conversion table complete", "binary_bytes": 3760456}
 {"project": "pypa/pip", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "version+list correct; dist-info metadata machinery works; #2519 third instance 74/957", "binary_bytes": 5673992}
+{"repo": "Panniantong/Agent-Reach", "verdict": "behavioral-pass", "size_mb": 5.8, "pip_size_mb": 14, "cold_ms": 51.3, "pip_cold_ms": 56.9, "rss_kb": 24808, "pip_rss_kb": 20004, "date": "2026-12-25"}
