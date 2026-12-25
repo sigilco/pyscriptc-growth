@@ -39537,6 +39537,106 @@
    "desc": "A Python library to inspect and modify the internal structur",
    "source": "neighbor-discovery: topic:cli wave",
    "verdict": "behavioral-pass: byte-exact overview+hexdump"
+  },
+  {
+   "repo": "pypa/pipenv",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "aristocratos/bpytop",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "jtbx/caller",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "peopledoc/vault-cli",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "dbcli/litecli",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "dbcli/pgcli",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "dbcli/mycli",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "rsalmei/about-time",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "pypi/warehouse",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "sdispater/pendulum",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "aio-libs/aiohttp-devtools",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "elviswolcott/dockly",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "lincolnloop/python-qrcode",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "hacckebarn/changeme",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "goelhardik/ignore",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "micheles/decorator",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "ZoranPandovski/al-go-rithms",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "gilbertchen/duplicacy",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "postlund/pyatv",
+   "state": "queued",
+   "source": "neighbor-wave-2"
+  },
+  {
+   "repo": "nolar/kopf",
+   "state": "queued",
+   "source": "neighbor-wave-2"
   }
  ]
 }
