@@ -32629,7 +32629,7 @@
   },
   {
    "repo": "oxylabs/how-to-scrape-google-trends",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32659,11 +32659,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "felipeall/transfermarkt-api",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32688,7 +32689,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "JeffersonQin/lightnovel_epub",
@@ -32728,7 +32730,7 @@
   },
   {
    "repo": "meilisearch/docs-scraper",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32749,7 +32751,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "bocchilorenzo/ntscraper",
@@ -32780,7 +32783,7 @@
   },
   {
    "repo": "zer0yu/CyberSecurityRSS",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32805,11 +32808,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "miguelgrinberg/Flask-HTTPAuth",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32833,7 +32837,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "wsvincent/lithium",
@@ -32902,7 +32907,7 @@
   },
   {
    "repo": "terraform-aws-modules/terraform-aws-notify-slack",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32925,11 +32930,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "raulcastillabravo/mistlock",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32955,11 +32961,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "awslabs/aws-cloudsaga",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -32984,7 +32991,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "fcakyon/yolov5-pip",
@@ -33024,7 +33032,7 @@
   },
   {
    "repo": "HA-Pulse/home-assistant-global-health-score",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33054,7 +33062,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "p-dor/LiveboxMonitor",
@@ -33087,7 +33096,7 @@
   },
   {
    "repo": "thecfu/scraparr",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33108,7 +33117,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "PaperMtn/slack-watchman",
@@ -33179,7 +33189,7 @@
   },
   {
    "repo": "leeguooooo/claude-code-usage-bar",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33209,7 +33219,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "HorlogeSkynet/archey4",
@@ -33246,7 +33257,7 @@
   },
   {
    "repo": "hjelev/rpi-mqtt-monitor",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33276,11 +33287,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "rfmoz/tuptime",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33307,11 +33319,12 @@
     "license": "GPL-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "SkypLabs/probequest",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33341,11 +33354,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "MISP/PyMISP",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33368,11 +33382,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "AlekseyKorshuk/yoomoney-api",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 10,
@@ -33402,11 +33417,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "MissiaL/hikvision-client",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33428,11 +33444,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Langenfeld/py-gitea",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33453,11 +33470,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "custom-components/healthchecksio",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33478,7 +33496,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "refgenie/refgenie",
@@ -33509,7 +33528,7 @@
   },
   {
    "repo": "martinn/quickapiclient",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 10,
@@ -33539,7 +33558,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "stiles/pyfr24",
@@ -33603,7 +33623,7 @@
   },
   {
    "repo": "chrisblattman/claudeblattman",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33629,11 +33649,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "GMaN1911/claude-cognitive",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33657,11 +33678,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "qf-studio/navigator",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33689,7 +33711,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "shenhao-stu/ohmycaptcha",
@@ -33825,7 +33848,7 @@
   },
   {
    "repo": "mantisfury/ArkhamMirror",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33855,11 +33878,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "EpicStaff/EpicStaff",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33889,11 +33913,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "makushingu/harness-maxxing",
-   "state": "queued",
+   "state": "skip",
    "score": 22,
    "scorecard": {
     "distribution_pain": 5,
@@ -33921,7 +33946,8 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "hugues31/duckpad",
@@ -33958,7 +33984,7 @@
   },
   {
    "repo": "piratf/windows-folder-remark",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 10,
@@ -33988,11 +34014,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "fpgmaas/justx",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 10,
@@ -34017,11 +34044,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Ben-Edwards44/PyBonsai",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 10,
@@ -34044,11 +34072,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "explosion/radicli",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 10,
@@ -34071,7 +34100,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "sudodevdante/enchat",
@@ -34145,7 +34175,7 @@
   },
   {
    "repo": "valqore/valqore",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34170,7 +34200,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "amerkurev/doku",
@@ -34273,7 +34304,7 @@
   },
   {
    "repo": "taylanbakircioglu/haproxy-openmanager",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34303,11 +34334,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "heymrun/heym",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34337,11 +34369,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "needleworm/bhban_rpa",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34365,11 +34398,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "scrapfly/scrapfly-scrapers",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34399,11 +34433,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "initstring/linkedin2username",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34425,11 +34460,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "FLOCK4H/Freeway",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34459,11 +34495,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "mishakorzik/MailFinder",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34492,11 +34529,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Red-company/RDDoS_Tool",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34521,7 +34559,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "oxylabs/how-to-scrape-google-jobs",
@@ -34559,7 +34598,7 @@
   },
   {
    "repo": "oxylabs/google-play-scraper",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34587,11 +34626,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Mahdisadjadi/arxivscraper",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34615,11 +34655,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "ultralytics/flickr_scraper",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34647,11 +34688,12 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "DanielWTE/ebay-kleinanzeigen-api",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34677,11 +34719,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "JXZ666/slgking",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34707,11 +34750,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "nichsedge/idx-bei",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34741,11 +34785,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "joeahkim/InstaAddict",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34775,11 +34820,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "asdfghj1237890/WebVideo2NAS",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34809,11 +34855,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "awslabs/aws-icons-for-plantuml",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34835,11 +34882,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "vectra-ai-research/Halberd",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34869,11 +34917,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "aws-samples/aws-secrets-manager-rotation-lambdas",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34896,11 +34945,12 @@
     "license": "MIT-0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "opengeos/aws-open-data-geo",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34925,11 +34975,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "itsDNNS/docsight",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34959,11 +35010,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "openwisp/openwisp-monitoring",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -34989,7 +35041,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "graphsignal/graphsignal",
@@ -35028,7 +35081,7 @@
   },
   {
    "repo": "HeinleinSupport/check_mk_extensions",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -35049,11 +35102,12 @@
     "license": "GPL-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "PolarPatch/BlueWatch",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -35083,11 +35137,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "getkanchi/kanchi",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -35108,11 +35163,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "anibridge/anibridge",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -35142,11 +35198,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "metalogico/django-sonar",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -35169,11 +35226,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "MegaManSec/LDAP-Monitoring-Watchdog",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -35198,11 +35256,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "laitco/tailscale-healthcheck",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -35228,7 +35287,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Agora-Lab-AI/Dalle3",
@@ -35267,7 +35327,7 @@
   },
   {
    "repo": "cutemarkets/cutemarkets-python",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 10,
@@ -35297,11 +35357,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "datadotworld/data.world-py",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -35324,7 +35385,8 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "HzaCode/ChemInformant",
@@ -35363,7 +35425,7 @@
   },
   {
    "repo": "ashuiGordon/stata-cli",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 10,
@@ -35393,7 +35455,8 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "detroittommy879/aicodeprep-gui",
@@ -35432,7 +35495,7 @@
   },
   {
    "repo": "Lethe044/hermes-life-os",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -35461,7 +35524,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "ayushh0110/ScreenMind",
@@ -35499,7 +35563,7 @@
   },
   {
    "repo": "Adamant-im/ETH-transactions-storage",
-   "state": "queued",
+   "state": "skip",
    "score": 21,
    "scorecard": {
     "distribution_pain": 5,
@@ -35529,11 +35593,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Antrikshy/ignr.py",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 10,
@@ -35557,11 +35622,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "pv8/noipy",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 10,
@@ -35587,11 +35653,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "roundup-tracker/roundup",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 10,
@@ -35621,11 +35688,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "techiescamp/mlops-for-devops",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -35647,11 +35715,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "ry-ops/proxmox-mcp-server",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -35681,11 +35750,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "sealandseacat/dbmask",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -35715,11 +35785,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "apache/allura",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -35747,11 +35818,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Whispergate/Labyrinth",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -35773,11 +35845,12 @@
     "license": "BSD-2-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "apisec-inc/AI-Surface",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -35807,11 +35880,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "nanovms/ops-examples",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -35835,7 +35909,8 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "ptweezy/cronstable",
@@ -35874,7 +35949,7 @@
   },
   {
    "repo": "spacesky-cell/TwinFix",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -35904,11 +35979,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "wemake-services/docker-image-size-limit",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -35934,11 +36010,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "tmatens/compose-lint",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -35968,11 +36045,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "noahgift/flask-ml-azure-serverless",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -35999,11 +36077,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "tiliondev/fortress",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36033,7 +36112,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "fportantier/habu",
@@ -36072,7 +36152,7 @@
   },
   {
    "repo": "blackhatethicalhacking/DDoSlayer",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36096,11 +36176,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Bhai4You/Ip-Attack",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36130,11 +36211,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "fa0311/TwitterInternalAPIDocument",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36159,11 +36241,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "gee-fox/geefox",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36193,11 +36276,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "soundstarrain/FC2-Leak-Detector",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36221,7 +36305,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "mnwato/tradingview-scraper",
@@ -36250,7 +36335,7 @@
   },
   {
    "repo": "nuhmanpk/WebScrapper",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36280,11 +36365,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "milouk/artie",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36313,11 +36399,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "FronkonGames/Steam-Games-Scraper",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36345,11 +36432,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "justoneapi-labs/douyin-api",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36374,11 +36462,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "cddmp/enum4linux-ng",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36405,11 +36494,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "scottslowe/learning-tools",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36439,11 +36529,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "JMS1717/8mb.local",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36469,11 +36560,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "peass-ng/CloudPEASS",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36497,11 +36589,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "0x4D31/honeyLambda",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36527,11 +36620,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "realopslabs/kubeledger",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36558,11 +36652,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "eronnen/procmon-parser",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36586,11 +36681,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "call518/MCP-PostgreSQL-Ops",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36620,7 +36716,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "levi-xy/vantage",
@@ -36657,7 +36754,7 @@
   },
   {
    "repo": "m4r1k/Eneru",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36687,11 +36784,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "vincentkoc/dexscraper",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36721,7 +36819,8 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "peeter123/digikey-api",
@@ -36751,7 +36850,7 @@
   },
   {
    "repo": "ultralytics/hub-sdk",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36780,11 +36879,12 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "tuan3w/obsidian-template",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36812,11 +36912,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "shangyankeji/super-dev",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36846,11 +36947,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "sruf79/halo-spaces",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36880,7 +36982,8 @@
     "license": "MPL-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "nduckmink/arkon",
@@ -36919,7 +37022,7 @@
   },
   {
    "repo": "plaintextpackets/netprobe_lite",
-   "state": "queued",
+   "state": "skip",
    "score": 20,
    "scorecard": {
     "distribution_pain": 5,
@@ -36949,11 +37052,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "sudo1123/MHtoolX",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 10,
@@ -36975,11 +37079,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "xzgyo/BeepMusic",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 10,
@@ -37005,11 +37110,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "idealista/prom2teams",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37039,11 +37145,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "project-vera/vera",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37073,11 +37180,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "ImadSaddik/FullStackDeploymentHandbook",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37107,7 +37215,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Kraken-CI/kraken",
@@ -37142,7 +37251,7 @@
   },
   {
    "repo": "transcriptionstream/transcriptionstream",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37170,11 +37279,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "wodsuz/EasyApplyJobsBot",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37204,7 +37314,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "context-machine-lab/sleepless-agent",
@@ -37269,7 +37380,7 @@
   },
   {
    "repo": "Antu7/python-bruteForce",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37295,11 +37406,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "RoseSecurity/ScrapPY",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37323,11 +37435,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Sorceresssis/TiebaArchiver",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37350,11 +37463,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "myinvestpilot/invest-alchemy",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37384,11 +37498,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "laogou717/local-ops",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37414,11 +37529,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "iamkubi/pydactyl",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37440,11 +37556,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "upbit-official/upbit-sdk-python",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37471,11 +37588,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Anil-matcha/Kling-4.0-Flash-API",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37505,11 +37623,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Ebrizzzz/Youtube-playlist-to-formatted-text",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37539,11 +37658,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "cnfjlhj/ai-collab-playbook",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37573,11 +37693,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "dimonier/tg2obsidian",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37601,11 +37722,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "AgentTeam-TaichuAI/ScienceClaw",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37635,11 +37757,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "vunokfertoas/artex",
-   "state": "queued",
+   "state": "skip",
    "score": 19,
    "scorecard": {
     "distribution_pain": 5,
@@ -37665,11 +37788,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "William-Lu-stack/Flawless",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -37699,7 +37823,8 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "calebevans/cordon",
@@ -37738,7 +37863,7 @@
   },
   {
    "repo": "kurogai/100-redteam-projects",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -37768,11 +37893,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "americo/sqlifinder",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -37798,11 +37924,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "C5H12O5/syno-videoinfo-plugin",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -37824,11 +37951,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "fa0311/twitter-openapi",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -37853,11 +37981,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "iamatulsingh/pinscrape",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -37885,11 +38014,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "cado-security/cloudgrep",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -37918,11 +38048,12 @@
     "license": "Apache-2.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "wookayin/gpustat-web",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -37944,11 +38075,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "w7panel/w7panel",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -37977,11 +38109,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "pmateusz/meatie",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -38011,11 +38144,12 @@
     "license": "BSD-3-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "idlesign/pycbrf",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -38043,11 +38177,12 @@
     "license": "BSD-3-Clause"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "YYHDBL/AgentCrew",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -38071,11 +38206,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "TechDufus/oh-my-claude",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -38099,11 +38235,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "concierge-hq/concierge",
-   "state": "queued",
+   "state": "skip",
    "score": 18,
    "scorecard": {
     "distribution_pain": 5,
@@ -38133,11 +38270,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "HorseyofCoursey/stormshell",
-   "state": "queued",
+   "state": "skip",
    "score": 17,
    "scorecard": {
     "distribution_pain": 10,
@@ -38160,7 +38298,8 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "yusufkaraaslan/lazy-bird",
@@ -38199,7 +38338,7 @@
   },
   {
    "repo": "Rocky-true/vmware-to-kubernetes",
-   "state": "queued",
+   "state": "skip",
    "score": 17,
    "scorecard": {
     "distribution_pain": 5,
@@ -38229,7 +38368,8 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "geekofweek/homeassistant",
@@ -38268,7 +38408,7 @@
   },
   {
    "repo": "Exceen/4chan-downloader",
-   "state": "queued",
+   "state": "skip",
    "score": 17,
    "scorecard": {
     "distribution_pain": 5,
@@ -38295,11 +38435,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "aydinnyunus/ai-captcha-bypass",
-   "state": "queued",
+   "state": "skip",
    "score": 17,
    "scorecard": {
     "distribution_pain": 5,
@@ -38322,11 +38463,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "rams3sh/Aaia",
-   "state": "queued",
+   "state": "skip",
    "score": 17,
    "scorecard": {
     "distribution_pain": 5,
@@ -38351,11 +38493,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "righteousgambit/quiet-riot",
-   "state": "queued",
+   "state": "skip",
    "score": 17,
    "scorecard": {
     "distribution_pain": 5,
@@ -38381,11 +38524,12 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Rocketgraph/rocketgraph",
-   "state": "queued",
+   "state": "skip",
    "score": 17,
    "scorecard": {
     "distribution_pain": 5,
@@ -38408,11 +38552,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "jessecooper/pyetrade",
-   "state": "queued",
+   "state": "skip",
    "score": 17,
    "scorecard": {
     "distribution_pain": 5,
@@ -38435,11 +38580,12 @@
     "license": "GPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "statch/gitbot",
-   "state": "queued",
+   "state": "skip",
    "score": 17,
    "scorecard": {
     "distribution_pain": 5,
@@ -38469,11 +38615,12 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "markmdev/meridian",
-   "state": "queued",
+   "state": "skip",
    "score": 17,
    "scorecard": {
     "distribution_pain": 5,
@@ -38503,11 +38650,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "Taiquan-Zhou/RunTheRepo",
-   "state": "queued",
+   "state": "skip",
    "score": 16,
    "scorecard": {
     "distribution_pain": 5,
@@ -38535,11 +38683,12 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "cmb211087/azure-diagrams-skill",
-   "state": "queued",
+   "state": "skip",
    "score": 16,
    "scorecard": {
     "distribution_pain": 5,
@@ -38569,7 +38718,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "axem-solutions/dem",
