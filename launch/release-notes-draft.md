@@ -1,6 +1,6 @@
 # Release notes draft — v0.13.2 (or whatever the cut is numbered)
 
-*Drafted 2026-12-25 against master `92aab62c` after the island-line train merged.
+*Drafted 2026-12-25 against master `570e3094` after the island-line train and release-binary packaging fix merged.
 Regenerate the commit list at cut time.*
 
 ## Headline
@@ -34,6 +34,12 @@ https://github.com/sigilco/pyscriptc-growth
 - **Host python decoupled** (#2551): the stdlib is bytecompiled through the runtime pack's own
   CPython, so `pip install pyscriptc` on any supported python >= 3.11 compiles working binaries;
   cross-compile mismatches refuse early with PS4303 instead of dying inside annotationlib.
+- **Standalone compiler payload complete** (#2560): the release binary now carries the owned
+  hash family's vendored C inputs alongside the runtime, fixing the every-platform release
+  smoke failure found by the v0.13.2 rehearsal.
+- **Release prebuilt builder self-contained** (#2563): the wheel/prebuilt harvest path resolves
+  the compiler's zig shim instead of requiring a host `zig` executable, so the exact-commit
+  release matrix verifies without host toolchain leakage.
 - **GitHub Action** (#2542): `uses: sigilco/pyscriptc@<tag>` compiles a target and artifacts
   the binary in CI with one line.
 - **Bundle exclusion is transitive** (#2529): `--bundle-exclude` prunes the requirement walk,

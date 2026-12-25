@@ -80,3 +80,15 @@ The exact quickstart chain now passes on the post-merge release tree:
 5. the same binary under `env -i`: correct output, rc=0
 
 This closes the cold-start hazards for the launch quickstart: the host-python caveat (#2546) and the HOME-less runtime caveat (#2543) are both gone on the release tree.
+
+## Release-tree cold verification (2026-12-25, master 570e3094)
+
+The exact quickstart chain passes on the post-#2563 release commit:
+
+1. clean `python:3.13` container, `pip install git+https://github.com/sigilco/pyscriptc.git@570e3094d29c3d55ef1db1d8880e769fd5a25896`
+2. `python -m pyscriptc build app.py --skip-check --emit bin -o hello --embed-python bundle --onefile --strip-runtime`
+3. 14,028,456-byte `hello.onefile` produced successfully on the 3.13 host
+4. binary copied into `debian:bookworm-slim` with no python, pip, or venv: correct output, rc=0
+5. the same binary under `env -i`: correct output, rc=0
+
+This refresh matters because #2560 changed the compiler's standalone payload and #2563 repaired the release artifact verification path. The exact-commit rehearsal for this SHA is fully green: https://github.com/sigilco/pyscriptc/actions/runs/51857666594

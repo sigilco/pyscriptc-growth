@@ -58,6 +58,15 @@ now carries the new cells: warm starts 1.6x-3.2x for pyscriptc, PyInstaller
 creates 37-84 files under `/tmp/_MEI...` per launch versus zero for pyscriptc,
 and the size/RSS/first-cold losses ship honestly.
 
+## Exact-commit rehearsal green (2026-12-25)
+
+The release rehearsal for exact master `570e3094d29c3d55ef1db1d8880e769fd5a25896` completed
+successfully with no publish: https://github.com/sigilco/pyscriptc/actions/runs/51857666594.
+This covers the release build matrix, dist verification, runtime packs, browser bundle, and the
+wheel verify path after the #2560/#2563 packaging fixes. The matching benchmark table and clean
+quickstart evidence in this directory are measured on the same commit, so `570e3094` is the
+currently validated v0.13.2 candidate.
+
 ## Release-scope freeze decision (2026-12-25)
 
 Non-launch implementation PRs should stay unmerged until v0.13.2 is cut, even when green.
