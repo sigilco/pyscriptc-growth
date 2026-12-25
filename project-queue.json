@@ -818,7 +818,7 @@
     },
     {
       "repo": "pypa/pipx",
-      "state": "blocked",
+      "state": "spiked",
       "score": 36,
       "scorecard": {
         "distribution_pain": 15,
@@ -843,8 +843,8 @@
       "assessment": "PyPA-maintained (receptive, rigorous), small dependency closure (argcomplete, packaging, platformdirs), but the core function IS subprocess+venv orchestration - needs the subprocess surface solid. Bootstrap paradox: pipx installs Python tools, compiling it native is a genuinely good story.",
       "next": "strong spike candidate once subprocess-dependent spikes validate",
       "outcome": "blocked-on-compiler",
-      "blocked_by": "pyscriptc#2511",
-      "notes": "blocked: PS0001 platform-shim duplicate in platformdirs 4.x (#2511)"
+      "blocked_by": [],
+      "notes": "island-lane success; the entry-plane breakthrough spike"
     },
     {
       "repo": "streamlink/streamlink",
