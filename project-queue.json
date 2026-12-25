@@ -39771,6 +39771,30 @@
    "why": "web framework - flask cli + dev server",
    "wave": 5,
    "verdict": "behavioral-pass: live http end-to-end"
+  },
+  {
+   "repo": "pypa/twine",
+   "name": "twine",
+   "state": "queued",
+   "stars": 1794,
+   "why": "publish tool - pure closure, keyring optional",
+   "wave": 6
+  },
+  {
+   "repo": "pyinvoke/invoke",
+   "name": "invoke",
+   "state": "queued",
+   "stars": 4788,
+   "why": "task runner - pure closure",
+   "wave": 6
+  },
+  {
+   "repo": "fabric/fabric",
+   "name": "fabric",
+   "state": "queued",
+   "stars": 15542,
+   "why": "ssh automation - paramiko dependency, cryptography-adjacent",
+   "wave": 6
   }
  ]
 }
