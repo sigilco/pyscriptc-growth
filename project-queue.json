@@ -39387,10 +39387,11 @@
   },
   {
    "repo": "ycd/manage-fastapi",
-   "state": "queued",
+   "state": "skip",
    "stars": 1906,
    "desc": ":rocket: CLI tool for FastAPI. Generating new FastAPI projec",
-   "source": "neighbor-discovery: topic:cli wave"
+   "source": "neighbor-discovery: topic:cli wave",
+   "verdict": "intake: oracle impossible - imports pkg_resources which setuptools 81+ removed; unmaintained against modern toolchain (fails identically in pip oracle)"
   },
   {
    "repo": "iojw/socialscan",
