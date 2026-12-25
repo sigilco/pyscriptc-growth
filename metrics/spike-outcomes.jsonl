@@ -33,3 +33,4 @@
 {"project": "pndurette/gTTS", "date": "2026-12-25", "outcome": "blocked-on-compiler", "detail": "span-synthesis; yielded minimal repro gtts+click for #2516", "binary_bytes": null}
 {"project": "aws/aws-cli", "date": "2026-12-25", "outcome": "blocked-on-compiler", "detail": "bracket: 48 PS1001 in urllib3; outcome=fences silent no-binary (#2513 3rd confirmation); largest closure 168MB 23min", "binary_bytes": null}
 {"project": "google/python-fire", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "fire-generated CLI dispatch correct; introspection stress test closed; 4.2x smaller, cold parity", "binary_bytes": 3327384, "cold_ms": 82.9, "oracle_cold_ms": 84.7, "size_ratio": 4.2}
+{"project": "mangiucugna/json_repair", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "byte-exact repair across 4 broken shapes; unix-filter consumption shape", "binary_bytes": 3232808, "cold_ms": 38.3, "oracle_cold_ms": 48.1, "size_ratio": 4.4}

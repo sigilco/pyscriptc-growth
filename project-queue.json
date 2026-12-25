@@ -5844,7 +5844,7 @@
     },
     {
       "repo": "mangiucugna/json_repair",
-      "state": "queued",
+      "state": "spiked",
       "score": 31,
       "scorecard": {
         "distribution_pain": 10,
@@ -5874,7 +5874,8 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "island-lane success; byte-exact 4 shapes incl edge cases; unix-filter shape"
     },
     {
       "repo": "Jia-Ethan/codex-keysmith",
