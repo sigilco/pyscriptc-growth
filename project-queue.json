@@ -38232,6 +38232,24 @@
       "repo": "mnamer/mnamer",
       "state": "spiked",
       "notes": "compile success post-shim; runtime-fenced on resources at startup"
+    },
+    {
+      "repo": "python-poetry/poetry",
+      "state": "queued",
+      "source": "neighbor-discovery",
+      "notes": "tier-1 marquee target added post-funnel-inversion"
+    },
+    {
+      "repo": "pylint-dev/pylint",
+      "state": "queued",
+      "source": "neighbor-discovery",
+      "notes": "tier-1 marquee target added post-funnel-inversion"
+    },
+    {
+      "repo": "PyCQA/flake8",
+      "state": "queued",
+      "source": "neighbor-discovery",
+      "notes": "tier-1 marquee target added post-funnel-inversion"
     }
   ]
 }
