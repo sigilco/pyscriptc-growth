@@ -46,3 +46,4 @@
 {"project": "python-poetry/poetry", "date": "2026-12-25", "outcome": "blocked-on-compiler", "detail": "#2517 lowering KeyError BaseMarker; shim-counterexample - crash precedes plane assignment", "binary_bytes": null}
 {"project": "pylint-dev/pylint", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "byte-exact incl scoring line; astroid inference correct; staging-stall #2519 surfaced", "binary_bytes": 5472456, "cold_ms": 102.2, "oracle_cold_ms": 134.6, "size_ratio": 5.5}
 {"project": "PyCQA/flake8", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "byte-exact plugin-composition linting; #2519 second instance", "binary_bytes": 3427752}
+{"project": "sloria/doitlive", "date": "2026-12-25", "outcome": "behavioral-pass", "detail": "typevar abort bypassed post-shim; version byte-exact; conversion table complete", "binary_bytes": 3760456}

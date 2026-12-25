@@ -2056,7 +2056,7 @@
     },
     {
       "repo": "sloria/doitlive",
-      "state": "blocked",
+      "state": "spiked",
       "score": 34,
       "scorecard": {
         "distribution_pain": 10,
@@ -2089,7 +2089,7 @@
       "blocked_by": [
         "pyscriptc#2514"
       ],
-      "notes": "typevar hard abort"
+      "notes": "island success post-shim; version byte-exact"
     },
     {
       "repo": "xlang-ai/OSWorld",
