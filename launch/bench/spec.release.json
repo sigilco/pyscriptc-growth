@@ -1,0 +1,46 @@
+{
+  "apps": {
+    "hello-cli": {
+      "pyinstaller": {
+        "binary": "/tmp/bench-release/pi-hello/dist/hello_cli",
+        "args": ["--name", "benchmark"],
+        "time_args": ["--help"],
+        "help_args": ["--help"]
+      },
+      "pyscriptc": {
+        "binary": "/tmp/bench-release/psc-hello/OUT.onefile",
+        "args": ["--name", "benchmark"],
+        "time_args": ["--help"],
+        "help_args": ["--help"]
+      }
+    },
+    "sqlite-utils": {
+      "pyinstaller": {
+        "binary": "/tmp/bench-release/pi-sqlite/dist/sq_entry",
+        "args": [":memory:", "select 1"],
+        "time_args": ["--help"],
+        "help_args": ["--help"]
+      },
+      "pyscriptc": {
+        "binary": "/tmp/bench-release/psc-sqlite/OUT.onefile",
+        "args": [":memory:", "select 1"],
+        "time_args": ["--help"],
+        "help_args": ["--help"]
+      }
+    },
+    "yt-dlp": {
+      "pyinstaller": {
+        "binary": "/tmp/bench-release/pi-ytdlp/dist/yt_entry",
+        "args": ["--enable-file-urls", "--simulate", "--dump-json", "file:///tmp/bench-release/test.mp4"],
+        "time_args": ["--help"],
+        "help_args": ["--help"]
+      },
+      "pyscriptc": {
+        "binary": "/tmp/bench-release/psc-ytdlp/OUT.onefile",
+        "args": ["--enable-file-urls", "--simulate", "--dump-json", "file:///tmp/bench-release/test.mp4"],
+        "time_args": ["--help"],
+        "help_args": ["--help"]
+      }
+    }
+  }
+}

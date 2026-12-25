@@ -35,23 +35,22 @@ The full chain works on a clean machine whose only deviation from a reader lapto
 `pip install pyscriptc==0.13.1` → compile hello-world → **13.9MB hello.onefile** → copied into
 `debian:bookworm-slim` (NO python, NO pip, NO venv) → runs correct output, rc=0.
 
-Caveats the quickstart must carry:
-- **python 3.14 host required** (#2546; 3.13-slim dies mid-compile). Full `python:3.14` image works.
+Caveats the quickstart must carry against the launch release (master `92aab62c`):
+- **any python >= 3.11 host works** — #2551 is merged, so the 3.13/3.14 mismatch no longer applies.
 - **slim images lack cc** — onefile needs a C compiler on PATH to build the stub. Error message is
   clean, but the quickstart should say "a system C compiler" in requirements.
-- **env -i / minimal systemd environments refuse on v0.13.x** (#2543) — fixed in #2544, unreleased.
-  Hard evidence the launch release must carry the island line, not v0.13.1 as-is.
-- `uv tool install pyscriptc` verified working (uv picks the 3.14 interpreter on a 3.14 host; the
-  shim lands in ~/.local/bin which needs PATH on some machines — uv prints its own hint). Caveat
-  stands: on machines where uv resolves a <3.14 python the compile hits #2546.
+- **env -i / minimal systemd environments work on the launch tree** (#2543 fixed by merged #2544).
+  v0.13.1 as published does not carry that fix, which is hard evidence the launch release must be cut.
+- `uv tool install pyscriptc` verified working (the shim lands in ~/.local/bin which needs PATH on
+  some machines — uv prints its own hint).
 
-## #2546 properly fixed (2026-12-25, PR #2551)
+## #2546 properly fixed and merged (2026-12-25, PR #2551)
 
 The bytecompile now runs through the pack's own CPython — validated in the exact failure
 container: python:3.13 + pip install of the branch compiles hello-world to a working 14MB
-onefile. **The python-3.14-host caveat evaporates for the quickstart once #2551 merges**;
-`pip install pyscriptc` on any python >= 3.11 compiles working binaries. The landing install
-line no longer needs the version pin.
+onefile. **The python-3.14-host caveat is gone for the quickstart**; `pip install pyscriptc`
+on any python >= 3.11 compiles working binaries. The landing install line does not need a
+version pin.
 
 ## Console-script adoption shapes (2026-12-25 evening)
 

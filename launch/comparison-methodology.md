@@ -14,10 +14,11 @@ Each app built two ways on the same linux x86_64 machine:
 
 ## Measurements per cell
 - artifact size MB
-- cold start ms, FIRST run after binary lands in a fresh dir (the unpack tax lives here)
-- cold start ms, warm (median of 20)
+- cold start ms, FIRST run with a fresh pyscriptc extraction-cache root (the first-launch unpack cost lives here); PyInstaller pays its own first-launch extraction by design
+- cold start ms, warm (median of 20), reusing that same cache root exactly as a real user profile does
+- cold/warm timing uses `--help` uniformly so workload noise does not contaminate startup cost
 - peak RSS during --help and during one real workload
-- strace verification: tempdir writes per launch (the differentiator — expect PyInstaller >0, pyscriptc 0)
+- strace verification: files created in `/tmp` per launch (the differentiator — expect PyInstaller >0, pyscriptc 0)
 
 ## Output
 launch/comparison-table.md — the markdown table + raw JSON + exact commands, committed here.

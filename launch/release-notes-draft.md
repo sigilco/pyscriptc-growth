@@ -1,6 +1,6 @@
 # Release notes draft — v0.13.2 (or whatever the cut is numbered)
 
-*Drafted 2026-12-25 against master fdfeb1cc + the pending train (#2532 #2539 #2544 #2545 #2547).
+*Drafted 2026-12-25 against master `92aab62c` after the island-line train merged.
 Regenerate the commit list at cut time.*
 
 ## Headline
@@ -31,8 +31,9 @@ https://github.com/sigilco/pyscriptc-growth
   Ends scan-junk payload corruption and the `--bundle-exclude` whack-a-mole.
 - **HOME-less environments** (#2544): onefile binaries fall back through TMPDIR to a per-uid
   cache root — bare containers, systemd units, distroless deploys work.
-- **Host/pack version mismatch refuses early** (#2547): PS4303 with the remediation spelled
-  out, instead of dying mid-compile inside annotationlib.
+- **Host python decoupled** (#2551): the stdlib is bytecompiled through the runtime pack's own
+  CPython, so `pip install pyscriptc` on any supported python >= 3.11 compiles working binaries;
+  cross-compile mismatches refuse early with PS4303 instead of dying inside annotationlib.
 - **GitHub Action** (#2542): `uses: sigilco/pyscriptc@<tag>` compiles a target and artifacts
   the binary in CI with one line.
 
@@ -55,6 +56,6 @@ https://github.com/sigilco/pyscriptc-growth
 
 - `compile` emits a deprecation note pointing at `build <file>`; both spellings work in this
   release.
-- The compile host python minor must match the embedded pack (3.14): mismatches now refuse
-  early with PS4303 instead of failing deep inside the compile (#2546 tracks the proper fix —
-  bytecompiling through the pack's own interpreter).
+- The compile host no longer needs to match the embedded pack's python minor for same-platform
+  compiles: bytecompilation runs through the pack's own interpreter (#2551). Cross-compile packs
+  that cannot execute on the host still use the guarded host path.

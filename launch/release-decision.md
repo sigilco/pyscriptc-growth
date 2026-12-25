@@ -17,7 +17,7 @@ homeless fix, the showcase dogfood workflow pins `pyscriptc-version`. Two option
 ## Option B — cut v0.13.2 with the island line cherry-picked
 
 - Cherry-pick set: the island emulation + payload-fidelity arc (#2521 #2525 #2529 #2531 #2532
-  #2534 #2535 #2539 #2544 #2545 #2547 once merged). These are precisely the launch-relevant fixes.
+  #2534 #2535 #2539 #2544 #2545 #2551 once merged). These are precisely the launch-relevant fixes.
 - COST: a release branch, cherry-pick validation (the island tests are the evidence — they are
   self-contained), and master/v0.13.2 divergence to manage for exactly one release cycle.
 - GAIN: v0.14.0 keeps its meaning; the native-surface work resumes post-launch without a
@@ -44,16 +44,15 @@ self-contained native-lane increments (bytearray, hash family, sys.getrefcount, 
 layer 1, emit-lib lane, cached driver) that each shipped green and reversible.
 
 So option B collapses to: **tag master as v0.13.2 once the remaining island-line PRs merge**
-(#2532 #2539 #2544 #2545 #2547). Zero cherry-picking, zero divergence — the master the launch
+(#2532 #2539 #2544 #2545 #2551). Zero cherry-picking, zero divergence — the master the launch
 validates is byte-identical to the release. The only thing the owner is actually deciding is
 the version number, i.e. what the v0.14.0 milestone means. Recommendation stands: v0.13.2.
 
-## Re-measurement note (added 12-25 late)
+## Re-measurement complete (2026-12-25)
 
-The comparison table cells for pyscriptc were measured before the
-scan-junk fix (#2545, merged 12-25): sqlite-utils carried vendored-closure
-duplication in its 15.14MB. Post-fix rebuilds shrink several payloads
-materially (ssh-audit 30.9 to 14.5MB in the spike margins). The published
-table must be re-measured against the release-candidate build, not the
-12-25 artifacts — same machine same hour, both builders, per the
-methodology. The PyInstaller column does not move.
+The comparison table was re-measured against the exact post-merge release tree
+(master `92aab62c`) after #2539 and #2551 merged. The release-candidate worktree
+used for the builds is byte-identical to that master tree. The published table
+now carries the new cells: warm starts 1.6x-3.2x for pyscriptc, PyInstaller
+creates 37-84 files under `/tmp/_MEI...` per launch versus zero for pyscriptc,
+and the size/RSS/first-cold losses ship honestly.

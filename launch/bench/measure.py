@@ -8,13 +8,15 @@ Usage: measure.py spec.json out.json
 
 spec.json: {"apps": {"<name>": {"pyinstaller": {"binary": path, "args": [...]},
                                  "pyscriptc":  {"binary": path, "args": [...]}}}}
-args is the invocation measured for warm/cold timing (the work cell); a
-second optional "help_args" measures the help cell (default: same).
+args is the real-workload invocation for RSS and write counts; optional
+"time_args" is the warm/cold timing invocation (default: args), and optional
+"help_args" measures the help cell (default: same).
 """
 
 from __future__ import annotations
 
 import json
+import os
 import statistics
 import subprocess
 import sys
@@ -25,13 +27,13 @@ from pathlib import Path
 WARM_RUNS = 20
 
 
-def run_timed(binary: str, args: list[str]) -> float:
+def run_timed(binary: str, args: list[str], env: dict[str, str]) -> float:
     start = time.perf_counter()
-    subprocess.run([binary, *args], capture_output=True, timeout=120)
+    subprocess.run([binary, *args], capture_output=True, timeout=120, env=env)
     return (time.perf_counter() - start) * 1000
 
 
-def peak_rss_kb(binary: str, args: list[str]) -> int:
+def peak_rss_kb(binary: str, args: list[str], env: dict[str, str]) -> int:
     # /usr/bin/time waits on the child and reads its full rusage, which the
     # /proc poll cannot do for sub-100ms runs.
     if Path("/usr/bin/time").exists():
@@ -40,11 +42,12 @@ def peak_rss_kb(binary: str, args: list[str]) -> int:
             capture_output=True,
             text=True,
             timeout=120,
+            env=env,
         )
         for line in proc.stderr.splitlines():
             if "Maximum resident set size" in line:
                 return int(line.rsplit(None, 1)[-1])
-    pid = subprocess.Popen([binary, *args], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    pid = subprocess.Popen([binary, *args], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env)
     peak = 0
     while pid.poll() is None:
         try:
@@ -59,7 +62,7 @@ def peak_rss_kb(binary: str, args: list[str]) -> int:
     return peak
 
 
-def tmp_writes(binary: str, args: list[str]) -> int:
+def tmp_writes(binary: str, args: list[str], env: dict[str, str]) -> int:
     with tempfile.NamedTemporaryFile(suffix=".trace", delete=False) as fh:
         trace = fh.name
     try:
@@ -67,6 +70,7 @@ def tmp_writes(binary: str, args: list[str]) -> int:
             ["strace", "-f", "-o", trace, "-e", "trace=write,openat", binary, *args],
             capture_output=True,
             timeout=120,
+            env=env,
         )
         count = 0
         with open(trace, errors="replace") as fh:
@@ -78,19 +82,29 @@ def tmp_writes(binary: str, args: list[str]) -> int:
         Path(trace).unlink(missing_ok=True)
 
 
-def measure_cell(binary: str, args: list[str]) -> dict:
+def measure_cell(binary: str, args: list[str], time_args: list[str], help_args: list[str]) -> dict:
     size_mb = round(Path(binary).stat().st_size / 1e6, 2)
-    first = run_timed(binary, args)
-    warms = sorted(run_timed(binary, args) for _ in range(WARM_RUNS))
-    return {
-        "binary": binary,
-        "size_mb": size_mb,
-        "first_run_cold_ms": round(first, 1),
-        "warm_median_ms": round(statistics.median(warms), 1),
-        "warm_min_ms": round(warms[0], 1),
-        "rss_work_kb": peak_rss_kb(binary, args),
-        "tmp_writes_work": tmp_writes(binary, args),
-    }
+    cache_parent = Path.home() / ".cache" / "pyscriptc-bench"
+    cache_parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=cache_parent) as cache_root:
+        env = os.environ.copy()
+        # A fresh supported cache root makes the first pyscriptc run pay the
+        # real extraction cost while keeping the warm runs on the persistent
+        # cache, exactly as the shipped onefile behaves in a user profile.
+        env["PYSC_ONEFILE_CACHE"] = cache_root
+        first = run_timed(binary, time_args, env)
+        warms = sorted(run_timed(binary, time_args, env) for _ in range(WARM_RUNS))
+        return {
+            "binary": binary,
+            "size_mb": size_mb,
+            "first_run_cold_ms": round(first, 1),
+            "warm_median_ms": round(statistics.median(warms), 1),
+            "warm_min_ms": round(warms[0], 1),
+            "rss_help_kb": peak_rss_kb(binary, help_args, env),
+            "rss_work_kb": peak_rss_kb(binary, args, env),
+            "tmp_writes_help": tmp_writes(binary, help_args, env),
+            "tmp_writes_work": tmp_writes(binary, args, env),
+        }
 
 
 def main() -> int:
@@ -100,8 +114,10 @@ def main() -> int:
         out[app] = {}
         for builder, cell in builders.items():
             args = cell.get("args", [])
+            help_args = cell.get("help_args", args)
             print(f"measuring {app}/{builder}...", file=sys.stderr, flush=True)
-            out[app][builder] = measure_cell(cell["binary"], args)
+            time_args = cell.get("time_args", args)
+            out[app][builder] = measure_cell(cell["binary"], args, time_args, help_args)
     Path(sys.argv[2]).write_text(json.dumps(out, indent=1))
     print(f"wrote {sys.argv[2]}", file=sys.stderr)
     return 0

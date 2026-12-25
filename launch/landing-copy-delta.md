@@ -19,15 +19,15 @@ with the native lane as roadmap upside, never the headline. Concrete deltas:
 
 - KEEP the native-lane micro-benchmarks but move them below the fold under "the native lane
   today" — they are honest and impressive for what they measure.
-- ADD the head-to-head table (link launch/comparison-table.md): warm cold start 1.6x-3.7x
-  vs PyInstaller onefile, zero tempdir writes strace-verified, and the honest size-loss cells
-  shown as-is. The honest losses are the credibility engine.
+- ADD the head-to-head table (link launch/comparison-table.md): warm cold start 1.6x-3.2x
+  vs PyInstaller onefile, zero per-launch /tmp file creation strace-verified, and the honest
+  size/RSS-loss cells shown as-is. The honest losses are the credibility engine.
 
 ## Install line
 
 - `uv tool install pyscriptc` — verified working in a clean container. The #2546 version
-  coupling is properly fixed in PR #2551 (bytecompile through the pack's own interpreter,
-  validated on a 3.13 host): once merged, no python-version pin is needed on this line at all.
+  coupling is properly fixed in merged PR #2551 (bytecompile through the pack's own interpreter,
+  validated on a 3.13 host): no python-version pin is needed on this line.
 - ADD the second line every reader needs next: the exact compile command validated in the
   cold container, `pyscriptc compile app.py --skip-check --emit bin -o app --embed-python bundle
   --onefile --strip-runtime` (or the canonical `build` spelling once v0.14.0 canonizes it —
