@@ -38723,7 +38723,7 @@
   },
   {
    "repo": "axem-solutions/dem",
-   "state": "queued",
+   "state": "skip",
    "score": 16,
    "scorecard": {
     "distribution_pain": 5,
@@ -38753,11 +38753,13 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (regex)",
+   "fence": "extensions"
   },
   {
    "repo": "Tips-Discord/Cwelium",
-   "state": "queued",
+   "state": "skip",
    "score": 16,
    "scorecard": {
     "distribution_pain": 5,
@@ -38787,11 +38789,13 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (cffi,orjson)",
+   "fence": "extensions"
   },
   {
    "repo": "stainlu/stainful",
-   "state": "queued",
+   "state": "spiked",
    "score": 15,
    "scorecard": {
     "distribution_pain": 5,
@@ -38820,7 +38824,8 @@
     "license": "MIT"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "behavioral-pass: byte-exact SDK generation"
   },
   {
    "repo": "andli/pymkm",
@@ -38850,7 +38855,7 @@
   },
   {
    "repo": "kmeanskaran/stock-agent-ops",
-   "state": "queued",
+   "state": "skip",
    "score": 14,
    "scorecard": {
     "distribution_pain": 5,
@@ -38875,11 +38880,13 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (numpy,pandas,scikit-learn,torch)",
+   "fence": "extensions"
   },
   {
    "repo": "Mohamedsaleh14/Reddit_Scrapper",
-   "state": "queued",
+   "state": "skip",
    "score": 14,
    "scorecard": {
     "distribution_pain": 5,
@@ -38909,11 +38916,13 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (pandas)",
+   "fence": "extensions"
   },
   {
    "repo": "enlite-ai/maze",
-   "state": "queued",
+   "state": "skip",
    "score": 14,
    "scorecard": {
     "distribution_pain": 5,
@@ -38943,7 +38952,9 @@
     "license": "NOASSERTION"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: hard extension(s) central (pandas,pillow)",
+   "fence": "extensions"
   },
   {
    "repo": "b3yc0d3/rule34Py",
@@ -38979,7 +38990,7 @@
   },
   {
    "repo": "CloudWithVarJosh/ArgoCD-Basics-To-Production",
-   "state": "queued",
+   "state": "skip",
    "score": 13,
    "scorecard": {
     "distribution_pain": 5,
@@ -39009,7 +39020,8 @@
     "license": null
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "verdict": "intake-scan: no python packaging manifest - not a python CLI application"
   },
   {
    "repo": "httpie/cli",

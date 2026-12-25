@@ -77,3 +77,5 @@
 {"repo": "pypa/pip-audit", "ts": "2026-12-25T06:57:55.422170+00:00", "verdict": "behavioral-pass", "notes": "BYTE-EXACT vulnerability audit end-to-end: venv creation + emulated -m pip + osv api; chain was pure-rebuild + dist-info vendoring + #2521 emulation", "supersedes": "runtime-fenced", "size_mb": 10.4, "pip_size_mb": 47, "cold_ms": 385, "pip_cold_ms": 508}
 {"repo": "tox-dev/tox", "ts": "2026-12-25T07:01:45.877682+00:00", "verdict": "behavioral-pass", "notes": "CONVERTED post-#2521: full venv creation+command workflow end-to-end, 2x faster wall than oracle in micro case", "supersedes": "runtime-fenced"}
 {"repo": "pylipp/financeager", "ts": "2026-12-25T07:02:22.140844+00:00", "verdict": "behavioral-pass", "size_mb": 4.1, "notes": "crud write-path byte-exact incl rich table rendering"}
+{"project": "stainful", "verdict": "behavioral-pass", "ts": "2026-12-25T07:37:45Z", "notes": "byte-exact SDK generation; sharpest .py-as-data instance; vendor workaround applied"}
+{"project": "hatch", "verdict": "behavioral-pass", "ts": "2026-12-25T07:37:45Z", "notes": "round 3 conversion: full env-management chain closed via interpreter emulation arc"}
