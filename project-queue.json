@@ -2692,7 +2692,7 @@
     },
     {
       "repo": "jmaupetit/Watson",
-      "state": "queued",
+      "state": "spiked",
       "score": 33,
       "scorecard": {
         "distribution_pain": 10,
@@ -2714,7 +2714,8 @@
         "license": "MIT"
       },
       "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-      "next": "queued"
+      "next": "queued",
+      "notes": "behavioral pass - byte-exact stateful start/stop/log workflow; certifi-in-closure runs clean (path-specific fence confirmed)"
     },
     {
       "repo": "ffroliva/gflow-cli",
