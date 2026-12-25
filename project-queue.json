@@ -37969,7 +37969,7 @@
       "full_name": "Textualize/rich-cli",
       "state": "blocked",
       "blocked_by": [
-        "ps0001-typevar"
+        "pyscriptc#2514"
       ],
       "notes": "compile hard error typevar"
     }
