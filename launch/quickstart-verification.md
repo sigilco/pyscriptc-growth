@@ -18,3 +18,12 @@ that work today: PYSC_ONEFILE_CACHE env var. OPEN QUESTION for the compiler line
 to TMPDIR or /tmp when HOME is absent rather than refusing - file as an issue if not already
 tracked. launch-content impact: the quickstart for docker users must mention the cache var
 or the fix must land before 01-06.
+
+## Cold-machine verification (docker, 2026-12-25)
+
+Clean-container harness: `python:X-slim` + `pip install pyscriptc==0.13.1` + compile hello-world + run. Findings:
+
+1. **python:3.13 host: compile FAILS** — filed as [#2546](https://github.com/sigilco/pyscriptc/issues/2546). The embedded 3.14 stdlib is bytecompiled with the host interpreter; t-string syntax in annotationlib kills the compile on any host below 3.14, and `requires-python = ">=3.11"` means pip installs there happily. **Launch quickstart readers on non-3.14 pythons hit this as their first experience — the top cold-start hazard found so far.**
+2. `--emit bin` is required in the spelling — without it the compile stops at LLVM IR (a `.ll` text file at the `-o` path, no error). Launch content must carry the exact validated command.
+3. Output naming: the onefile lands at `<output>` exactly as passed (no `.onefile` suffix appended when `-o` is explicit).
+4. ssh-audit proper-shape onefile validated end-to-end meanwhile: byte-exact 70/70-line live audit of github.com vs the pip oracle, runs under `env -i` post-#2544, 31MB (carries pip in the vtree — the closure vendoring predates the narrow-staging practice).
