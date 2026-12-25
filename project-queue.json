@@ -5407,7 +5407,7 @@
   },
   {
    "repo": "karanhudia/borg-ui",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -5437,7 +5437,8 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "bcrypt+cryptography central, fastapi server shape - extension-gated server platform"
   },
   {
    "repo": "awlevin/typesafe-computer-use",
@@ -5503,7 +5504,7 @@
   },
   {
    "repo": "trailofbits/algo",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 5,
@@ -5532,7 +5533,8 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "credential-gated: provisions cloud VPS infrastructure for core behavior"
   },
   {
    "repo": "eosphoros-ai/DB-GPT",
@@ -5630,7 +5632,7 @@
   },
   {
    "repo": "patrickchugh/terravision",
-   "state": "queued",
+   "state": "skip",
    "score": 32,
    "scorecard": {
     "distribution_pain": 10,
@@ -5660,7 +5662,8 @@
     "license": "AGPL-3.0"
    },
    "assessment": "compilability unscored - measured at spike intake per playbook stage B",
-   "next": "queued"
+   "next": "queued",
+   "skip_reason": "pydantic_core loads on the --help path (ollama->pydantic v2 transitive) - extension-central at startup, probe-verified. second instance of the pydantic-v2-centrality pattern after getsploit."
   },
   {
    "repo": "ActivityWatch/activitywatch",
