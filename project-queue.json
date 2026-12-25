@@ -39660,8 +39660,9 @@
   },
   {
    "repo": "tox-dev/pipdeptree",
-   "state": "queued",
-   "source": "wave-3-verified"
+   "state": "spiked",
+   "source": "wave-3-verified",
+   "verdict": "fences: tree-walk dies on island env inspection"
   },
   {
    "repo": "jazzband/pip-tools",
