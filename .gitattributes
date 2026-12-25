@@ -1,0 +1,3 @@
+*.md linguist-documentation=false
+# count the python tooling/probes as python, markdown stays documentation-default
+*.py linguist-language=Python
