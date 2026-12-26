@@ -82,6 +82,11 @@ packaging (`#2560` and `#2563`), v0.13.2 must first go through a `v0.13.2-rc.N` 
 green, the owner-facing sequence is run the rc prepare dry-run, cut the rc on owner signal, verify the
 produced artifact shape, then cut stable v0.13.2. Agents still do not dispatch the real cut or push tags.
 
+The rc prepare dry-run now passes end to end against the exact base commit:
+https://github.com/sigilco/pyscriptc/actions/runs/51899359986.
+It plans `0.13.1 -> 0.13.2rc1`, tag `v0.13.2-rc.1`, base `1da7d40e9bce15cb68fd5bdb57dc06002eb13183`,
+with both rc gates green (`rc count` and the exact-commit rehearsal). No branch, PR or tag was created.
+
 ## Release-scope freeze decision (2026-12-25)
 
 Non-launch implementation PRs should stay unmerged until v0.13.2 is cut, even when green.
