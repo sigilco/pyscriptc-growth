@@ -92,6 +92,15 @@ with both rc gates green (`rc count` and the exact-commit rehearsal). No branch,
 created. `RELEASE_TOKEN` is still absent from the workflow environment (`HAVE_RELEASE_TOKEN: false`),
 so the real rc cut needs that secret configured or an owner-pushed tag.
 
+## Current master rehearsal green (2026-12-26, master 0db088ef)
+
+Current master moved from `e7ca2d51` to `0db088efa37a73a864e0420b18ac76bffbccb6d2` through #2613.
+That commit touches only CI triage docs, agent instructions, and the compat input-drift test; it does not change compiler, runtime, packaging, or benchmarked application code, so the `e7ca2d51` comparison and quickstart evidence still describe the same product bits.
+
+The exact-commit release rehearsal for `0db088efa37a73a864e0420b18ac76bffbccb6d2` completed successfully with no publish:
+https://github.com/sigilco/pyscriptc/actions/runs/51973119812.
+This is now the rehearsal gate for the v0.13.2 rc parent commit. The remaining rc action is still owner-only: rerun the rc prepare dry-run against `0db088ef` if desired, then cut the rc after configuring `RELEASE_TOKEN` or by pushing the tag manually.
+
 ## Release mechanics note (2026-12-26)
 
 The repository release policy adds one step before the stable tag: because this train touched
