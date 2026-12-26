@@ -103,4 +103,16 @@ The exact quickstart chain passes on the final launch-candidate commit:
 4. binary copied into `debian:bookworm-slim` with no python, pip, or venv: correct output, rc=0
 5. the same binary under `env -i`: correct output, rc=0
 
-This is the final quickstart evidence for the v0.13.2 candidate after the #2580/#2582 correctness train.
+This is the final quickstart evidence for the original v0.13.2 candidate after the #2580/#2582 correctness train.
+
+## Release-tree cold verification (2026-12-26, master e7ca2d51)
+
+The exact quickstart chain passes on the owner-approved post-#2577/#2578 master:
+
+1. clean `python:3.13` container, `pip install git+https://github.com/sigilco/pyscriptc.git@e7ca2d51e85e742a5fbe91f8b5f9eeb7f8d2465f`
+2. `python -m pyscriptc build app.py --skip-check --emit bin -o hello --embed-python bundle --onefile --strip-runtime`
+3. 14,028,426-byte `hello.onefile` produced successfully on the 3.13 host
+4. binary copied into `debian:bookworm-slim` with no python, pip, or venv: correct output, rc=0
+5. the same binary under `env -i`: correct output, rc=0
+
+This refreshes quickstart evidence for the v0.13.2 candidate after the owner-approved regex/hash and bool-ABI correctness merges.

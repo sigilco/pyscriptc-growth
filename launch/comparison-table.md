@@ -3,33 +3,33 @@
 measured 2026-12-26, same linux x86_64 machine, same hour, no warmup tricks.
 methodology: launch/comparison-methodology.md. raw data: comparison-raw.json. every cell below is what it is - the honest losses ship.
 
-The pyscriptc binaries were built from the exact post-merge release tree (`sigilco/pyscriptc` master `1da7d40`), using `--force-island` onefile packaging. PyInstaller was 6.22.3 on Python 3.14.11.
+The pyscriptc binaries were built from the exact post-merge release tree (`sigilco/pyscriptc` master `e7ca2d51`), using `--force-island` onefile packaging. PyInstaller was 6.22.3 on Python 3.14.11.
 
 | app | metric | PyInstaller --onefile | pyscriptc onefile |
 |---|---|---|---|
 | hello-cli | size MB | 11.28 | 14.12 |
-| hello-cli | first-run cold ms | 270.5 | 191.9 |
-| hello-cli | warm start ms (median of 20) | 212.8 | 74.2 |
-| hello-cli | peak RSS help KB | 19840 | 23552 |
+| hello-cli | first-run cold ms | 188.7 | 280.8 |
+| hello-cli | warm start ms (median of 20) | 198.6 | 68.7 |
+| hello-cli | peak RSS help KB | 19840 | 23680 |
 | hello-cli | files created in /tmp per launch | 37 | 0 |
 | sqlite-utils | size MB | 15.34 | 15.50 |
-| sqlite-utils | first-run cold ms | 431.8 | 572.4 |
-| sqlite-utils | warm start ms (median of 20) | 447.3 | 260.8 |
-| sqlite-utils | peak RSS help KB | 36824 | 39492 |
+| sqlite-utils | first-run cold ms | 363.9 | 400.1 |
+| sqlite-utils | warm start ms (median of 20) | 371.7 | 220.6 |
+| sqlite-utils | peak RSS help KB | 36692 | 39388 |
 | sqlite-utils | files created in /tmp per launch | 84 | 0 |
-| yt-dlp | size MB | 19.90 | 22.71 |
-| yt-dlp | first-run cold ms | 529.4 | 592.0 |
-| yt-dlp | warm start ms (median of 20) | 437.3 | 240.4 |
-| yt-dlp | peak RSS help KB | 38280 | 41928 |
+| yt-dlp | size MB | 19.90 | 22.70 |
+| yt-dlp | first-run cold ms | 419.8 | 575.6 |
+| yt-dlp | warm start ms (median of 20) | 441.3 | 228.6 |
+| yt-dlp | peak RSS help KB | 38408 | 42024 |
 | yt-dlp | files created in /tmp per launch | 52 | 0 |
 
 ## what the numbers say
 
-- **warm start: pyscriptc wins every cell, 1.7x-2.9x.** PyInstaller's onefile pays its bootstrap tax on every launch (213-447ms across these apps); pyscriptc drops to 74-261ms warm because the payload reads in place from the persistent extraction cache.
+- **warm start: pyscriptc wins every cell, 1.7x-2.9x.** PyInstaller's onefile pays its bootstrap tax on every launch (199-441ms across these apps); pyscriptc drops to 69-229ms warm because the payload reads in place from the persistent extraction cache.
 - **per-launch tempdir file creation: pyscriptc zero, always.** PyInstaller creates 37-84 files under a fresh `/tmp/_MEI...` directory on every launch. This is the unpacking tax, measured.
-- **size: PyInstaller wins every cell honestly, by 1-20%.** It strips harder. Ships as-is.
-- **first-run cold: mixed.** pyscriptc extracts its embedded runtime once into the persistent cache; hello-cli is faster than PyInstaller on first launch, sqlite-utils and yt-dlp are honest losses. Ships as-is.
-- **RSS: PyInstaller lower everywhere in the help cell (~2.6-3.6MB).** Ships as-is.
+- **size: PyInstaller wins every cell honestly, by 1-25%.** It strips harder. Ships as-is.
+- **first-run cold: PyInstaller wins every cell honestly.** pyscriptc extracts its embedded runtime once into the persistent cache; the measured first launches lose by 36-156ms. Ships as-is.
+- **RSS: PyInstaller lower everywhere in the help cell (~2.7-3.8MB).** Ships as-is.
 
 ## honesty notes
 

@@ -70,9 +70,18 @@ with the size/RSS/first-cold losses still carried honestly in the table.
 The release rehearsal for exact master `1da7d40e9bce15cb68fd5bdb57dc06002eb13183` completed successfully with no publish:
 https://github.com/sigilco/pyscriptc/actions/runs/51890557955.
 This covers the release build matrix, dist verification, runtime packs, browser bundle, and the
-wheel verify path on the final v0.13.2 candidate. The matching benchmark table and clean
-quickstart evidence in this directory are measured on the same commit, so `1da7d40` is the
-currently validated v0.13.2 candidate.
+wheel verify path on that candidate. The owner-approved #2577/#2578 correctness merges then moved
+master, so `1da7d40` is superseded as the v0.13.2 candidate; see the e7ca2d51 refresh below.
+
+## Owner-approved candidate refresh (2026-12-26, master e7ca2d51)
+
+The owner explicitly approved merging #2577 and #2578, moving the candidate to exact master
+`e7ca2d51e85e742a5fbe91f8b5f9eeb7f8d2465f`. The comparison table and clean-container quickstart
+were rebuilt and re-measured on that exact commit. The quiet final measurement still shows a
+1.7x-2.9x warm-start advantage, zero pyscriptc `/tmp` file creation versus 37-84 for PyInstaller,
+and honest PyInstaller wins on size, RSS and first-run cold cells. A fresh exact-commit rehearsal
+was dispatched for this SHA; the earlier `1da7d40` rehearsal and rc dry-run are historical evidence
+only, not sufficient release gates for `e7ca2d51`.
 
 ## Release mechanics note (2026-12-26)
 
@@ -89,7 +98,7 @@ with both rc gates green (`rc count` and the exact-commit rehearsal). No branch,
 
 ## Release-scope freeze decision (2026-12-25)
 
-Non-launch implementation PRs should stay unmerged until v0.13.2 is cut, even when green.
+Non-launch implementation PRs other than owner-approved exceptions should stay unmerged until v0.13.2 is cut, even when green. #2577 and #2578 were merged at explicit owner request and required the e7ca2d51 revalidation above.
 In particular the ARC allocator-hardening PR (#2557) is fully green but is memory-hardening
 scope, not island-launch scope; merging it before the cut would make the validated
 benchmark/quickstart commit stale for no launch benefit. The same freeze applies to the
