@@ -67,6 +67,14 @@ wheel verify path after the #2560/#2563 packaging fixes. The matching benchmark 
 quickstart evidence in this directory are measured on the same commit, so `570e3094` is the
 currently validated v0.13.2 candidate.
 
+## Release mechanics note (2026-12-26)
+
+The repository release policy adds one step before the stable tag: because this train touched
+packaging (`#2560` and `#2563`), v0.13.2 must first go through a `v0.13.2-rc.N` tag (`0.13.2rcN` in
+`pyproject.toml`). The exact-commit rehearsal remains the gate for the final parent commit; after it is
+green, the owner-facing sequence is run the rc prepare dry-run, cut the rc on owner signal, verify the
+produced artifact shape, then cut stable v0.13.2. Agents still do not dispatch the real cut or push tags.
+
 ## Release-scope freeze decision (2026-12-25)
 
 Non-launch implementation PRs should stay unmerged until v0.13.2 is cut, even when green.
