@@ -79,9 +79,18 @@ The owner explicitly approved merging #2577 and #2578, moving the candidate to e
 `e7ca2d51e85e742a5fbe91f8b5f9eeb7f8d2465f`. The comparison table and clean-container quickstart
 were rebuilt and re-measured on that exact commit. The quiet final measurement still shows a
 1.7x-2.9x warm-start advantage, zero pyscriptc `/tmp` file creation versus 37-84 for PyInstaller,
-and honest PyInstaller wins on size, RSS and first-run cold cells. A fresh exact-commit rehearsal
-was dispatched for this SHA; the earlier `1da7d40` rehearsal and rc dry-run are historical evidence
+and honest PyInstaller wins on size, RSS and first-run cold cells. Both exact-commit release gates
+are now green for this SHA; the earlier `1da7d40` rehearsal and rc dry-run are historical evidence
 only, not sufficient release gates for `e7ca2d51`.
+
+The release rehearsal for exact master `e7ca2d51e85e742a5fbe91f8b5f9eeb7f8d2465f` completed
+successfully with no publish: https://github.com/sigilco/pyscriptc/actions/runs/51935783589.
+The rc prepare dry-run also completed successfully against that exact base commit:
+https://github.com/sigilco/pyscriptc/actions/runs/51945259253. It plans
+`0.13.1 -> 0.13.2rc1`, tag `v0.13.2-rc.1`, base `e7ca2d51e85e742a5fbe91f8b5f9eeb7f8d2465f`,
+with both rc gates green (`rc count` and the exact-commit rehearsal). No branch, PR or tag was
+created. `RELEASE_TOKEN` is still absent from the workflow environment (`HAVE_RELEASE_TOKEN: false`),
+so the real rc cut needs that secret configured or an owner-pushed tag.
 
 ## Release mechanics note (2026-12-26)
 
@@ -91,10 +100,9 @@ packaging (`#2560` and `#2563`), v0.13.2 must first go through a `v0.13.2-rc.N` 
 green, the owner-facing sequence is run the rc prepare dry-run, cut the rc on owner signal, verify the
 produced artifact shape, then cut stable v0.13.2. Agents still do not dispatch the real cut or push tags.
 
-The rc prepare dry-run now passes end to end against the exact base commit:
-https://github.com/sigilco/pyscriptc/actions/runs/51899359986.
-It plans `0.13.1 -> 0.13.2rc1`, tag `v0.13.2-rc.1`, base `1da7d40e9bce15cb68fd5bdb57dc06002eb13183`,
-with both rc gates green (`rc count` and the exact-commit rehearsal). No branch, PR or tag was created.
+The historical rc prepare dry-run on superseded base `1da7d40` is
+https://github.com/sigilco/pyscriptc/actions/runs/51899359986. It is retained only as process
+evidence; the owner-ready dry-run is the exact `e7ca2d51` run recorded above.
 
 ## Release-scope freeze decision (2026-12-25)
 
