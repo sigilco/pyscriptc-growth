@@ -6,23 +6,21 @@ pyscriptc ships per-platform single-file binaries on every GitHub release:
 
 ## mise
 
-mise's registry lives in the mise repo (registry/ or built-in table). entry shape
-for a github-release binary tool, to upstream as a PR post-launch:
+Verified 2026-12-27 with mise 2026.12.16: no registry PR is needed. The GitHub
+backend resolves the release asset directly:
 
-```toml
-# mise registry entry shape (aqua-style shorthand for github binaries)
-pyscriptc = "gh:sigilco/pyscriptc"
+```bash
+mise use github:sigilco/pyscriptc
 ```
 
-mise's `gh:` shorthand works when asset names follow the os-arch pattern. ours do,
-modulo the macos arm64 naming (arm64 not aarch64 - consistent with the org's other
-releases). verification path post-registration: `mise use -g pyscriptc` on a clean
-machine, then `pyscriptc --version`.
+That installed `github:sigilco/pyscriptc@0.13.1` as `pyscriptc-linux-x86_64` in
+6.6 s on Linux x86_64. The older `ubi:` backend no longer exists in mise; the
+error now tells users to use `github:` instead.
 
-fallback if the shorthand chokes on naming: a small asdf-style plugin repo or a
-ubi backend entry (`ubi:sigilco/pyscriptc` works today with zero registration -
-ubi resolves arbitrary github release assets by pattern). NOTE: `mise use ubi:sigilco/pyscriptc`
-may already work unregistered - verify on the clean-machine pass (workstream 8).
+The install itself is only half the verification. The v0.13.x Linux release
+binary carries the documented ubuntu-24.04 glibc floor, so the smoke execution
+on an ubuntu-22.04 host fails with `GLIBC_2.38 not found`. That is expected and
+must stay in the install notes; do not mistake it for a mise resolution failure.
 
 ## aqua
 
