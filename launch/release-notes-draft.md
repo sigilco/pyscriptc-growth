@@ -73,6 +73,9 @@ https://github.com/sigilco/pyscriptc-growth
 
 ## Upgrade notes
 
+- The prebuilt Linux release binaries are built on ubuntu-24.04. Older glibc hosts can refuse
+  them before `main` (ubuntu-22.04 measurably does); use the PyPI wheel on those hosts. The
+  compiler still needs `clang` or `zig` on PATH to link programs.
 - `compile` emits a deprecation note pointing at `build <file>`; both spellings work in this
   release.
 - The compile host no longer needs to match the embedded pack's python minor for same-platform
