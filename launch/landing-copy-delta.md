@@ -19,7 +19,7 @@ with the native lane as roadmap upside, never the headline. Concrete deltas:
 
 - KEEP the native-lane micro-benchmarks but move them below the fold under "the native lane
   today" — they are honest and impressive for what they measure.
-- ADD the head-to-head table (link launch/comparison-table.md): warm cold start 1.6x-3.2x
+- ADD the head-to-head table (link launch/comparison-table.md): warm cold start 1.7x-2.9x
   vs PyInstaller onefile, zero per-launch /tmp file creation strace-verified, and the honest
   size/RSS-loss cells shown as-is. The honest losses are the credibility engine.
 

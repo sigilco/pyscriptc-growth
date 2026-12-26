@@ -58,13 +58,20 @@ now carries the new cells: warm starts 1.6x-3.2x for pyscriptc, PyInstaller
 creates 37-84 files under `/tmp/_MEI...` per launch versus zero for pyscriptc,
 and the size/RSS/first-cold losses ship honestly.
 
-## Exact-commit rehearsal green (2026-12-25)
+## Final candidate refresh (2026-12-26)
 
-The release rehearsal for exact master `570e3094d29c3d55ef1db1d8880e769fd5a25896` completed
-successfully with no publish: https://github.com/sigilco/pyscriptc/actions/runs/51857666594.
+The comparison table and quickstart evidence were refreshed against exact master `1da7d40e9bce15cb68fd5bdb57dc06002eb13183`
+after the launch-scope correctness train (#2580/#2582) merged. The measured headline is now
+1.7x-2.9x warm-start advantage, 37-84 PyInstaller `/tmp` file creations versus zero,
+with the size/RSS/first-cold losses still carried honestly in the table.
+
+## Exact-commit rehearsal green (2026-12-26)
+
+The release rehearsal for exact master `1da7d40e9bce15cb68fd5bdb57dc06002eb13183` completed successfully with no publish:
+https://github.com/sigilco/pyscriptc/actions/runs/51890557955.
 This covers the release build matrix, dist verification, runtime packs, browser bundle, and the
-wheel verify path after the #2560/#2563 packaging fixes. The matching benchmark table and clean
-quickstart evidence in this directory are measured on the same commit, so `570e3094` is the
+wheel verify path on the final v0.13.2 candidate. The matching benchmark table and clean
+quickstart evidence in this directory are measured on the same commit, so `1da7d40` is the
 currently validated v0.13.2 candidate.
 
 ## Release mechanics note (2026-12-26)

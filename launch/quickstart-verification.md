@@ -92,3 +92,15 @@ The exact quickstart chain passes on the post-#2563 release commit:
 5. the same binary under `env -i`: correct output, rc=0
 
 This refresh matters because #2560 changed the compiler's standalone payload and #2563 repaired the release artifact verification path. The exact-commit rehearsal for this SHA is fully green: https://github.com/sigilco/pyscriptc/actions/runs/51857666594
+
+## Release-tree cold verification (2026-12-26, master 1da7d40)
+
+The exact quickstart chain passes on the final launch-candidate commit:
+
+1. clean `python:3.13` container, `pip install git+https://github.com/sigilco/pyscriptc.git@1da7d40e9bce15cb68fd5bdb57dc06002eb13183`
+2. `python -m pyscriptc build app.py --skip-check --emit bin -o hello --embed-python bundle --onefile --strip-runtime`
+3. 14,028,476-byte `hello.onefile` produced successfully on the 3.13 host
+4. binary copied into `debian:bookworm-slim` with no python, pip, or venv: correct output, rc=0
+5. the same binary under `env -i`: correct output, rc=0
+
+This is the final quickstart evidence for the v0.13.2 candidate after the #2580/#2582 correctness train.

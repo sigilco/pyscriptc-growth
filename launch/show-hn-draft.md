@@ -16,8 +16,8 @@ comparable in size to PyInstaller's output (it honestly loses the size and RSS c
 Numbers measured head-to-head against PyInstaller on the same machine (full methodology +
 raw data linked below — the honest losses ship in the table too):
 
-- warm cold start 1.6x-3.2x faster across three reference apps (yt-dlp: 240ms vs 377ms;
-  sqlite-utils: 207ms vs 366ms) — PyInstaller pays its bootstrap tax on every launch,
+- warm cold start 1.7x-2.9x faster across three reference apps (yt-dlp: 240ms vs 437ms;
+  sqlite-utils: 261ms vs 447ms) — PyInstaller pays its bootstrap tax on every launch,
   pyscriptc reads in place from the extraction cache
 - zero files created in /tmp per launch, strace-verified, vs 37-84 for PyInstaller onefile
 - byte-exact behavior: yt-dlp live extraction + a real media download bit-identical vs
