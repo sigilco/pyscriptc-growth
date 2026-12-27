@@ -45,7 +45,7 @@ Measurement table and raw data:
 Would measurements like these be useful in the packaging discussion, or is the current build
 pipeline deliberately settled? If not, feel free to close this. yt-dlp was useful to test because
 it is a large dependency-free Python application with real network, extractor and file-output
-behavior rather than a synthetic entry point.
+behavior.
 
 ## Internal review notes
 

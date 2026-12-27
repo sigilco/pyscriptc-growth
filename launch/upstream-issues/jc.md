@@ -20,7 +20,7 @@ Measured on Linux x86-64:
 - `/etc/passwd`-shape input through `jc --passwd`: correct structured JSON
 - `jc --ls` output matched the oracle modulo directory-state noise
 - `jc --version`: correct
-- cold start: 42.4 ms against 39.8 ms for the pip installation, so parity rather than a speed win
+- cold start: 42.4 ms against 39.8 ms for the pip installation, roughly the same
 
 The honest benefit here is packaging, not latency: pip-installed jc already starts close to bare
 interpreter speed.

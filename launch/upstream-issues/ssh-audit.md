@@ -31,7 +31,7 @@ Validation writeup and packaging notes:
 
 Would you be interested in a PR that builds and attaches Linux, macOS and Windows single-file
 binaries during release? If not, feel free to close this. ssh-audit was useful to test because
-it is self-contained and exercises real network input/output rather than only local computation.
+it is self-contained and exercises real network input/output.
 
 ## Internal review notes
 

@@ -28,7 +28,7 @@ Validation writeup:
 
 Would you be interested in a PR that builds and attaches Linux, macOS and Windows single-file
 binaries during release? If not, feel free to close this. buku was useful to test because it is a
-real sqlite-backed CLI with stateful behavior rather than a trivial entry point.
+real sqlite-backed CLI with stateful behavior instead of only startup behavior.
 
 ## Internal review notes
 

@@ -24,8 +24,7 @@ Validation writeup:
 
 Would you be interested in a PR that builds and attaches Linux, macOS and Windows single-file
 binaries during release? If not, feel free to close this. litecli was useful to test because it
-exercises real terminal formatting, sqlite behavior and application state rather than only a
-`tox`-style command dispatch.
+exercises real terminal formatting, sqlite behavior and application state.
 
 ## Internal review notes
 

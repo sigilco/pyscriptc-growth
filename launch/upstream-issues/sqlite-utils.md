@@ -40,8 +40,7 @@ Measurement table and raw data:
 
 Would you be interested in a PR that builds and attaches single-file binaries during release?
 If not, feel free to close this. sqlite-utils was useful to test because it exercises real
-sqlite behavior through click, pluggy, dateutil and tabulate rather than only a trivial entry
-point.
+sqlite behavior through click, pluggy, dateutil and tabulate.
 
 ## Internal review notes
 
