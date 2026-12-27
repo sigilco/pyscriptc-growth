@@ -1,0 +1,13 @@
+lock-version = "1.0"
+created-by = "uv"
+requires-python = ">=3.14"
+
+[[packages]]
+name = "ssh-audit"
+version = "4.0.0"
+wheels = [{ url = "https://files.pythonhosted.org/packages/a4/8f/536494b07eea070d8be5050bce51802831f96ea0127a2f7ec7013a7922a7/ssh_audit-4.0.0-py3-none-any.whl", upload-time = 2026-12-25T21:41:28Z, size = 141427, hashes = { sha256 = "5823a5c25cbb6508293e156dc22414ebd3e679bfd3cf4bb82c073c0db89c7c29" } }]
+
+[tool.pyscriptc]
+input-digest = "a31fc998dc30451f47fdc3c2a215094360aa2ea66dfe3af63a3986031fa8e56e"
+python = "3.14"
+resolver = "uv pip compile <pyproject.toml dependencies> --format pylock.toml -o pylock.pyscriptc.toml --no-build --universal --python-version 3.14 --no-header --quiet"

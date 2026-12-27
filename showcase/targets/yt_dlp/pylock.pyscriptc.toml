@@ -1,0 +1,13 @@
+lock-version = "1.0"
+created-by = "uv"
+requires-python = ">=3.14"
+
+[[packages]]
+name = "yt-dlp"
+version = "2026.12.12"
+wheels = [{ url = "https://files.pythonhosted.org/packages/c8/b0/648ddb4e9c0a03af66f85e363f8034def1ca281c48e73118238e00676299/yt_dlp-2026.12.12-py3-none-any.whl", upload-time = 2026-12-13T00:16:42Z, size = 3201786, hashes = { sha256 = "76b13e5485f34841bf10807be1103bb9d8e0551c0aef9aedbfd0e8eb69d9d974" } }]
+
+[tool.pyscriptc]
+input-digest = "f3a29abd01d825d0d7be9296c300ec54f08c6d6ea8a6c99f32e8d3a9aa171104"
+python = "3.14"
+resolver = "uv pip compile <pyproject.toml dependencies> --format pylock.toml -o pylock.pyscriptc.toml --no-build --universal --python-version 3.14 --no-header --quiet"
