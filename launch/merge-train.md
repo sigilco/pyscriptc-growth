@@ -12,14 +12,17 @@ approves the full train:
 1. After #2592, #2593 conflicts only in generated census pins. Regenerate; do not hand-merge them.
 2. After #2593, #2607 conflicts only in generated census pins. Regenerate.
 3. At #2632, keep both census explanatory comments in `tests/test_census_self.py` and regenerate
-   the sdk pin.
+   the sdk pin. The conflict is real but mechanical: #2593 moves the pin 57 -> 58 while #2632's
+   annotation pass moves the old base 57 -> 51, so only regeneration can establish the combined value.
 4. Before #2634, do a semantic rebase rather than a textual one. Its retired-option spellings meet
    #2585's `--no-host-deps` test. The correct combined assertion keeps `--no-host-deps`, uses the
    canonical `--fallback=cpython` spelling and drops the retired `--island` and
-   `--allow-host-libpython` assertions. Regenerate the option-count, census pins and fence report.
+   `--allow-host-libpython` assertions. The combined compile-option count is 41 (45 after
+   `--no-host-deps`, minus the four retired spellings), not #2634's base-relative 40. Regenerate the
+   census pins and fence report as well.
 5. #2638 and #2593 both use divergence D131. Under numeric merge order #2593 owns D131. Renumber
    #2638 to D132 only after #2593 lands; doing it earlier breaks the consecutive-number test on
-   master.
+   master. The renumber includes the probe filename and references, not only the ledger rows.
 6. #2643 conflicts only in generated census pins. Regenerate.
 7. #2644 has one adjacent `_rt_call_shape` insertion conflict in `src/pyscriptc/mirlower.py`. Keep
    both the `list(str)` and `str_repeat` rows, then regenerate the affected census pin.
