@@ -36,11 +36,17 @@ approves the full train:
    merged them cleanly. Their combined text remains complementary: host binaries are x86_64-only
    while the pure-Python wheel install chain is CI-verified on Windows x86_64.
 
-Post-train candidate: #2663 is outside the 35-PR scope because it is the v0.14 WASI-discoverability
+Post-train master update: #2667 landed after the first simulation. Merging current master into the
+completed train produces one extra `tests/test_census_self.py` union: #2667 and #2648 each move the
+line ceiling from 143k to 144k with different explanatory comments. Keep both comments and one 144k
+assertion; the combined final tree measures 143,558 lines, so the shared ceiling is honest.
+
+Post-train candidates: #2663 is outside the 35-PR scope because it is the v0.14 WASI-discoverability
 fix. It is now fully green; if the owner adds it after the train, the only extra intervention is
 a semantic union in `docs/reference/cli.md`: keep #2634's retired-`PYSC_LINKER` environment text while
 taking #2663's four-WASI-target `--emit bin` paragraph, then regenerate the `pyscriptc.cli._main`
-census pin.
+census pin. #2689 (the #2516 span-synthesis fix) is also fully validated and merges textually clean
+after the updated train; no extra intervention is expected.
 
 Practical consequence: do not batch-merge the whole list blindly. Merge serially, rebase the next
 PR after each landing, regenerate generated artifacts at the points above, and wait for the
