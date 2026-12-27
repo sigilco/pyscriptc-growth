@@ -38,6 +38,7 @@ the FIRST issue before any are sent — tone is set once, correctly.
 
 - `upstream-issues/ssh-audit.md` is the first owner-review draft. Do not send it until v0.13.2 artifacts exist and the owner approves the wording.
 - `upstream-issues/sqlite-utils.md` is prepared as the second review draft, held behind the same release-artifact and owner-approval gates.
+- `upstream-issues/yt-dlp.md` is a measurement-only draft outside wave 1 under the anti-goal above. Hold it unless the owner deliberately overrides that anti-goal after launch.
 
 ## Receptivity evidence (gathered 2026-12-25)
 
