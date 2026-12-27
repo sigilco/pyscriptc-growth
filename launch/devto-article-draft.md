@@ -14,7 +14,7 @@ and why (dead upstreams, native-extension-only deps, non-CLI libraries), what th
 The funnel table: queued → spiked → behavioral pass / runtime-fenced / blocked-on-compiler.
 
 ## 3. What the numbers look like
-The conversion table with real artifacts: yt-dlp bit-identical downloads, pgcli byte-exact queries,
+The conversion table with real artifacts: yt-dlp bit-identical downloads, sqlite-utils byte-exact rows and schema,
 fastapi 422s matching. Size/cold-start table. Everything reproducible; each spike has a one-pager.
 
 ## 4. Where it breaks (the honest section)
@@ -27,7 +27,7 @@ Island: embedded CPython, semantics identical by construction, single-file no-un
 Native: typed-subset compilation, where it is today, why memory management architecture mattered.
 
 ## 6. Try it
-pip install pyscriptc, the five-minute quickstart, the Action for CI.
+pip install pyscriptc, the verified quickstart, the Action for CI.
 Link-out: growth repo corpus, comparison methodology, limitations page.
 
 Voice notes: first person plural, measured, no exclamation marks. Every number links to evidence.
