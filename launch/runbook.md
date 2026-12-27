@@ -16,7 +16,7 @@ Proof hierarchy, strongest first:
 1. The corpus: 100+ real CLIs, byte-exact stdout/stderr/exit semantics vs the CPython oracle,
    methodology fully public in this repo.
 2. The head-to-head table: pyscriptc vs PyInstaller on 3 reference apps (size, first-run cold,
-   warm cold, RSS) — measured, not asserted. SEE comparison-methodology.md — MUST exist before launch.
+   warm start, RSS) — measured, not asserted. SEE comparison-methodology.md — MUST exist before launch.
 3. Marquee conversions: yt-dlp bit-identical media downloads; fastapi+pydantic rust-core inside
    the payload; openai/anthropic/boto3 SDKs.
 
@@ -39,11 +39,11 @@ Proof hierarchy, strongest first:
 | # | state |
 |---|---|
 | 1 | done for master `e7ca2d51`; artifacts in `comparison-table.md` and `comparison-raw.json` |
-| 2 | action source exists in `sigilco/pyscriptc`; declared-dependency dogfood targets are prepared and pre-release-compiled here, final Action matrix validation waits for the v0.13.2 tag |
+| 2 | action source exists in `sigilco/pyscriptc`; declared-dependency dogfood targets are prepared and pre-release-compiled here, final Action matrix validation waits for the v0.13.2 tag. Known polish gap: the Action still calls deprecated `compile` because `build` refuses a pyproject program directory without `[project.scripts]`; v0.13.2 still works, but this needs an explicit v0.14 CLI decision |
 | 3 | tap formula and checksum bump script exist; running the bump waits for the release tag |
 | 4 | mise verified working through `github:sigilco/pyscriptc` with no registry PR; aqua entry remains prepared but unsent by design |
 | 5 | done; `metrics/fence-stats.json` is the public corpus-stats artifact |
-| 6 | first-wave plan drafted; nothing sent before owner review |
+| 6 | first-wave plan plus five owner-review drafts prepared (ssh-audit, sqlite-utils, buku, jc, litecli); nothing sent before owner review |
 | 7 | drafts exist; owner voice/edit pass still required |
 | 8 | quickstart verified through `e7ca2d51`; exact-commit rehearsal is green for current master `0db088ef`; landing update is in pyscriptc PR #2633 |
 | 9 | verified as a no-op: the GitHub language endpoint already reports Python as the dominant language by a wide margin, so no `.gitattributes` PR is needed |
