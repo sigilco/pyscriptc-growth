@@ -1,6 +1,6 @@
 # Release notes draft: v0.13.2 (or whatever the cut is numbered)
 
-*Drafted 2026-12-26 against master `1da7d40` after the island-line train and release-binary packaging fix merged.
+*Drafted 2026-12-27 against master `0db088ef`, the exact commit with the green v0.13.2 rehearsal.
 Regenerate the commit list at cut time.*
 
 ## Headline
