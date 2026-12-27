@@ -1,26 +1,27 @@
-# pyscriptc.dev landing delta — what the launch story needs vs what the page says
+# pyscriptc.dev landing delta: what the launch story needs vs what the page said
 
 Current page (fetched 2026-12-25) leads with the native lane: "compiles typed Python into a
 native program", headline numbers 24x faster compute loops / 142KB binary / 5.8x leaner memory.
-Per the runbook the launch story is island-first — "PyInstaller without the unpacking tax" —
+Per the runbook the launch story is island-first, "PyInstaller without the unpacking tax",
 with the native lane as roadmap upside, never the headline. Concrete deltas:
 
 ## Hero
 
 - KEEP: "Ship your Python as one small, fast file." — works for both lanes.
 - CHANGE the subhead from native-first to coverage-first. Suggested:
-  "pyscriptc packages real Python programs — fastapi, yt-dlp, the openai SDK — as single files
-  that start in milliseconds and never unpack themselves to a temp dir. A growing typed subset
+  "pyscriptc packages real Python programs, including fastapi, yt-dlp and the openai SDK, as single
+  files that start in milliseconds and never unpack themselves to a temp dir. A growing typed subset
   also compiles straight to machine code."
-- ADD the proof hook under the fold: "100+ real programs byte-compared against CPython —
-  stdout, stderr, exit codes, including error paths. The corpus is public."
+- ADD the proof hook under the fold: "More than 100 real programs validated against CPython:
+  stdout, stderr and exit semantics on the tested surface, including error paths where tested.
+  The corpus is public."
 
 ## Numbers section
 
 - KEEP the native-lane micro-benchmarks but move them below the fold under "the native lane
-  today" — they are honest and impressive for what they measure.
-- ADD the head-to-head table (link launch/comparison-table.md): warm cold start 1.7x-2.9x
-  vs PyInstaller onefile, zero per-launch /tmp file creation strace-verified, and the honest
+  today". They are honest and impressive for what they measure.
+- ADD the head-to-head table (link launch/comparison-table.md): warm starts 1.7x-2.9x faster
+  than PyInstaller onefile, zero per-launch /tmp file creation strace-verified, and the honest
   size/RSS-loss cells shown as-is. The honest losses are the credibility engine.
 
 ## Install line
@@ -39,7 +40,8 @@ with the native lane as roadmap upside, never the headline. Concrete deltas:
 - The 24x/142KB numbers as the headline — they measure typed compute loops, and HN will
   correctly read a headline like that as the claim for real programs, which it is not.
 
-## Open dependency
+## Status
 
-The page source repo is not in sigilco/pyscriptc or pyscriptc-growth — owner to point at where
-the landing lives so these deltas can become a PR.
+Implemented in [pyscriptc PR #2633](https://github.com/sigilco/pyscriptc/pull/2633). The page
+source is `apps/web` in `sigilco/pyscriptc`; the earlier unknown-repo note is obsolete. Owner
+review of the merged or final landing copy is still required before launch.
