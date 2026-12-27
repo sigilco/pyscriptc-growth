@@ -47,7 +47,7 @@ python -m PyInstaller --onefile --clean --log-level ERROR hello_cli.py
 python -m PyInstaller --onefile --clean --log-level ERROR --collect-all sqlite_utils sq_entry.py
 python -m PyInstaller --onefile --clean --log-level ERROR yt_entry.py
 
-# pyscriptc side (master 1da7d40, force-island onefile shape)
+# pyscriptc side (master e7ca2d51, force-island onefile shape)
 # hello-cli
 python -m pyscriptc compile vtree --force-island --skip-check --emit bin \
   --embed-python bundle --onefile --strip-runtime \
