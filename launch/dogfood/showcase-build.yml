@@ -41,6 +41,9 @@ jobs:
 #
 # 2026-12-27: the three wrapper entries were verified under CPython with the
 # pinned versions in their pyproject files (`--version` for yt-dlp, `--help`
-# for sqlite-utils and ssh-audit). The compiled-matrix validation still waits
+# for sqlite-utils and ssh-audit). The same pinned targets also compiled as
+# bundle onefiles with the post-master program-root fix: yt-dlp `--version`
+# printed 2026.12.12, sqlite-utils answered `select 1` and `--version` 4.4,
+# and ssh-audit `--help` exited 0. The compiled-matrix validation still waits
 # for the v0.13.2 release artifacts, because the Action intentionally installs
 # the published release rather than master.
