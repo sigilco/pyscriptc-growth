@@ -1,9 +1,9 @@
 # Merge-train assessment for the green non-stacked PRs (2026-12-27)
 
-Scope: the 34 green non-stacked mergeable PRs #2584, #2585, #2586, #2587, #2588, #2589, #2590,
+Scope: the 35 green non-stacked mergeable PRs #2584, #2585, #2586, #2587, #2588, #2589, #2590,
 #2591, #2592, #2593, #2603, #2605, #2607, #2609, #2619, #2627, #2632, #2633, #2634, #2635, #2636,
-#2637, #2638, #2639, #2643, #2644, #2645, #2646, #2648, #2652, #2656, #2659, #2660 and #2661. This list
-excludes every registered stack and excludes #2654 until its final zig lane finishes.
+#2637, #2638, #2639, #2643, #2644, #2645, #2646, #2648, #2652, #2654, #2656, #2659, #2660 and #2661. This list
+excludes every registered stack.
 
 Numeric order is the right first-order dependency order. A local merge simulation against master
 `0db088ef` merged cleanly through #2592. These are the expected intervention points if the owner
