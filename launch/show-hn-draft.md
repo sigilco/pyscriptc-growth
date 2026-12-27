@@ -1,46 +1,45 @@
 # Show HN draft — owner edits into own voice before posting
 
 Title (pick one):
-- Show HN: pyscriptc – single-file Python binaries that don't unpack themselves on every launch
+- Show HN: pyscriptc, single-file Python binaries without per-launch unpacking
 - Show HN: We byte-compared 100 compiled Python CLIs against the CPython oracle
 
 Body draft:
 
 ---
 
-PyInstaller onefile binaries unpack themselves into a fresh temp directory on every launch —
-that's most of their startup cost, and it's why antivirus scanners hate them. pyscriptc produces
-a single file that runs in place: same CPython interpreter semantics, no per-launch tempdir extraction,
-comparable in size to PyInstaller's output (it honestly loses the size and RSS cells — the table ships them as-is).
+PyInstaller onefile binaries unpack themselves into a fresh temporary directory on every launch. That extraction cost is part of every startup, and the temporary files are visible to anything scanning the machine.
 
-Numbers measured head-to-head against PyInstaller on the same machine (full methodology +
-raw data linked below — the honest losses ship in the table too):
+pyscriptc packages the same CPython interpreter and the program closure into one file, extracts it once into a persistent cache, and reuses that cache on later launches. Python semantics stay CPython semantics because the interpreter is CPython.
 
-- warm cold start 1.7x-2.9x faster across three reference apps (yt-dlp: 240ms vs 437ms;
-  sqlite-utils: 261ms vs 447ms) — PyInstaller pays its bootstrap tax on every launch,
-  pyscriptc reads in place from the extraction cache
-- zero files created in /tmp per launch, strace-verified, vs 37-84 for PyInstaller onefile
-- byte-exact behavior: yt-dlp live extraction + a real media download bit-identical vs
-  pip-installed yt-dlp; fastapi + pydantic v2 validation (the rust core works inside the
-  payload); openai/anthropic SDKs; the django stack; 100+ programs in the corpus
+We measured pyscriptc onefile builds against PyInstaller 6.22.3 onefile builds on the same Linux x86-64 machine, in the same hour, with no warmup tricks. The full methodology and raw data are linked below.
 
-The part we're proudest of isn't the size — it's the validation. We ran 100+ real Python CLI
-programs through the compiler and byte-compared stdout, stderr, and exit codes against the
-CPython oracle for each, including error paths. The whole corpus with per-program evidence is
-public: https://github.com/sigilco/pyscriptc-growth
+Warm starts, median of 20 `--help` runs:
 
-How it works: two lanes. The island lane repackages your program with an embedded CPython —
-semantics identical by construction, single-file, no unpack step. The native lane compiles a typed
-subset of Python to machine code directly (smaller and faster, in active development — the
-island lane is what covers real-world programs today).
+| program | PyInstaller | pyscriptc |
+|---|---:|---:|
+| hello-cli | 198.6 ms | 68.7 ms |
+| sqlite-utils | 371.7 ms | 220.6 ms |
+| yt-dlp | 441.3 ms | 228.6 ms |
 
-pip install pyscriptc. Apache-2.0. Honest limitations page: [link]. Happy to answer anything —
-especially the cases where it breaks, which we track publicly.
+That is 1.7x to 2.9x faster warm starts. PyInstaller created 37 to 84 files under `/tmp` per launch in these builds. pyscriptc created zero, verified with strace.
+
+The losses are real and ship in the table: PyInstaller was smaller in every measured cell, faster on first cold launch, and lower on peak RSS. pyscriptc loses size by 1-25%, first cold launch by 36-156 ms, and RSS by about 2.7-3.8 MB. The win is repeat-launch packaging cost, not universal startup superiority.
+
+Behavior mattered more than startup numbers in the validation program. yt-dlp live extraction matched the pip-installed oracle byte for byte, including warning paths, and a real media download produced bit-identical files. sqlite-utils and ssh-audit also passed stateful and network-facing checks. Across the public corpus, 102 distinct projects reached behavioral validation, where behavioral validation means stdout, stderr and exit semantics were compared against CPython on the tested surface. The corpus and per-program evidence are public: https://github.com/sigilco/pyscriptc-growth
+
+There are two lanes inside pyscriptc. The island lane does the CPython-embedded packaging described above and is what covers real applications today. The native lane compiles a typed subset of Python to machine code; it is smaller and faster where it applies, and it is still roadmap rather than the reason to use the project for an arbitrary application.
+
+Install:
+
+```bash
+pip install pyscriptc
+```
+
+Apache-2.0. The comparison table, methodology and honest-loss cells are here: [comparison link]. Limitations and numbered divergences are here: [limitations link]. I am happy to answer questions, especially about the cases where it breaks.
 
 ---
 
-Notes for owner: HN rewards specifics and humility. The comment section will test: (1) how is
-this different from PyInstaller/Nuitka/PyOxidizer — the comparison table must be linked in the
-first reply; (2) licensing of embedded CPython (PSF license, compatible — have the answer ready);
-(3) why the typed subset exists at all (the 0.13 memory-management architecture story is the
-credible answer). Do not oversell the native lane in replies.
+Notes for owner: HN rewards specifics and humility. The comment section will test: (1) how this differs from PyInstaller, Nuitka and PyOxidizer, so the comparison table must be linked in the first reply; (2) licensing of embedded CPython, which is the PSF license and compatible; (3) why the typed subset exists at all, where the memory-management architecture story is the credible answer. Do not oversell the native lane in replies.
+
+Before posting: replace the bracketed links, update “102 distinct projects” from `metrics/spike-outcomes.jsonl`, and confirm the numbers still match the final v0.13.2 artifacts.
