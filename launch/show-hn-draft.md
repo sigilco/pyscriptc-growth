@@ -1,4 +1,4 @@
-# Show HN draft — owner edits into own voice before posting
+# Show HN draft: owner edits into own voice before posting
 
 Title (pick one):
 - Show HN: pyscriptc, single-file Python binaries without per-launch unpacking
