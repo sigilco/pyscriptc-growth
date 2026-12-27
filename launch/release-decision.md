@@ -113,6 +113,17 @@ The historical rc prepare dry-run on superseded base `1da7d40` is
 https://github.com/sigilco/pyscriptc/actions/runs/51899359986. It is retained only as process
 evidence; the owner-ready dry-run is the exact `e7ca2d51` run recorded above.
 
+## Open launch-scope adoption fix (2026-12-27)
+
+pyscriptc PR #2652 is open and unmerged. It fixes two adoption-shape bugs found by the
+showcase dogfood: hyphenated program checkout names such as `yt-dlp`, and same-named program
+directories hiding their real dependency from locked-wheel staging (which made
+`sqlite-utils --version` fail through missing `.dist-info` metadata). The pinned yt-dlp,
+sqlite-utils and ssh-audit showcase targets compile and run with that PR applied. If the owner
+includes it in v0.13.2, it is launch-scope but still requires the usual refresh: quickstart,
+comparison measurement, exact-commit rehearsal and rc dry-run on the new master. Current green
+release evidence remains for master `0db088ef` without it.
+
 ## Release-scope freeze decision (2026-12-25)
 
 Non-launch implementation PRs other than owner-approved exceptions should stay unmerged until v0.13.2 is cut, even when green. #2577 and #2578 were merged at explicit owner request and required the e7ca2d51 revalidation above.
