@@ -40,7 +40,7 @@ Proof hierarchy, strongest first:
 |---|---|
 | 1 | done for master `e7ca2d51`; artifacts in `comparison-table.md` and `comparison-raw.json` |
 | 2 | action source exists in `sigilco/pyscriptc`; declared-dependency dogfood targets are prepared and pre-release-compiled here, final Action matrix validation waits for the v0.13.2 tag |
-| 3 | tap formula exists; version bump waits for the release tag |
+| 3 | tap formula and checksum bump script exist; running the bump waits for the release tag |
 | 4 | mise verified working through `github:sigilco/pyscriptc` with no registry PR; aqua entry remains prepared but unsent by design |
 | 5 | done; `metrics/fence-stats.json` is the public corpus-stats artifact |
 | 6 | first-wave plan drafted; nothing sent before owner review |
