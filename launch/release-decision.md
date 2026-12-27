@@ -127,6 +127,8 @@ release evidence remains for master `0db088ef` without it.
 ## Release-scope freeze decision (2026-12-25)
 
 Non-launch implementation PRs other than owner-approved exceptions should stay unmerged until v0.13.2 is cut, even when green. #2577 and #2578 were merged at explicit owner request and required the e7ca2d51 revalidation above.
+
+Update 2026-12-27: #2667 was also merged at explicit owner request because it unblocked browser-callable wasm libraries. Master is now `e6e484038782f9fca3483cea75514e99e220a19d`; the green `0db088ef` rehearsal and the `e7ca2d51` evidence are historical until the owner picks the rc parent and refreshes evidence on that commit.
 In particular the ARC allocator-hardening PR (#2557) is fully green but is memory-hardening
 scope, not island-launch scope; merging it before the cut would make the validated
 benchmark/quickstart commit stale for no launch benefit. The same freeze applies to the

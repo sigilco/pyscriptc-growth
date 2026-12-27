@@ -45,14 +45,14 @@ Proof hierarchy, strongest first:
 | 5 | done; `metrics/fence-stats.json` is the public corpus-stats artifact |
 | 6 | first-wave plan plus five owner-review drafts prepared (ssh-audit, sqlite-utils, buku, jc, litecli); nothing sent before owner review |
 | 7 | drafts exist; owner voice/edit pass still required |
-| 8 | quickstart verified through `e7ca2d51`; exact-commit rehearsal is green for current master `0db088ef`; landing update is in pyscriptc PR #2633 |
+| 8 | quickstart verified through `e7ca2d51`; exact-commit rehearsal is green for `0db088ef`, but #2667 has since moved master to `e6e48403`; landing update is in pyscriptc PR #2633 |
 | 9 | verified as a no-op: the GitHub language endpoint already reports Python as the dominant language by a wide margin, so no `.gitattributes` PR is needed |
 
 ## Owner critical path
 
-1. Decide the merge train before cutting. As of 2026-12-27, 35 non-stacked pyscriptc PRs are green and individually mergeable; every merge after `0db088ef` invalidates the exact-commit rehearsal, so the owner needs either an explicit merge list or a deliberate hold. The conflict/order assessment is `launch/merge-train.md`.
+1. Decide the merge train before cutting. As of 2026-12-27, 35 non-stacked pyscriptc PRs are green and individually mergeable. #2667 is already merged to unblock browser wasm users, so `0db088ef` is no longer current master and the exact rehearsal parent must be chosen after the merge decision. The conflict/order assessment is `launch/merge-train.md`.
 2. Decide whether pyscriptc PR #2652 joins v0.13.2. It is launch-scope adoption correctness, but including it requires the full refresh loop again.
-3. Configure `RELEASE_TOKEN` or plan to push the rc tag manually; the exact-commit rehearsal for master `0db088ef` is already green.
+3. Configure `RELEASE_TOKEN` or plan to push the rc tag manually; the exact-commit rehearsal for `0db088ef` is green, but a fresh exact-commit rehearsal is required for whichever newer master becomes the rc parent.
 4. Cut `v0.13.2-rc.1`, verify the produced artifact shape, then cut stable v0.13.2.
 5. Review the landing-page PR and the first upstream issue before anything public goes out.
 6. After the GitHub release assets exist, run `scripts/bump-pyscriptc 0.13.2` in `homebrew-tap`, test the formula, and push it.
