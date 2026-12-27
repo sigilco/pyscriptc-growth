@@ -48,6 +48,14 @@ Proof hierarchy, strongest first:
 | 8 | quickstart verified through `e7ca2d51`; exact-commit rehearsal is green for current master `0db088ef`; landing update is in pyscriptc PR #2633 |
 | 9 | verified as a no-op: the GitHub language endpoint already reports Python as the dominant language by a wide margin, so no `.gitattributes` PR is needed |
 
+## Owner critical path
+
+1. Decide whether pyscriptc PR #2652 joins v0.13.2. It is launch-scope adoption correctness, but including it requires the full refresh loop again.
+2. Configure `RELEASE_TOKEN` or plan to push the rc tag manually; the exact-commit rehearsal for master `0db088ef` is already green.
+3. Cut `v0.13.2-rc.1`, verify the produced artifact shape, then cut stable v0.13.2.
+4. Review the landing-page PR and the first upstream issue before anything public goes out.
+5. After the GitHub release assets exist, run `scripts/bump-pyscriptc 0.13.2` in `homebrew-tap`, test the formula, and push it.
+
 ## Launch day timeline (all times CET)
 
 - 07:00 — final checks: quickstart cold-run, action works from a fresh repo, showcase release links alive
