@@ -27,10 +27,12 @@ approves the full train:
 7. #2644 has one adjacent `_rt_call_shape` insertion conflict in `src/pyscriptc/mirlower.py`. Keep
    both the `list(str)` and `str_repeat` rows, then regenerate the affected census pin.
 8. #2659 has a trivial end-of-file union with #2627 in `tests/test_ci_workflow.py`: keep both test
-   functions and the `re` import.
-9. #2590 and #2661 touch the same release workflow files but disjoint hunks; the simulation merged
+   functions. The `re` import is already shared in the combined file.
+9. After those interventions the rest of the train is textually clean in the full sequential
+   simulation: #2645, #2646, #2648, #2652, #2654, #2656, #2660 and #2661 merge without conflicts.
+10. #2590 and #2661 touch the same release workflow files but disjoint hunks; the simulation merged
    them cleanly.
-10. #2654 and #2659 both touch the Windows support docs but disjoint hunks; a pair simulation
+11. #2654 and #2659 both touch the Windows support docs but disjoint hunks; the full simulation
    merged them cleanly. Their combined text remains complementary: host binaries are x86_64-only
    while the pure-Python wheel install chain is CI-verified on Windows x86_64.
 
