@@ -40,6 +40,7 @@ the FIRST issue before any are sent — tone is set once, correctly.
 - `upstream-issues/sqlite-utils.md` is prepared as the second review draft, held behind the same release-artifact and owner-approval gates.
 - `upstream-issues/buku.md` is prepared as a wave-1 review draft behind the same gates.
 - `upstream-issues/jc.md` is prepared as a wave-1 review draft behind the same gates.
+- `upstream-issues/litecli.md` is prepared as a wave-1 review draft behind the same gates.
 - `upstream-issues/yt-dlp.md` is a measurement-only draft outside wave 1 under the anti-goal above. Hold it unless the owner deliberately overrides that anti-goal after launch.
 
 ## Receptivity evidence (gathered 2026-12-25)
