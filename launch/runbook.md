@@ -34,6 +34,20 @@ Proof hierarchy, strongest first:
 | 8 | Release hygiene | v0.13.x readme quickstart verified cold on a clean machine; pyscriptc.dev landing matches the story | main thread | 01-05 |
 | 9 | `.gitattributes` linguist fix | repo trends as Python | main thread | 12-29 |
 
+## Status at 2026-12-27
+
+| # | state |
+|---|---|
+| 1 | done for master `e7ca2d51`; artifacts in `comparison-table.md` and `comparison-raw.json` |
+| 2 | action source exists in `sigilco/pyscriptc`; declared-dependency dogfood targets are prepared here, final matrix validation waits for the v0.13.2 tag |
+| 3 | tap formula exists; version bump waits for the release tag |
+| 4 | mise verified working through `github:sigilco/pyscriptc` with no registry PR; aqua entry remains prepared but unsent by design |
+| 5 | done; `metrics/fence-stats.json` is the public corpus-stats artifact |
+| 6 | first-wave plan drafted; nothing sent before owner review |
+| 7 | drafts exist; owner voice/edit pass still required |
+| 8 | quickstart verified through `e7ca2d51`; exact-commit rehearsal is green for current master `0db088ef`; landing update is in pyscriptc PR #2633 |
+| 9 | verified as a no-op: the GitHub language endpoint already reports Python as the dominant language by a wide margin, so no `.gitattributes` PR is needed |
+
 ## Launch day timeline (all times CET)
 
 - 07:00 — final checks: quickstart cold-run, action works from a fresh repo, showcase release links alive
