@@ -37,7 +37,7 @@ approves the full train:
    while the pure-Python wheel install chain is CI-verified on Windows x86_64.
 
 Post-train candidate: #2663 is outside the 35-PR scope because it is the v0.14 WASI-discoverability
-fix and its CI is still settling. If the owner adds it after the train, the only extra intervention is
+fix. It is now fully green; if the owner adds it after the train, the only extra intervention is
 a semantic union in `docs/reference/cli.md`: keep #2634's retired-`PYSC_LINKER` environment text while
 taking #2663's four-WASI-target `--emit bin` paragraph, then regenerate the `pyscriptc.cli._main`
 census pin.
