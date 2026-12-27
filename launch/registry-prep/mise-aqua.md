@@ -54,7 +54,17 @@ packages:
 
 the linux-aarch64 vs macos-arm64 naming asymmetry needs the overrides block. The template uses
 aqua's dotted `{{.OS}}`/`{{.Arch}}` syntax and relies on aqua's Windows `.exe` completion, matching
-the raw-binary entries in the upstream registry. Flag for the release engineering pass whether
+the raw-binary entries in the upstream registry. Expanded cells:
+
+| aqua env | resolved asset |
+|---|---|
+| linux/amd64 | `pyscriptc-linux-x86_64` |
+| linux/arm64 | `pyscriptc-linux-aarch64` |
+| darwin/amd64 | `pyscriptc-macos-x86_64` |
+| darwin/arm64 | `pyscriptc-macos-arm64` |
+| windows/amd64 | `pyscriptc-windows-x86_64.exe` |
+
+Flag for the release engineering pass whether
 to unify asset naming at v0.14.0 (cheaper for every registry integration downstream).
 
 ## ordering note
