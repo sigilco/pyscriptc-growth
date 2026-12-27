@@ -45,8 +45,8 @@ Post-train candidates: #2663 is outside the 35-PR scope because it is the v0.14 
 fix. It is now fully green; if the owner adds it after the train, the only extra intervention is
 a semantic union in `docs/reference/cli.md`: keep #2634's retired-`PYSC_LINKER` environment text while
 taking #2663's four-WASI-target `--emit bin` paragraph, then regenerate the `pyscriptc.cli._main`
-census pin. #2689 (the #2516 span-synthesis fix) is also fully validated and merges textually clean
-after the updated train; no extra intervention is expected.
+census pin. The #2516 span-synthesis fix needs no post-train candidate: #2584 already carries it as
+the first PR in the train.
 
 Practical consequence: do not batch-merge the whole list blindly. Merge serially, rebase the next
 PR after each landing, regenerate generated artifacts at the points above, and wait for the
