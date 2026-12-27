@@ -34,6 +34,10 @@ the FIRST issue before any are sent — tone is set once, correctly.
 - No mass-sending: wave 1 is 5-10, hand-checked, spread over days. Identical timing across repos
   reads as a campaign — because it is one, but it must never read as one.
 
+## Drafts
+
+- `upstream-issues/ssh-audit.md` is the first owner-review draft. Do not send it until v0.13.2 artifacts exist and the owner approves the wording.
+
 ## Receptivity evidence (gathered 2026-12-25)
 
 - **ssh-audit — STRONGEST**: already ships ssh-audit.exe manually per release (windows-only,
