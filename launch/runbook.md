@@ -50,7 +50,7 @@ Proof hierarchy, strongest first:
 
 ## Owner critical path
 
-1. Decide the merge train before cutting. As of 2026-12-27, 31 non-stacked pyscriptc PRs are green and individually mergeable; every merge after `0db088ef` invalidates the exact-commit rehearsal, so the owner needs either an explicit merge list or a deliberate hold.
+1. Decide the merge train before cutting. As of 2026-12-27, 33 non-stacked pyscriptc PRs are green and individually mergeable; every merge after `0db088ef` invalidates the exact-commit rehearsal, so the owner needs either an explicit merge list or a deliberate hold. The conflict/order assessment is `launch/merge-train.md`.
 2. Decide whether pyscriptc PR #2652 joins v0.13.2. It is launch-scope adoption correctness, but including it requires the full refresh loop again.
 3. Configure `RELEASE_TOKEN` or plan to push the rc tag manually; the exact-commit rehearsal for master `0db088ef` is already green.
 4. Cut `v0.13.2-rc.1`, verify the produced artifact shape, then cut stable v0.13.2.
