@@ -7,7 +7,7 @@ with the native lane as roadmap upside, never the headline. Concrete deltas:
 
 ## Hero
 
-- KEEP: "Ship your Python as one small, fast file." — works for both lanes.
+- KEEP: "Ship your Python as one small, fast file." It works for both lanes.
 - CHANGE the subhead from native-first to coverage-first. Suggested:
   "pyscriptc packages real Python programs, including fastapi, yt-dlp and the openai SDK, as single
   files that start in milliseconds and never unpack themselves to a temp dir. A growing typed subset
@@ -26,7 +26,7 @@ with the native lane as roadmap upside, never the headline. Concrete deltas:
 
 ## Install line
 
-- `uv tool install pyscriptc` — verified working in a clean container. The #2546 version
+- `uv tool install pyscriptc` is verified working in a clean container. The #2546 version
   coupling is properly fixed in merged PR #2551 (bytecompile through the pack's own interpreter,
   validated on a 3.13 host): no python-version pin is needed on this line.
 - ADD the second line every reader needs next: the exact canonical command validated on the
@@ -37,7 +37,7 @@ with the native lane as roadmap upside, never the headline. Concrete deltas:
 
 - Any implication that the island lane is "not really compiling". The runbook framing: two
   lanes, one binary. The island lane IS the coverage story.
-- The 24x/142KB numbers as the headline — they measure typed compute loops, and HN will
+- The 24x/142KB numbers as the headline. They measure typed compute loops, and HN will
   correctly read a headline like that as the claim for real programs, which it is not.
 
 ## Status
