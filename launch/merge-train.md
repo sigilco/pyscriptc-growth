@@ -30,6 +30,6 @@ approves the full train:
    them cleanly.
 
 Practical consequence: do not batch-merge the whole list blindly. Merge serially, rebase the next
-PR after each landing, regenerate generated artifacts at the points above, and wait for the small
-required-check surface after every rebase. The full matrix does not need to rerun on purely
-mechanical regeneration commits unless GitHub already triggers it.
+PR after each landing, regenerate generated artifacts at the points above, and wait for the
+required checks after every rebase. Most intervention points touch compiler files, so treat the
+full-matrix reruns as part of the merge-train cost.
