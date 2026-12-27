@@ -2,8 +2,8 @@
 
 Scope: the 35 green non-stacked mergeable PRs #2584, #2585, #2586, #2587, #2588, #2589, #2590,
 #2591, #2592, #2593, #2603, #2605, #2607, #2609, #2619, #2627, #2632, #2633, #2634, #2635, #2636,
-#2637, #2638, #2639, #2643, #2644, #2645, #2646, #2648, #2652, #2654, #2656, #2659, #2660 and #2661. This list
-excludes every registered stack.
+#2637, #2638, #2639, #2643, #2644, #2645, #2646, #2648, #2652, #2654, #2656, #2659, #2660
+and #2661. This list excludes every registered stack.
 
 Numeric order is the right first-order dependency order. A local merge simulation against master
 `0db088ef` merged cleanly through #2592. These are the expected intervention points if the owner
@@ -27,6 +27,9 @@ approves the full train:
    functions and the `re` import.
 9. #2590 and #2661 touch the same release workflow files but disjoint hunks; the simulation merged
    them cleanly.
+10. #2654 and #2659 both touch the Windows support docs but disjoint hunks; a pair simulation
+   merged them cleanly. Their combined text remains complementary: host binaries are x86_64-only
+   while the pure-Python wheel install chain is CI-verified on Windows x86_64.
 
 Practical consequence: do not batch-merge the whole list blindly. Merge serially, rebase the next
 PR after each landing, regenerate generated artifacts at the points above, and wait for the
