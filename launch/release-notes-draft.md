@@ -8,7 +8,7 @@ Regenerate the commit list at cut time.*
 This release carries the island-lane distribution arc: real-world Python programs, including
 fastapi + pydantic v2, yt-dlp, the openai/anthropic SDKs, the django/pallets stack and
 tox/nox/hatch/pipx, package as single-file binaries that run with no python on the target machine
-and do not unpack themselves to a fresh temp dir per launch. more than 100 distinct projects have reached
+and do not unpack themselves to a fresh temp dir per launch. More than 100 distinct projects have reached
 behavioral validation against CPython (stdout, stderr and exit semantics on the tested surface,
 including error paths where tested) in the public validation corpus:
 https://github.com/sigilco/pyscriptc-growth
