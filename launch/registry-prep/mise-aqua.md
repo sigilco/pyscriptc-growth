@@ -27,16 +27,21 @@ must stay in the install notes; do not mistake it for a mise resolution failure.
 aqua-registry entry shape (upstream PR to aquaproj/aqua-registry):
 
 ```yaml
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
 packages:
   - type: github_release
     repo_owner: sigilco
     repo_name: pyscriptc
-    asset: 'pyscriptc-{{OS}}-{{Arch}}'
+    description: Compile Python programs into single-file executables with embedded CPython
+    asset: pyscriptc-{{.OS}}-{{.Arch}}
     format: raw
+    supported_envs:
+      - linux
+      - darwin
+      - windows/amd64
     replacements:
       darwin: macos
       amd64: x86_64
-      arm64: arm64   # hmm - linux arm64 asset is aarch64, macos is arm64: needs per-os overrides
     overrides:
       - goos: linux
         replacements:
@@ -47,9 +52,10 @@ packages:
       algorithm: sha256
 ```
 
-the linux-aarch64 vs macos-arm64 naming asymmetry needs the overrides block - flag for
-the release engineering pass whether to unify asset naming at v0.14.0 (cheaper for every
-registry integration downstream).
+the linux-aarch64 vs macos-arm64 naming asymmetry needs the overrides block. The template uses
+aqua's dotted `{{.OS}}`/`{{.Arch}}` syntax and relies on aqua's Windows `.exe` completion, matching
+the raw-binary entries in the upstream registry. Flag for the release engineering pass whether
+to unify asset naming at v0.14.0 (cheaper for every registry integration downstream).
 
 ## ordering note
 
