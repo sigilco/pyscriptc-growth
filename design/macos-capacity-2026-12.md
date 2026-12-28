@@ -1,7 +1,7 @@
 # macOS CI capacity after the shard migration
 
 Date: 2026-12-28
-Status: owner decision needed; no workflow change made here
+Status: implemented in pyscriptc PR #2711; owner merge decision still needed
 
 ## Evidence
 
@@ -31,5 +31,5 @@ each retry adds more demand to the same scarce pool.
 Recommendation: combine the two Apple-only responsibilities into one serial macOS job. It preserves
 coverage, follows the #1946 direction (spend scarce macOS capacity only where Darwin is required),
 and halves the number of queued macOS jobs per PR. The separate Ubuntu Android cell should stay as
-it is.
+it is. PR #2711 implements exactly that shape.
 

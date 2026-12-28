@@ -103,6 +103,10 @@ Release-critical candidates #2709 and #2710 are independent of the compiler and 
 and the same test file. Their pairwise ordering is trivial apart from the shared test-file context.
 They should join before the next rc because #2709 pins, repairs and verifies the draft-release tag for #2273
 while #2710 keeps the same-tag bench race from dropping the release's benchmark assets.
+CI-capacity candidate #2711 is also independent of the compiler tail. It touches only `ci.yml` and
+its static workflow test, keeps the same Darwin and iOS coverage, and halves the number of queued
+macOS jobs per PR. It is not release content, but merging it before the next implementation batch
+would reduce the manual retry loop documented in `design/macos-capacity-2026-12.md`.
 
 Registered-stack readiness at the same scan:
 
