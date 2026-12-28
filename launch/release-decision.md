@@ -136,3 +136,19 @@ scope, not island-launch scope; merging it before the cut would make the validat
 benchmark/quickstart commit stale for no launch benefit. The same freeze applies to the
 dynval stack (#2548/#2553): repair and keep it green, but merge it after the release unless
 the owner explicitly chooses to re-verify and widen scope.
+
+## Merge-scope decision matrix (2026-12-28)
+
+The newest fully evidenced rc parent is still exact master `e6e48403`: quickstart, comparison and
+rehearsal are green there. Every additional merge, even a workflow-only one, makes a later commit
+the candidate and requires the same refresh before the real tag. The practical choices are:
+
+| scope | contents | benefit | cost/risk | recommendation |
+|---|---|---|---|---|
+| freeze now | cut from `e6e48403` as-is | fastest and lowest-risk path to v0.13.2 | ships without the six consumer-priority patches and without the release-workflow repairs | acceptable only if launch date dominates |
+| release hardening minimum | #2709 and #2710 before rc | draft release starts correctly tagged and bench assets survive the same-tag race | workflow-only, but still requires the exact-commit rehearsal refresh | include before rc |
+| consumer correctness patch | #2681-#2686, optionally #2704-#2708 | fixes the reported wasm memory retention and numeric/string performance gates plus adjacent correctness | compiler/runtime scope; requires quickstart, comparison and rehearsal refresh | include only if the owner wants v0.13.2 to answer the consumer report, not merely the PyInstaller launch story |
+| full green train | the 35 non-stacked PRs plus registered stacks | clears the implementation backlog | largest revalidation and merge-intervention cost; mostly v0.14 scope | hold until after v0.13.2 unless the owner deliberately widens scope |
+| CI capacity | #2711 | halves queued Apple jobs per future PR and reduces the manual retry loop | no product surface; still a commit that requires release-evidence refresh if merged before rc | merge either before the post-release implementation batch or before rc only if the retry loop blocks the required rehearsal lanes |
+
+The narrow recommended pre-rc set is #2709 plus #2710, with #2681-#2686 as the one deliberate product-scope decision. #2711 can land independently whenever the owner wants to reduce CI starvation; it is not launch content.
