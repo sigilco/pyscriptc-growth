@@ -46,7 +46,9 @@ A later same-evening serial retry strengthens that reading: #2709's Apple archiv
 was the only Apple lane this session retried, yet it still sat queued from 20:16:53Z to 20:31:54Z
 and was cancelled with zero steps. Even a single repository job can lose the capacity lottery during
 the peak; reducing the number of queued jobs is still the right mitigation, but it is not a guarantee
-that every individual lane acquires a runner.
+that every individual lane acquires a runner. The next serial retry, `162017363508`, queued at
+20:32:30Z, started at 20:42:33Z and completed successfully at 20:45:21Z, so a solitary retry can still
+win the pool outside the worst peak.
 
 This is also a public GitHub-hosted-runner capacity pattern, not a repository-local defect. GitHub
 [community discussion #211885](https://github.com/orgs/community/discussions/211885) and [actions/runner issue #4833](https://github.com/actions/runner/issues/4833) describe the same shape: macOS ARM64 jobs

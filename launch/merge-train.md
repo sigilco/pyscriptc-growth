@@ -103,7 +103,9 @@ Release-critical candidates #2709 and #2710 are independent of the compiler and 
 #2709 touches only `release.yml` and the release-only step tests; #2710 touches only `bench.yml`
 and the same test file. Their pairwise ordering is trivial apart from the shared test-file context.
 They should join before the next rc because #2709 pins, repairs and verifies the draft-release tag for #2273
-while #2710 keeps the same-tag bench race from dropping the release's benchmark assets.
+while #2710 keeps the same-tag bench race from dropping the release's benchmark assets. #2709 is fully
+green including `ci-ok` after the successful serial Apple retry; #2710 is substantively green apart
+from its cancelled Apple lane.
 CI-capacity candidate #2711 is also independent of the compiler tail. It touches only `ci.yml` and
 its static workflow test, keeps the same Darwin and iOS coverage, and halves the number of queued
 macOS jobs per PR. It is not release content, but merging it before the next implementation batch
