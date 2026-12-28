@@ -130,7 +130,7 @@ Non-launch implementation PRs other than owner-approved exceptions should stay u
 
 Update 2026-12-27: #2667 was also merged at explicit owner request because it unblocked browser-callable wasm libraries. Master is now `e6e484038782f9fca3483cea75514e99e220a19d`; the green `0db088ef` rehearsal and the `e7ca2d51` evidence are historical unless the owner cuts from that older parent.
 
-Update 2026-12-28: the exact-commit rehearsal for `e6e484038782f9fca3483cea75514e99e220a19d` completed successfully with no publish after rerunning one cancelled zero-step macOS runtime-pack lane: https://github.com/sigilco/pyscriptc/actions/runs/52199470123. Together with the cold quickstart verification on the same commit, `e6e48403` is the newest commit with both launch evidence gates green. Any later merge still requires the quickstart/comparison/rehearsal refresh before it can be the rc parent.
+Update 2026-12-28: the exact-commit rehearsal for `e6e484038782f9fca3483cea75514e99e220a19d` completed successfully with no publish after rerunning one cancelled zero-step macOS runtime-pack lane: https://github.com/sigilco/pyscriptc/actions/runs/52199470123. Together with the cold quickstart verification and refreshed comparison measurement on the same commit, `e6e48403` is the newest commit with the quickstart, comparison and rehearsal gates green. Any later merge still requires the quickstart/comparison/rehearsal refresh before it can be the rc parent.
 In particular the ARC allocator-hardening PR (#2557) is fully green but is memory-hardening
 scope, not island-launch scope; merging it before the cut would make the validated
 benchmark/quickstart commit stale for no launch benefit. The same freeze applies to the

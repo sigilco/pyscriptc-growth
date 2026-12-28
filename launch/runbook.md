@@ -34,11 +34,11 @@ Proof hierarchy, strongest first:
 | 8 | Release hygiene | v0.13.x readme quickstart verified cold on a clean machine; pyscriptc.dev landing matches the story | main thread | 01-05 |
 | 9 | `.gitattributes` linguist fix | repo trends as Python | main thread | 12-29 |
 
-## Status at 2026-12-27
+## Status at 2026-12-28
 
 | # | state |
 |---|---|
-| 1 | done for master `e7ca2d51`; artifacts in `comparison-table.md` and `comparison-raw.json` |
+| 1 | done for master `e6e48403`; artifacts in `comparison-table.md` and `comparison-raw.json` |
 | 2 | action source exists in `sigilco/pyscriptc`; declared-dependency dogfood targets are prepared and pre-release-compiled here, final Action matrix validation waits for the v0.13.2 tag. Known polish gap: the Action still calls deprecated `compile` because `build` refuses a pyproject program directory without `[project.scripts]`; v0.13.2 still works, but this needs an explicit v0.14 CLI decision |
 | 3 | tap formula and checksum bump script exist; running the bump waits for the release tag |
 | 4 | mise verified working through `github:sigilco/pyscriptc` with no registry PR; aqua entry remains prepared but unsent by design |
