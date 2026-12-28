@@ -108,8 +108,9 @@ CI-capacity candidate #2711 is also independent of the compiler tail. It touches
 its static workflow test, keeps the same Darwin and iOS coverage, and halves the number of queued
 macOS jobs per PR. It is not release content, but merging it before the next implementation batch
 would reduce the manual retry loop documented in `design/macos-capacity-2026-12.md`.
-The smaller #2712 classifier fix is complementary: it keeps prose-only `ARCHITECTURE.md` edits out
-of the full matrix without weakening the conservative `.github/` classification.
+#2627 already carries the smaller classifier fix that keeps prose-only `ARCHITECTURE.md` edits out
+of the full matrix without weakening the conservative `.github/` classification. A duplicate opened
+as #2712 was closed without merging.
 #2713 removes the repeated stale-authorship artifact by reading the current PR body rather than the
 frozen pull-request event payload.
 
