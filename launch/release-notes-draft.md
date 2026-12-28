@@ -69,6 +69,9 @@ https://github.com/sigilco/pyscriptc-growth
 - **Scalar list reads** (#2682): `list[int]`, `list[float]` and `list[bool]` element reads use an
   inline bounds-checked lane in the native and MIR emitters, removing the per-access call cost from
   numeric inner loops while preserving negative-index and `IndexError` behavior.
+- **Reverse Unicode string walks** (#2704): descending indexing, slicing and negative-step slices on
+  non-ASCII strings continue from the last code-point offset memo, moving a 20,000-step scan over a
+  one-million-character string from 13.7 seconds to 0.0065 seconds natively in the rehearsal receipt.
 - **Reverse substring scans** (#2683): `str.rfind` and `bytes.rfind` scan from the end, removing the
   quadratic backward-search exposure while preserving overlapping-match and range semantics.
 - **WASI binding ABI and reactor size** (#2684): `ps_bind_alloc` now uses the pointer-width carrier

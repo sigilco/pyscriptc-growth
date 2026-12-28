@@ -57,6 +57,12 @@ the six patches' targeted union, 76 passed and 4 skipped, and `tests/test_census
 the existing 144k line ceiling. This simulation does not include the 35-PR train, so treat it as the
 consumer-first integration path rather than proof of the post-train order.
 
+Follow-up performance candidate #2704 is fully green and independent of the row stacks. It touches only
+`ps_rt.c`, one runtime test file and one new differential probe; pairwise `git merge-tree` checks are
+clean against each of #2681 through #2686, including the two other `ps_rt.c` patches. It can therefore
+join the consumer-first path after #2686 without a generated-artifact intervention, subject to the
+normal fresh CI pass after the base moves.
+
 2026-12-28 validation: a fresh latest-check scan still shows all 35 open, mergeable and green after
 discarding superseded authorship-guard attempts. The macOS embed cancellation on #2656 has also been
 rerun successfully, leaving no live cancellation in the train.
