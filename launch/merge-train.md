@@ -82,7 +82,7 @@ passes the six focused slice-compare/runtime-declaration tests. Its rerun is ful
 `ci-ok`, so it can join the tail after #2706 subject to the same fresh-CI rule. By contrast, the
 #2705 and #2706 full-workflow reruns still produced zero-step macOS job cancellations, so those two
 needed a later capacity retry rather than code repair. The retry has now made #2705 fully green
-including `ci-ok`; #2706 is substantively green with its final zig lane still running.
+including `ci-ok`; #2706 remains substantively green but still needs a successful macOS capacity retry.
 
 Consumer-first combined-tree validation, current master `e6e48403`: a scratch merge of #2681 through
 #2686 in numeric order plus #2704, #2705 and #2706 needed only the documented `_exprs` census-pin
@@ -97,6 +97,10 @@ multiply-adds/s under wasmtime and 621M/s natively on the combined tree, so the 
 2026-12-28 validation: a fresh latest-check scan still shows all 35 open, mergeable and green after
 discarding superseded authorship-guard attempts. The macOS embed cancellation on #2656 has also been
 rerun successfully, leaving no live cancellation in the train.
+
+Release-critical candidate #2709 is independent of the compiler and consumer tail. It touches only
+`release.yml` and the release-only step tests, so its pairwise ordering is trivial. It should join
+before the next rc because it pins and verifies the draft-release tag for #2273.
 
 Registered-stack readiness at the same scan:
 
