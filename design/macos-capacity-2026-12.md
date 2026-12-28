@@ -60,3 +60,10 @@ sit queued for about 15 minutes, are cancelled before the first step, and report
 failure during capacity peaks. Public answers in December 2026 say additional Mac capacity is planned
 but not committed, so the repository-side mitigation remains reducing queued Apple jobs per PR.
 
+- #2714 retry `162042864474` queued at 21:16:41Z, started at 21:21:43Z and succeeded at 21:23:25Z.
+- #2716's initial macOS cells show why #2711 matters even with no competing PR: `macos-platform`
+  `162055285918` queued 21:38:25Z to 21:53:26Z and `mobile-archives` `162055286826` queued
+  21:38:26Z to 21:54:46Z, both cancelled with no runner assigned. Those two lanes are parallel by
+  construction until #2711 lands, so a stacked compiler PR can recreate the starvation pattern on
+  its own. The Linux mobile cell in the same matrix started in 78 seconds and passed.
+
