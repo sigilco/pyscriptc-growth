@@ -69,4 +69,7 @@ but not committed, so the repository-side mitigation remains reducing queued App
 - #2716's first serial retry of the mobile cell, `162072122761`, again queued the full cancellation
   window: 22:08:39Z to 22:23:40Z with no runner assigned. This was a solitary retry, so zero competing
   repository demand still did not guarantee placement during the peak window.
+- #2716's second serial retry of the same mobile cell, `162083975377`, queued at 22:30:06Z, started
+  at 22:40:10Z and succeeded at 22:42:49Z. The serial policy still clears lanes, but the timing remains
+  a lottery rather than a queue-position guarantee.
 
