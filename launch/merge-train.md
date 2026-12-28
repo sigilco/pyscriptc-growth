@@ -48,6 +48,15 @@ taking #2663's four-WASI-target `--emit bin` paragraph, then regenerate the `pys
 census pin. The #2516 span-synthesis fix needs no post-train candidate: #2584 already carries it as
 the first PR in the train.
 
+Consumer-patch integration evidence, current master `e6e48403`: the six green consumer-reported PRs
+merge serially in numeric order #2681, #2682, #2683, #2684, #2685 and #2686. The only textual conflict
+is the generated `pyscriptc.emit.llvm._exprs` census pin when #2682 follows #2681. Regeneration gives
+the combined value 152 (master 142, plus the disjoint 7 and 3 shard movements); never hand-merge that
+file. After that regeneration the remaining four merges are textually clean. The combined tree passes
+the six patches' targeted union, 76 passed and 4 skipped, and `tests/test_census_self.py` passes under
+the existing 144k line ceiling. This simulation does not include the 35-PR train, so treat it as the
+consumer-first integration path rather than proof of the post-train order.
+
 2026-12-28 validation: a fresh latest-check scan still shows all 35 open, mergeable and green after
 discarding superseded authorship-guard attempts. The only live cancellation was the macOS embed lane on
 #2656, and that lane has been rerun.
