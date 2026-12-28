@@ -78,4 +78,7 @@ but not committed, so the repository-side mitigation remains reducing queued App
 - #2716's second serial retry of the Darwin lane, `162102712173`, queued at 23:05:45Z, started
   at 23:15:48Z and succeeded at 23:23:00Z. With that, every Apple lane needed by #2716 is green;
   the cost was two zero-step mobile losses plus one zero-step Darwin loss before placement.
+- #2717's first `macos-platform` lane, `162113071061`, was created at 23:25:46Z and cancelled
+  with no runner at 23:40:47Z. The sibling mobile cell started within two seconds and passed, so
+  this was another capacity abandonment rather than a product failure; one serial retry was opened.
 
