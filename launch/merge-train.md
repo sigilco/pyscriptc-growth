@@ -69,6 +69,11 @@ pairwise `git merge-tree` check against #2704 is clean. Subject to green CI, it 
 consumer-first tail after #2704; keep the fresh-CI requirement because runtime object layout affects
 every target lane.
 
+Follow-up slice-scan candidate #2706 is also independent of the row stacks. It touches `ps_rt.c` plus
+one new differential probe, has no generated-artifact intervention, and its pairwise `git merge-tree`
+checks are clean against #2681, #2683, #2704 and #2705. It can join the consumer-first tail after
+#2705, subject to fresh CI after the base moves.
+
 2026-12-28 validation: a fresh latest-check scan still shows all 35 open, mergeable and green after
 discarding superseded authorship-guard attempts. The macOS embed cancellation on #2656 has also been
 rerun successfully, leaving no live cancellation in the train.

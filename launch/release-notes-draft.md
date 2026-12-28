@@ -75,6 +75,10 @@ https://github.com/sigilco/pyscriptc-growth
 - **WASI allocation churn** (#2705): wasm targets skip the sanitizer-only ownership root-set hash and
   mutex work, moving a one-million list-construction receipt from 0.1325 seconds to 0.0906 seconds
   under wasmtime while native sanitizer anchoring stays unchanged.
+- **Consuming string slices** (#2706): step-1 slice copies seed the string scan facts their bounds
+  already know, so loops such as `rest = rest[50:]` do not rescan every fresh backing. A
+  300,000-codepoint mixed-width receipt moves from 0.204 seconds to 0.046 seconds under wasmtime and
+  from 0.136 seconds to 0.056 seconds natively.
 - **Reverse substring scans** (#2683): `str.rfind` and `bytes.rfind` scan from the end, removing the
   quadratic backward-search exposure while preserving overlapping-match and range semantics.
 - **WASI binding ABI and reactor size** (#2684): `ps_bind_alloc` now uses the pointer-width carrier
