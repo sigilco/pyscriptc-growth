@@ -44,7 +44,7 @@ Proof hierarchy, strongest first:
 | 4 | mise verified working through `github:sigilco/pyscriptc` with no registry PR; aqua entry remains prepared but unsent by design |
 | 5 | done; `metrics/fence-stats.json` is the public corpus-stats artifact |
 | 6 | first-wave plan plus six owner-review drafts prepared (ssh-audit, sqlite-utils, buku, jc, litecli, yq); nothing sent before owner review |
-| 7 | Show HN and full 1,294-word longform drafts exist with corrected corpus counts; owner voice/edit pass still required |
+| 7 | Show HN, full longform, r/Python and social-thread drafts exist with corrected corpus counts; owner voice/edit pass still required |
 | 8 | quickstart and exact-commit rehearsal are green through `e6e48403` (`52199470123`); landing update is in pyscriptc PR #2633, with its comparison copy refreshed to the exact `e6e48403` measurements, the corpus count corrected to 97 assessed / 77 behavioral-validation verdicts, and desktop/mobile renders verified |
 | 9 | verified as a no-op: the GitHub language endpoint already reports Python as the dominant language by a wide margin, so no `.gitattributes` PR is needed |
 
