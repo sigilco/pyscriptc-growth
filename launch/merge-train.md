@@ -74,6 +74,16 @@ one new differential probe, has no generated-artifact intervention, and its pair
 checks are clean against #2681, #2683, #2704 and #2705. It can join the consumer-first tail after
 #2705, subject to fresh CI after the base moves.
 
+Consumer-first combined-tree validation, current master `e6e48403`: a scratch merge of #2681 through
+#2686 in numeric order plus #2704, #2705 and #2706 needed only the documented `_exprs` census-pin
+regeneration to the measured combined value 152. The resulting tree passes 77 targeted tests with 1
+skip, including the string/unicode/slice, scalar-list, wasm and census selection. Its allocation-churn,
+reverse-unicode and slice-scan probes are byte-exact against pinned CPython on stdout, stderr and exit
+0 natively and under wasmtime. The exact #2674 one-million-character repro exits 0 in 0.03 seconds
+with 2,944 KB peak RSS natively. A five-million multiply-add repeat loop measures about 331M
+multiply-adds/s under wasmtime and 621M/s natively on the combined tree, so the numeric-access part of
+#2677 is no longer the 27-43M/s shape reported before #2682.
+
 2026-12-28 validation: a fresh latest-check scan still shows all 35 open, mergeable and green after
 discarding superseded authorship-guard attempts. The macOS embed cancellation on #2656 has also been
 rerun successfully, leaving no live cancellation in the train.
