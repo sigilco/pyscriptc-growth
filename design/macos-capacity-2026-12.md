@@ -50,7 +50,9 @@ that every individual lane acquires a runner. The next serial retry, `1620173635
 20:32:30Z, started at 20:42:33Z and completed successfully at 20:45:21Z, so a solitary retry can still
 win the pool outside the worst peak. The following serial retry, #2714's `162025031502`, again queued
 from 20:45:46Z to 21:00:47Z and was cancelled with zero steps, so success remains a lottery rather
-than a stable post-peak window.
+than a stable post-peak window. #2710's `162034155334` then queued at 21:01:44Z, started at
+21:11:46Z and completed successfully at 21:14:01Z. Serial retries do eventually clear lanes, but each
+one can cost a 15-minute lottery ticket.
 
 This is also a public GitHub-hosted-runner capacity pattern, not a repository-local defect. GitHub
 [community discussion #211885](https://github.com/orgs/community/discussions/211885) and [actions/runner issue #4833](https://github.com/actions/runner/issues/4833) describe the same shape: macOS ARM64 jobs
