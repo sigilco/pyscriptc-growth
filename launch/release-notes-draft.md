@@ -79,6 +79,10 @@ https://github.com/sigilco/pyscriptc-growth
   already know, so loops such as `rest = rest[50:]` do not rescan every fresh backing. A
   300,000-codepoint mixed-width receipt moves from 0.204 seconds to 0.046 seconds under wasmtime and
   from 0.136 seconds to 0.056 seconds natively.
+- **String-slice comparisons** (#2707): step-1 forms such as `s[i:i + 10] == needle` compare the
+  contiguous UTF-8 range in place rather than allocating and copying the slice first. The
+  one-million-character consumer-shaped receipt moves from 0.067 seconds to 0.037 seconds natively
+  and from 0.121 seconds to 0.068 seconds under wasmtime.
 - **Reverse substring scans** (#2683): `str.rfind` and `bytes.rfind` scan from the end, removing the
   quadratic backward-search exposure while preserving overlapping-match and range semantics.
 - **WASI binding ABI and reactor size** (#2684): `ps_bind_alloc` now uses the pointer-width carrier
