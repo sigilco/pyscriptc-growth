@@ -5,8 +5,10 @@ Python CLI tools, byte-compare their behavior against the CPython oracle, and pu
 
 ## What's here
 
-- `spikes/` — one directory per validated project: behavioral verdict, byte-exactness evidence,
-  baseline vs compiled metrics (size, cold start, RSS), fences hit, honest caveats.
+- `spikes/` — deep-dive directories with behavioral verdicts, byte-exactness evidence,
+  baseline vs compiled metrics (size, cold start, RSS), fences hit and honest caveats. The complete
+  event ledger is `metrics/spike-outcomes.jsonl`; newer force-island validations may appear there
+  before they receive a full deep-dive directory.
 - `metrics/` — rolling statistics across the corpus: fence frequency (which missing language
   surfaces block the most projects), outcome distribution, ROI aggregates.
 - `project-queue.json` — the candidate queue, 1200+ Python CLI projects discovered through
