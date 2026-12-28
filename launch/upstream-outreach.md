@@ -41,6 +41,7 @@ the FIRST issue before any are sent — tone is set once, correctly.
 - `upstream-issues/buku.md` is prepared as a wave-1 review draft behind the same gates.
 - `upstream-issues/jc.md` is prepared as a wave-1 review draft behind the same gates.
 - `upstream-issues/litecli.md` is prepared as a wave-1 review draft behind the same gates.
+- `upstream-issues/yq.md` is prepared as a wave-1 review draft behind the same gates. It should be posted as a comment on the existing upstream binary-request issue, not as a new issue.
 - `upstream-issues/yt-dlp.md` is a measurement-only draft outside wave 1 under the anti-goal above. Hold it unless the owner deliberately overrides that anti-goal after launch.
 
 ## Receptivity evidence (gathered 2026-12-25)
@@ -55,6 +56,7 @@ the FIRST issue before any are sent — tone is set once, correctly.
   measurements-first and explicitly opt-in. keep in wave 1 but expect nothing; the cost of a
   polite no is zero.
 - buku: pip-only, no binary assets, 7 open issues (very responsive maintainer), binary gap real.
+- yq: strong tracker evidence refreshed 2026-12-28. `kislyuk/yq#14` is an open self-contained-binary request from 2018, and recent releases carry wheels rather than binaries. The validated build needs no vendor patching, but cold start and RSS are honest regressions, so outreach belongs as a comment on #14 rather than a new issue.
 - watson: 129 open issues — maintainer bandwidth questionable, deprioritize within wave 1.
 - pgcli/litecli: dbcli org is pipx-oriented, professional. the pitch there is pipx-adjacent
   (no-python-needed installs). medium.
