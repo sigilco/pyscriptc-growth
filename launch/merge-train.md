@@ -81,7 +81,8 @@ scratch merge in consumer-first order regenerates that pin to the measured combi
 passes the six focused slice-compare/runtime-declaration tests. Its rerun is fully green including
 `ci-ok`, so it can join the tail after #2706 subject to the same fresh-CI rule. By contrast, the
 #2705 and #2706 full-workflow reruns still produced zero-step macOS job cancellations, so those two
-need a later capacity retry rather than code repair.
+needed a later capacity retry rather than code repair. The retry has now made #2705 fully green
+including `ci-ok`; #2706 is substantively green with its final zig lane still running.
 
 Consumer-first combined-tree validation, current master `e6e48403`: a scratch merge of #2681 through
 #2686 in numeric order plus #2704, #2705 and #2706 needed only the documented `_exprs` census-pin
