@@ -1,0 +1,35 @@
+# macOS CI capacity after the shard migration
+
+Date: 2026-12-28
+Status: owner decision needed; no workflow change made here
+
+## Evidence
+
+Issue #1946 moved the three full unit shards from `macos-26` to `ubuntu-24.04`. That fixed the
+required shard bottleneck and concentrated the genuinely Darwin-specific coverage in the small
+`macos-platform` lane. Two macOS jobs remain in each compiler-relevant PR generation:
+
+1. `macos platform tests`
+2. `mobile archives and link-checks (macos-26, android)` (despite the display name, the macOS cell
+   skips Android and builds the Apple archives; Android runs in the Ubuntu cell)
+
+On 2026-12-28 these two lanes repeatedly sat in the hosted-runner queue until GitHub cancelled them
+before their first step. The cancellation appeared on #2705, #2706, #2708 and #2709. `ci-ok`
+correctly treated the abandoned parents as failures. `rerun-failed-jobs` eventually made #2705 fully
+green, so this is capacity starvation rather than a product failure, but the retry loop is manual and
+each retry adds more demand to the same scarce pool.
+
+## Decision options
+
+| option | coverage effect | queue effect | cost/shape |
+|---|---|---|---|
+| combine both Apple-only responsibilities into one serial macOS job | none | halves concurrent macOS demand per PR | longer single-lane wall time, fewer runner slots |
+| keep separate jobs but move them to an older macOS image | uncertain, depends on Xcode/SDK requirements | uncertain | may reduce queue pressure, may lose current-sdk coverage |
+| make one lane informational or nightly | weakens PR coverage | halves demand | simplest, but hides regressions until later |
+| status quo plus manual retries | none | no reduction | operationally expensive and nondeterministic |
+
+Recommendation: combine the two Apple-only responsibilities into one serial macOS job. It preserves
+coverage, follows the #1946 direction (spend scarce macOS capacity only where Darwin is required),
+and halves the number of queued macOS jobs per PR. The separate Ubuntu Android cell should stay as
+it is.
+
