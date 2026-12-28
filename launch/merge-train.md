@@ -98,9 +98,11 @@ multiply-adds/s under wasmtime and 621M/s natively on the combined tree, so the 
 discarding superseded authorship-guard attempts. The macOS embed cancellation on #2656 has also been
 rerun successfully, leaving no live cancellation in the train.
 
-Release-critical candidate #2709 is independent of the compiler and consumer tail. It touches only
-`release.yml` and the release-only step tests, so its pairwise ordering is trivial. It should join
-before the next rc because it pins and verifies the draft-release tag for #2273.
+Release-critical candidates #2709 and #2710 are independent of the compiler and consumer tail.
+#2709 touches only `release.yml` and the release-only step tests; #2710 touches only `bench.yml`
+and the same test file. Their pairwise ordering is trivial apart from the shared test-file context.
+They should join before the next rc because #2709 pins and verifies the draft-release tag for #2273
+while #2710 keeps the same-tag bench race from dropping the release's benchmark assets.
 
 Registered-stack readiness at the same scan:
 
