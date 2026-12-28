@@ -63,6 +63,12 @@ clean against each of #2681 through #2686, including the two other `ps_rt.c` pat
 join the consumer-first path after #2686 without a generated-artifact intervention, subject to the
 normal fresh CI pass after the base moves.
 
+Follow-up wasm allocation candidate #2705 is independent of #2704 and the row stacks. It touches only
+`ps_objcore.zig` plus one new differential probe, so it has no generated-artifact intervention. A
+pairwise `git merge-tree` check against #2704 is clean. Subject to green CI, it can join the same
+consumer-first tail after #2704; keep the fresh-CI requirement because runtime object layout affects
+every target lane.
+
 2026-12-28 validation: a fresh latest-check scan still shows all 35 open, mergeable and green after
 discarding superseded authorship-guard attempts. The macOS embed cancellation on #2656 has also been
 rerun successfully, leaving no live cancellation in the train.

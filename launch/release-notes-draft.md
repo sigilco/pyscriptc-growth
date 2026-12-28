@@ -72,6 +72,9 @@ https://github.com/sigilco/pyscriptc-growth
 - **Reverse Unicode string walks** (#2704): descending indexing, slicing and negative-step slices on
   non-ASCII strings continue from the last code-point offset memo, moving a 20,000-step scan over a
   one-million-character string from 13.7 seconds to 0.0065 seconds natively in the rehearsal receipt.
+- **WASI allocation churn** (#2705): wasm targets skip the sanitizer-only ownership root-set hash and
+  mutex work, moving a one-million list-construction receipt from 0.1325 seconds to 0.0906 seconds
+  under wasmtime while native sanitizer anchoring stays unchanged.
 - **Reverse substring scans** (#2683): `str.rfind` and `bytes.rfind` scan from the end, removing the
   quadratic backward-search exposure while preserving overlapping-match and range semantics.
 - **WASI binding ABI and reactor size** (#2684): `ps_bind_alloc` now uses the pointer-width carrier

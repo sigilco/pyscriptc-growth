@@ -89,6 +89,14 @@ the hardening story is not uniform across targets. that is acceptable if it is
 explicit; it is not acceptable if documentation implies one security posture
 across every artifact.
 
+a related consolidation fact from the wasm performance lane: `ps_own` and
+`ps_disown` maintain a root-set hash table only so LeakSanitizer can see
+intentionally live objects. the table does not retain, release or participate
+in teardown. that makes it observability scaffolding rather than an ownership
+mechanism, and it should stay out of the trusted ARC design. skipping it on
+wasm, as PR #2705 does, does not weaken memory safety there; the security
+boundary remains correct ownership plus allocator corruption checks.
+
 ## observability consolidation
 
 Nim's `--expandArc` is the missing compiler-side lesson. pyscriptc already has
