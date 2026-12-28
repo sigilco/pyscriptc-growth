@@ -118,7 +118,9 @@ than the frozen pull-request event payload. A duplicate opened as #2713 was clos
 Performance stack #2715 (#2682, then #2714) is the numeric list-access lane. #2682 was already
 fully green before stacking. #2714 adds scalar list writes with exact negative-index and IndexError
 behavior, keeps live membership indexes valid, and measures about 10x faster native plus about 7x
-under wasmtime on write-dominated loops. It is release-adjacent performance scope, not release
+under wasmtime on write-dominated loops. Its pairwise merge with #2707 has clean source hunks; the
+only textual conflict is the generated `_exprs` census pin, so whichever lands second regenerates
+that pin rather than hand-merging it. It is release-adjacent performance scope, not release
 critical path unless the owner accepts the consumer-performance cluster.
 
 Registered-stack readiness at the same scan:
