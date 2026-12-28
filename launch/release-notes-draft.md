@@ -1,6 +1,6 @@
 # Release notes draft: v0.13.2 (or whatever the cut is numbered)
 
-*Drafted 2026-12-27 against master `0db088ef`, the exact commit with the green v0.13.2 rehearsal.
+*Drafted 2026-12-28 against master `e6e48403`, the exact commit with the green v0.13.2 rehearsal.
 Regenerate the commit list at cut time.*
 
 ## Headline
@@ -56,6 +56,10 @@ https://github.com/sigilco/pyscriptc-growth
 - **WASI invocation discoverable** (#2579): `build --help` and getting-started now carry the exact
   wasm32 WASI target spellings, the required `--emit bin`, the wasmtime invocation, and the
   native-only/browser boundary.
+- **Browser-callable WASI libraries** (#2667): `--emit lib --target wasm32-wasi-musl` now uses the
+  wasm runtime object set instead of desktop objects that import `fork`/`execvp`, and writes a
+  `libpyscriptc.wasm` reactor whose typed exports a web host can call after `_initialize()` and
+  `ps_bind_init()`.
 
 ## Native lane increments
 
