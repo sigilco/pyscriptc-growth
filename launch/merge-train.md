@@ -101,7 +101,7 @@ rerun successfully, leaving no live cancellation in the train.
 Release-critical candidates #2709 and #2710 are independent of the compiler and consumer tail.
 #2709 touches only `release.yml` and the release-only step tests; #2710 touches only `bench.yml`
 and the same test file. Their pairwise ordering is trivial apart from the shared test-file context.
-They should join before the next rc because #2709 pins and verifies the draft-release tag for #2273
+They should join before the next rc because #2709 pins, repairs and verifies the draft-release tag for #2273
 while #2710 keeps the same-tag bench race from dropping the release's benchmark assets.
 
 Registered-stack readiness at the same scan:
