@@ -35,3 +35,10 @@ it is. PR #2711 implements exactly that shape. The closest same-day measurement 
 risk small: on #2713 the separate Darwin lane took 6.5 minutes and the Apple archive lane 2.4 minutes,
 so the serial combined shape is about 9 minutes against the lane's 60-minute timeout.
 
+A second operational fact fell out of the retry loop: the cancellations are not random mid-run runner
+losses. On 2026-12-28 five Apple jobs across #2709, #2710 and #2711 were retried together; every one
+sat queued for almost exactly 15 minutes and was then cancelled before its first step. Retrying several
+PRs at once therefore recreates the starvation even when each individual PR is small. Until #2711 or an
+equivalent lands, the retry policy is serial: rerun one Apple lane, wait for it to start or finish, then
+retry the next.
+
