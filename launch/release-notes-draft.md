@@ -61,6 +61,25 @@ https://github.com/sigilco/pyscriptc-growth
   `libpyscriptc.wasm` reactor whose typed exports a web host can call after `_initialize()` and
   `ps_bind_init()`.
 
+## Contingent consumer-patch entries (not yet merged; delete this section if excluded)
+
+- **String and bytes ownership** (#2681): element reads and slice comparisons release the input
+  references and slice temporaries they touch, so long-running native and WASI services no longer
+  grow linearly when scanning large strings or byte strings.
+- **Scalar list reads** (#2682): `list[int]`, `list[float]` and `list[bool]` element reads use an
+  inline bounds-checked lane in the native and MIR emitters, removing the per-access call cost from
+  numeric inner loops while preserving negative-index and `IndexError` behavior.
+- **Reverse substring scans** (#2683): `str.rfind` and `bytes.rfind` scan from the end, removing the
+  quadratic backward-search exposure while preserving overlapping-match and range semantics.
+- **WASI binding ABI and reactor size** (#2684): `ps_bind_alloc` now uses the pointer-width carrier
+  that `ps_bind_free` already consumed, so wasm32 hosts pass ordinary JavaScript numbers rather than
+  BigInt at the allocation boundary; shipped wasm libraries also strip debug sections during linking.
+- **Ranged affix tests and object reverse** (#2685): `startswith` and `endswith` accept CPython's
+  start and end bounds for strings and bytes, and `list.reverse()` accepts lists of user-class
+  objects.
+- **Optional dynamic values** (#2686): `object | None` uses the existing dynamic-value representation,
+  so optional JSON-loader style values can narrow and return `None` without the old lowering fence.
+
 ## Native lane increments
 
 - sys.getrefcount lowering (#2486); enum member `.value` through variables (#2475);
