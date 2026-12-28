@@ -66,4 +66,7 @@ but not committed, so the repository-side mitigation remains reducing queued App
   21:38:26Z to 21:54:46Z, both cancelled with no runner assigned. Those two lanes are parallel by
   construction until #2711 lands, so a stacked compiler PR can recreate the starvation pattern on
   its own. The Linux mobile cell in the same matrix started in 78 seconds and passed.
+- #2716's first serial retry of the mobile cell, `162072122761`, again queued the full cancellation
+  window: 22:08:39Z to 22:23:40Z with no runner assigned. This was a solitary retry, so zero competing
+  repository demand still did not guarantee placement during the peak window.
 
