@@ -126,8 +126,9 @@ candidate `work/scalar-list-appends` extends the same lane for spare-capacity sc
 scratch integration behind the consumer cluster through #2707 plus #2714 needed only that generated
 pin regeneration (combined measured `_exprs` value 160), then passed 308 focused tests with 10
 skips, the scalar-write differential probe as `MATCH`, the census pin test, lint, and the new
-`numeric:refill` scaling receipt byte-matched against CPython. The candidate stays unopened while
-the serial #2709 Apple retry owns the macOS queue.
+`numeric:refill` scaling receipt byte-matched against CPython. The exact #2674 one-million-character
+repro still exits 0 in that integrated tree: 0.03s and 2,944 KB peak RSS natively, 0.08s and 33,808 KB
+under wasmtime. The candidate stays unopened while the serial #2709 Apple retry owns the macOS queue.
 
 Registered-stack readiness at the same scan:
 
