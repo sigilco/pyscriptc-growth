@@ -43,7 +43,7 @@ Proof hierarchy, strongest first:
 | 3 | tap formula and checksum bump script exist; running the bump waits for the release tag |
 | 4 | mise verified working through `github:sigilco/pyscriptc` with no registry PR; aqua entry remains prepared but unsent by design |
 | 5 | done; `metrics/fence-stats.json` is the public corpus-stats artifact |
-| 6 | first-wave plan plus five owner-review drafts prepared (ssh-audit, sqlite-utils, buku, jc, litecli); nothing sent before owner review |
+| 6 | first-wave plan plus six owner-review drafts prepared (ssh-audit, sqlite-utils, buku, jc, litecli, yq); nothing sent before owner review |
 | 7 | drafts exist; owner voice/edit pass still required |
 | 8 | quickstart and exact-commit rehearsal are green through `e6e48403` (`52199470123`); landing update is in pyscriptc PR #2633 |
 | 9 | verified as a no-op: the GitHub language endpoint already reports Python as the dominant language by a wide margin, so no `.gitattributes` PR is needed |

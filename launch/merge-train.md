@@ -61,6 +61,18 @@ consumer-first integration path rather than proof of the post-train order.
 discarding superseded authorship-guard attempts. The only live cancellation was the macOS embed lane on
 #2656, and that lane has been rerun.
 
+Registered-stack readiness at the same scan:
+
+- Runtime ABI seam stack #2612 (#2602, #2611, #2615, #2617, #2621, #2623, #2625, #2629, #2631):
+  every layer is mergeable with checks green bottom-to-top.
+- Lowering-row stack #2672 (#2664 through #2703): #2664 through #2695 and #2697 are mergeable with
+  checks green. #2696 and #2698 through #2703 fail only the stale `re.sub` stubs-registry artifact
+  that is repaired in #2695; their branches predate that lower-stack repair. Do not cherry-pick the
+  repair upward. If the owner approves the stack, merge from the bottom and let GitHub restack the
+  upper rows onto the repaired base before evaluating them.
+- ARC hardening PR #2557 is outside the registered stacks, mergeable and green, but remains
+  post-release scope under the freeze unless the owner widens v0.13.2.
+
 Practical consequence: do not batch-merge the whole list blindly. Merge serially, rebase the next
 PR after each landing, regenerate generated artifacts at the points above, and wait for the
 required checks after every rebase. Most intervention points touch compiler files, so treat the
