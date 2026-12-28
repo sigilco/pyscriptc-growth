@@ -57,7 +57,7 @@ Proof hierarchy, strongest first:
 5. Decide whether #2711 joins before the next implementation batch. It is not release content, but it keeps the same Apple coverage while halving the number of scarce macOS jobs each PR queues.
 6. Decide whether #2709 and #2710 join before the next rc. #2709 is fully green and pins, repairs and verifies the GitHub draft-release tag for #2273; #2710 is also fully green and makes the bench workflow wait for that draft instead of dropping the bench assets during the same-tag race. A third small release-workflow repair is now pyscriptc PR #2717 (`92d2cac4`): v0.13.1's checksum manifest duplicated each runtime row because the shell glob already covered those files. A scratch merge behind #2709 is conflict-free and passes 11/11 release-step tests.
 7. Configure `RELEASE_TOKEN` or plan to push the rc tag manually; the exact-commit rehearsal for `e6e48403` is green, and any later merge still requires the same rehearsal refresh.
-8. Cut `v0.13.2-rc.1`, verify the produced artifact shape, then cut stable v0.13.2.
+8. Cut `v0.13.2-rc.1`, verify the produced artifact shape with `python3 launch/bench/verify_release_assets.py v0.13.2-rc.1`, then cut stable v0.13.2.
 9. Review the landing-page PR and the first upstream issue before anything public goes out.
 10. After the GitHub release assets exist, run `scripts/bump-pyscriptc 0.13.2` in `homebrew-tap`, test the formula, and push it. The bump script was validated against the published v0.13.1 asset set on 2026-12-28: it found all four required binaries and left the already-current formula unchanged.
 
