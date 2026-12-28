@@ -78,8 +78,10 @@ Follow-up slice-comparison candidate #2707 is likewise independent of the row st
 `git merge-tree` checks are clean against #2683 through #2686 and #2704 through #2706. Against #2681
 and #2682 the only textual conflict is the generated `_exprs` census pin, never a source hunk; a
 scratch merge in consumer-first order regenerates that pin to the measured combined value 159 and
-passes the six focused slice-compare/runtime-declaration tests. It can join the tail after #2706,
-subject to green CI and the same fresh-CI rule.
+passes the six focused slice-compare/runtime-declaration tests. Its rerun is fully green including
+`ci-ok`, so it can join the tail after #2706 subject to the same fresh-CI rule. By contrast, the
+#2705 and #2706 full-workflow reruns still produced zero-step macOS job cancellations, so those two
+need a later capacity retry rather than code repair.
 
 Consumer-first combined-tree validation, current master `e6e48403`: a scratch merge of #2681 through
 #2686 in numeric order plus #2704, #2705 and #2706 needed only the documented `_exprs` census-pin
