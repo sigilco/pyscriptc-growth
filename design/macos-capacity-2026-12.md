@@ -31,5 +31,7 @@ each retry adds more demand to the same scarce pool.
 Recommendation: combine the two Apple-only responsibilities into one serial macOS job. It preserves
 coverage, follows the #1946 direction (spend scarce macOS capacity only where Darwin is required),
 and halves the number of queued macOS jobs per PR. The separate Ubuntu Android cell should stay as
-it is. PR #2711 implements exactly that shape.
+it is. PR #2711 implements exactly that shape. The closest same-day measurement makes the timeout
+risk small: on #2713 the separate Darwin lane took 6.5 minutes and the Apple archive lane 2.4 minutes,
+so the serial combined shape is about 9 minutes against the lane's 60-minute timeout.
 
