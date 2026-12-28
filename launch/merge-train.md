@@ -48,6 +48,10 @@ taking #2663's four-WASI-target `--emit bin` paragraph, then regenerate the `pys
 census pin. The #2516 span-synthesis fix needs no post-train candidate: #2584 already carries it as
 the first PR in the train.
 
+2026-12-28 validation: a fresh latest-check scan still shows all 35 open, mergeable and green after
+discarding superseded authorship-guard attempts. The only live cancellation was the macOS embed lane on
+#2656, and that lane has been rerun.
+
 Practical consequence: do not batch-merge the whole list blindly. Merge serially, rebase the next
 PR after each landing, regenerate generated artifacts at the points above, and wait for the
 required checks after every rebase. Most intervention points touch compiler files, so treat the
