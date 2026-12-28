@@ -89,6 +89,9 @@ https://github.com/sigilco/pyscriptc-growth
   inline bounds-checked lane in both emitters while preserving exact negative-index, `IndexError`
   and live membership-index behavior. Write-dominated numeric loops measure about 10x faster
   natively and about 7x faster under wasmtime.
+- **Scalar list appends** (#2716): appending to a flat numeric list with spare capacity stores the
+  scalar cell in line, while growth and live membership indexes keep the runtime path. Refill-style
+  numeric buffers measure about 2.5x faster natively and about 3x faster under wasmtime.
 - **Reverse substring scans** (#2683): `str.rfind` and `bytes.rfind` scan from the end, removing the
   quadratic backward-search exposure while preserving overlapping-match and range semantics.
 - **WASI binding ABI and reactor size** (#2684): `ps_bind_alloc` now uses the pointer-width carrier

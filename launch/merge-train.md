@@ -116,20 +116,19 @@ as #2712 was closed without merging.
 #2619 already removes the repeated stale-authorship artifact by reading the current PR body rather
 than the frozen pull-request event payload. A duplicate opened as #2713 was closed without merging.
 
-Performance stack #2715 (#2682, then #2714) is the numeric list-access lane. #2682 was already
-fully green before stacking. #2714 adds scalar list writes with exact negative-index and IndexError
-behavior, keeps live membership indexes valid, and measures about 10x faster native plus about 7x
-under wasmtime on write-dominated loops. Its pairwise merge with #2707 has clean source hunks; the
-only textual conflict is the generated `_exprs` census pin, so whichever lands second regenerates
-that pin rather than hand-merging it. It is release-adjacent performance scope, not release
-critical path unless the owner accepts the consumer-performance cluster. The pushed append
-candidate `work/scalar-list-appends` extends the same lane for spare-capacity scalar appends; its
-scratch integration behind the consumer cluster through #2707 plus #2714 needed only that generated
-pin regeneration (combined measured `_exprs` value 160), then passed 308 focused tests with 10
-skips, the scalar-write differential probe as `MATCH`, the census pin test, lint, and the new
-`numeric:refill` scaling receipt byte-matched against CPython. The exact #2674 one-million-character
-repro still exits 0 in that integrated tree: 0.03s and 2,944 KB peak RSS natively, 0.08s and 33,808 KB
-under wasmtime. The candidate stays unopened while the serial #2709 Apple retry owns the macOS queue.
+Performance stack #2715 (#2682, then #2714, then #2716) is the numeric list-access lane. #2682 was
+already fully green before stacking. #2714 adds scalar list writes with exact negative-index and
+IndexError behavior, keeps live membership indexes valid, measures about 10x faster native plus about
+7x under wasmtime on write-dominated loops, and is now fully green including `ci-ok` after the serial
+Apple retry. Its pairwise merge with #2707 has clean source hunks; the only textual conflict is the
+generated `_exprs` census pin, so whichever lands second regenerates that pin rather than hand-merging
+it. It is release-adjacent performance scope, not release critical path unless the owner accepts the
+consumer-performance cluster. #2716 extends the same lane for spare-capacity scalar appends; its
+scratch integration behind the consumer cluster through #2707 plus #2714 needed only that generated pin
+regeneration (combined measured `_exprs` value 160), then passed 308 focused tests with 10 skips, the
+scalar-write differential probe as `MATCH`, the census pin test, lint, and the new `numeric:refill`
+scaling receipt byte-matched against CPython. The exact #2674 one-million-character repro still exits 0
+in that integrated tree: 0.03s and 2,944 KB peak RSS natively, 0.08s and 33,808 KB under wasmtime.
 
 Registered-stack readiness at the same scan:
 
