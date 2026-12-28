@@ -82,7 +82,8 @@ passes the six focused slice-compare/runtime-declaration tests. Its rerun is ful
 `ci-ok`, so it can join the tail after #2706 subject to the same fresh-CI rule. By contrast, the
 #2705 and #2706 full-workflow reruns still produced zero-step macOS job cancellations, so those two
 needed a later capacity retry rather than code repair. The retries have now made both fully green
-including `ci-ok`.
+including `ci-ok`. #2708 is also fully green including `ci-ok` after its census-pin repair and the
+same capacity retry.
 
 Consumer-first combined-tree validation, current master `e6e48403`: a scratch merge of #2681 through
 #2686 in numeric order plus #2704, #2705 and #2706 needed only the documented `_exprs` census-pin
