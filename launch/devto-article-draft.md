@@ -1,4 +1,4 @@
-# dev.to / blog long-form draft: "We ran 100 real Python programs through a compiler and diffed them against CPython"
+# dev.to / blog long-form draft: "We ran 97 real Python projects through a compiler; 77 matched CPython on the tested surface"
 
 Structure (1500-2000 words, evidence-dense, zero hype):
 

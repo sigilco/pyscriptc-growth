@@ -12,7 +12,7 @@ with the native lane as roadmap upside, never the headline. Concrete deltas:
   "pyscriptc packages real Python programs, including fastapi, yt-dlp and the openai SDK, as single
   files that start in milliseconds and never unpack themselves to a temp dir. A growing typed subset
   also compiles straight to machine code."
-- ADD the proof hook under the fold: "More than 100 real programs validated against CPython:
+- ADD the proof hook under the fold: "97 real projects assessed, 77 behaviorally validated against CPython:
   stdout, stderr and exit semantics on the tested surface, including error paths where tested.
   The corpus is public."
 

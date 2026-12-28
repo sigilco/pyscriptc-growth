@@ -8,13 +8,13 @@ concentration — one day, everything at once).
 ## The story (honest frame, adversarially reviewed)
 
 Lead: "PyInstaller without the unpacking tax." One file, same CPython semantics, no per-launch
-tempdir extraction, faster warm starts — proven by byte-exact oracle diffs across 100+ real
-programs. Size, RSS and first-run cold results are reported exactly as measured, including the
+tempdir extraction, faster warm starts — supported by a public corpus where 97 distinct projects
+were assessed and 77 reached behavioral-validation verdicts. Size, RSS and first-run cold results are reported exactly as measured, including the
 honest losses. The native-subset compiler is the roadmap upside, mentioned honestly, never the headline.
 
 Proof hierarchy, strongest first:
-1. The corpus: 100+ real CLIs, byte-exact stdout/stderr/exit semantics vs the CPython oracle,
-   methodology fully public in this repo.
+1. The corpus: 97 distinct projects assessed, 77 behavioral-validation verdicts, methodology fully
+   public in this repo.
 2. The head-to-head table: pyscriptc vs PyInstaller on 3 reference apps (size, first-run cold,
    warm start, RSS) — measured, not asserted. SEE comparison-methodology.md — MUST exist before launch.
 3. Marquee conversions: yt-dlp bit-identical media downloads; fastapi+pydantic rust-core inside
