@@ -129,6 +129,8 @@ regeneration (combined measured `_exprs` value 160), then passed 308 focused tes
 scalar-write differential probe as `MATCH`, the census pin test, lint, and the new `numeric:refill`
 scaling receipt byte-matched against CPython. The exact #2674 one-million-character repro still exits 0
 in that integrated tree: 0.03s and 2,944 KB peak RSS natively, 0.08s and 33,808 KB under wasmtime.
+#2716's first CI run passed every runnable lane; its only red is the intentional `ci-ok` aggregate
+over the two zero-step Apple cancellations recorded in `design/macos-capacity-2026-12.md`.
 
 Registered-stack readiness at the same scan:
 
