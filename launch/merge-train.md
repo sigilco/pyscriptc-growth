@@ -122,3 +122,8 @@ Practical consequence: do not batch-merge the whole list blindly. Merge serially
 PR after each landing, regenerate generated artifacts at the points above, and wait for the
 required checks after every rebase. Most intervention points touch compiler files, so treat the
 full-matrix reruns as part of the merge-train cost.
+
+Follow-up slice evaluation-order candidate #2708 is independent of the consumer and row stacks.
+Pairwise `git merge-tree` checks are clean against #2681 through #2686 and #2704 through #2707.
+It corrects a pre-existing CPython-order divergence rather than a performance shape, so it should not
+be folded into #2707; if accepted, it can join the tail after the consumer-performance cluster.
