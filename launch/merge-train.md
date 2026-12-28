@@ -121,7 +121,13 @@ behavior, keeps live membership indexes valid, and measures about 10x faster nat
 under wasmtime on write-dominated loops. Its pairwise merge with #2707 has clean source hunks; the
 only textual conflict is the generated `_exprs` census pin, so whichever lands second regenerates
 that pin rather than hand-merging it. It is release-adjacent performance scope, not release
-critical path unless the owner accepts the consumer-performance cluster.
+critical path unless the owner accepts the consumer-performance cluster. The pushed append
+candidate `work/scalar-list-appends` extends the same lane for spare-capacity scalar appends; its
+scratch integration behind the consumer cluster through #2707 plus #2714 needed only that generated
+pin regeneration (combined measured `_exprs` value 160), then passed 308 focused tests with 10
+skips, the scalar-write differential probe as `MATCH`, the census pin test, lint, and the new
+`numeric:refill` scaling receipt byte-matched against CPython. The candidate stays unopened while
+the serial #2709 Apple retry owns the macOS queue.
 
 Registered-stack readiness at the same scan:
 
