@@ -42,6 +42,12 @@ PRs at once therefore recreates the starvation even when each individual PR is s
 equivalent lands, the retry policy is serial: rerun one Apple lane, wait for it to start or finish, then
 retry the next.
 
+A later same-evening serial retry strengthens that reading: #2709's Apple archive job `162008171443`
+was the only Apple lane this session retried, yet it still sat queued from 20:16:53Z to 20:31:54Z
+and was cancelled with zero steps. Even a single repository job can lose the capacity lottery during
+the peak; reducing the number of queued jobs is still the right mitigation, but it is not a guarantee
+that every individual lane acquires a runner.
+
 This is also a public GitHub-hosted-runner capacity pattern, not a repository-local defect. GitHub
 [community discussion #211885](https://github.com/orgs/community/discussions/211885) and [actions/runner issue #4833](https://github.com/actions/runner/issues/4833) describe the same shape: macOS ARM64 jobs
 sit queued for about 15 minutes, are cancelled before the first step, and report runner acquisition
