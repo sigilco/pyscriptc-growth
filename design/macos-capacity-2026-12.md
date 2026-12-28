@@ -42,3 +42,9 @@ PRs at once therefore recreates the starvation even when each individual PR is s
 equivalent lands, the retry policy is serial: rerun one Apple lane, wait for it to start or finish, then
 retry the next.
 
+This is also a public GitHub-hosted-runner capacity pattern, not a repository-local defect. GitHub
+community discussion #211885 and actions/runner issue #4833 describe the same shape: macOS ARM64 jobs
+sit queued for about 15 minutes, are cancelled before the first step, and report runner acquisition
+failure during capacity peaks. Public answers in December 2026 say additional Mac capacity is planned
+but not committed, so the repository-side mitigation remains reducing queued Apple jobs per PR.
+
