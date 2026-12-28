@@ -34,6 +34,13 @@ def release(tag: str, repo: str) -> dict:
     url = f"https://api.github.com/repos/{repo}/releases/tags/{tag}"
     request = Request(url, headers={"Accept": "application/vnd.github+json"})
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not token:
+        try:
+            token = subprocess.run(
+                ["gh", "auth", "token"], capture_output=True, text=True, check=False, timeout=5
+            ).stdout.strip()
+        except (OSError, subprocess.TimeoutExpired):
+            token = ""
     if token:
         request.add_header("Authorization", f"Bearer {token}")
     with urlopen(request) as response:
