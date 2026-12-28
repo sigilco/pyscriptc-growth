@@ -110,6 +110,8 @@ macOS jobs per PR. It is not release content, but merging it before the next imp
 would reduce the manual retry loop documented in `design/macos-capacity-2026-12.md`.
 The smaller #2712 classifier fix is complementary: it keeps prose-only `ARCHITECTURE.md` edits out
 of the full matrix without weakening the conservative `.github/` classification.
+#2713 removes the repeated stale-authorship artifact by reading the current PR body rather than the
+frozen pull-request event payload.
 
 Registered-stack readiness at the same scan:
 
