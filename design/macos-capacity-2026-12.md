@@ -48,7 +48,9 @@ and was cancelled with zero steps. Even a single repository job can lose the cap
 the peak; reducing the number of queued jobs is still the right mitigation, but it is not a guarantee
 that every individual lane acquires a runner. The next serial retry, `162017363508`, queued at
 20:32:30Z, started at 20:42:33Z and completed successfully at 20:45:21Z, so a solitary retry can still
-win the pool outside the worst peak.
+win the pool outside the worst peak. The following serial retry, #2714's `162025031502`, again queued
+from 20:45:46Z to 21:00:47Z and was cancelled with zero steps, so success remains a lottery rather
+than a stable post-peak window.
 
 This is also a public GitHub-hosted-runner capacity pattern, not a repository-local defect. GitHub
 [community discussion #211885](https://github.com/orgs/community/discussions/211885) and [actions/runner issue #4833](https://github.com/actions/runner/issues/4833) describe the same shape: macOS ARM64 jobs
