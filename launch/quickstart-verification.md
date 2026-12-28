@@ -116,3 +116,15 @@ The exact quickstart chain passes on the owner-approved post-#2577/#2578 master:
 5. the same binary under `env -i`: correct output, rc=0
 
 This refreshes quickstart evidence for the v0.13.2 candidate after the owner-approved regex/hash and bool-ABI correctness merges.
+
+## Release-tree cold verification (2026-12-28, master e6e48403)
+
+The exact quickstart chain passes on current master after the browser-wasm library merge:
+
+1. clean `python:3.13` container, `pip install git+https://github.com/sigilco/pyscriptc.git@e6e484038782f9fca3483cea75514e99e220a19d`
+2. `python -m pyscriptc build app.py --skip-check --emit bin -o hello --embed-python bundle --onefile --strip-runtime`
+3. 14,028,462-byte `hello.onefile` produced successfully on the 3.13 host
+4. binary copied into `debian:bookworm-slim` with no python, pip, or venv: correct output, rc=0
+5. the same binary under `env -i`: correct output, rc=0
+
+This refreshes quickstart evidence for the current v0.13.2 candidate. The matching exact-commit release rehearsal was dispatched as run `52199470123` and is recorded separately once complete.

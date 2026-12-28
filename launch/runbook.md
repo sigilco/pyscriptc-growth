@@ -45,7 +45,7 @@ Proof hierarchy, strongest first:
 | 5 | done; `metrics/fence-stats.json` is the public corpus-stats artifact |
 | 6 | first-wave plan plus five owner-review drafts prepared (ssh-audit, sqlite-utils, buku, jc, litecli); nothing sent before owner review |
 | 7 | drafts exist; owner voice/edit pass still required |
-| 8 | quickstart verified through `e7ca2d51`; exact-commit rehearsal is green for `0db088ef`, but #2667 has since moved master to `e6e48403`; landing update is in pyscriptc PR #2633 |
+| 8 | quickstart verified through `e6e48403`; exact-commit rehearsal for `e6e48403` is running as `52199470123`; landing update is in pyscriptc PR #2633 |
 | 9 | verified as a no-op: the GitHub language endpoint already reports Python as the dominant language by a wide margin, so no `.gitattributes` PR is needed |
 
 ## Owner critical path
