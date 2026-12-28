@@ -1,7 +1,7 @@
 """Head-to-head measurement harness: pyscriptc onefile vs PyInstaller --onefile.
 
 Per launch/comparison-methodology.md: same machine, same hour, no warmup
-tricks. Measures size, first-run cold, warm cold median-of-20, peak RSS,
+tricks. Measures size, first-run cold, warm-start median-of-20, peak RSS,
 and strace tempdir-write counts for one binary per builder per app.
 
 Usage: measure.py spec.json out.json

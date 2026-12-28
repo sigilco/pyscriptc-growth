@@ -68,7 +68,7 @@ python -m pyscriptc compile vtree --force-island --skip-check --emit bin \
   --bundle-exclude pyrefly --bundle-exclude wcwidth --bundle-exclude requests -o OUT
 ```
 
-measurement harness: python, stdlib-only, /usr/bin/time -v for RSS, strace -f counting `O_CREAT` file creation under /tmp for the tempdir column, time.perf_counter for wall. the harness source lives in `bench/measure.py`, the invocation spec in `bench/spec.release.json`, and the per-cell raw numbers in `comparison-raw.json` alongside this file.
+measurement harness: python, stdlib-only, /usr/bin/time -v for RSS, strace -f counting `O_CREAT` file creation under /tmp for the tempdir column, time.perf_counter for wall. the harness source lives in `bench/measure.py`, the invocation spec in `bench/spec.release.json`, and the per-cell raw numbers in `comparison-raw.json` alongside this file. regenerate the raw file with `python3 launch/bench/measure.py launch/bench/spec.release.json launch/comparison-raw.json` after rebuilding the binaries at the paths in the spec.
 
 ## the friction cell that does not fit in a table
 

@@ -8,7 +8,7 @@
         "help_args": ["--help"]
       },
       "pyscriptc": {
-        "binary": "/tmp/bench-release/psc-hello/OUT.onefile",
+        "binary": "/tmp/bench-release/psc-hello/E6.onefile",
         "args": ["--name", "benchmark"],
         "time_args": ["--help"],
         "help_args": ["--help"]
@@ -22,7 +22,7 @@
         "help_args": ["--help"]
       },
       "pyscriptc": {
-        "binary": "/tmp/bench-release/psc-sqlite/OUT.onefile",
+        "binary": "/tmp/bench-release/psc-sqlite/E6.onefile",
         "args": [":memory:", "select 1"],
         "time_args": ["--help"],
         "help_args": ["--help"]
@@ -36,7 +36,7 @@
         "help_args": ["--help"]
       },
       "pyscriptc": {
-        "binary": "/tmp/bench-release/psc-ytdlp/OUT.onefile",
+        "binary": "/tmp/bench-release/psc-ytdlp/E6.onefile",
         "args": ["--enable-file-urls", "--simulate", "--dump-json", "file:///tmp/bench-release/test.mp4"],
         "time_args": ["--help"],
         "help_args": ["--help"]
