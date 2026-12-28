@@ -65,6 +65,15 @@ Registered-stack readiness at the same scan:
 
 - Runtime ABI seam stack #2612 (#2602, #2611, #2615, #2617, #2621, #2623, #2625, #2629, #2631):
   every layer is mergeable with checks green bottom-to-top.
+- Windows island stack #2658 (#2653, #2657): both layers are mergeable with checks green.
+- CI perf-gate stack #2642 (#2640, #2641): both layers are mergeable with checks green.
+- FFI link-input stack #2650 (#2647, #2649): #2647 is green and mergeable; #2649 is green but
+  conflicts with its parent branch, so it needs the normal ready-to-merge cascading restack, not an
+  early manual rebase.
+- ARC stage-3 stack #2598 (#2595, #2597, #2600): #2595 and #2597 are green and mergeable; #2600 is
+  green but conflicts with its parent branch, same cascading-restack rule.
+- Dynval stack #2558 (#2548, #2553): bottom #2548 conflicts with master even though its checks are
+  green; it stays post-release scope unless the owner widens scope and approves the restack cost.
 - Lowering-row stack #2672 (#2664 through #2703): #2664 through #2695 and #2697 are mergeable with
   checks green. #2696 and #2698 through #2703 fail only the stale `re.sub` stubs-registry artifact
   that is repaired in #2695; their branches predate that lower-stack repair. Do not cherry-pick the
