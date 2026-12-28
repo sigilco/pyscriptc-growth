@@ -58,8 +58,8 @@ the existing 144k line ceiling. This simulation does not include the 35-PR train
 consumer-first integration path rather than proof of the post-train order.
 
 2026-12-28 validation: a fresh latest-check scan still shows all 35 open, mergeable and green after
-discarding superseded authorship-guard attempts. The only live cancellation was the macOS embed lane on
-#2656, and that lane has been rerun.
+discarding superseded authorship-guard attempts. The macOS embed cancellation on #2656 has also been
+rerun successfully, leaving no live cancellation in the train.
 
 Registered-stack readiness at the same scan:
 
