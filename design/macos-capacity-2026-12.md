@@ -75,4 +75,7 @@ but not committed, so the repository-side mitigation remains reducing queued App
 - #2716's first serial retry of the Darwin lane, `162092271785`, queued 22:45:39Z to 23:00:40Z
   and was cancelled with no runner assigned. Even immediately after the mobile cell won placement,
   the second Apple responsibility did not inherit any queue advantage.
+- #2716's second serial retry of the Darwin lane, `162102712173`, queued at 23:05:45Z, started
+  at 23:15:48Z and succeeded at 23:23:00Z. With that, every Apple lane needed by #2716 is green;
+  the cost was two zero-step mobile losses plus one zero-step Darwin loss before placement.
 
