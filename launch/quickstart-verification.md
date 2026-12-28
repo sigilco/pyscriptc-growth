@@ -127,4 +127,4 @@ The exact quickstart chain passes on current master after the browser-wasm libra
 4. binary copied into `debian:bookworm-slim` with no python, pip, or venv: correct output, rc=0
 5. the same binary under `env -i`: correct output, rc=0
 
-This refreshes quickstart evidence for the current v0.13.2 candidate. The matching exact-commit release rehearsal was dispatched as run `52199470123` and is recorded separately once complete.
+This refreshes quickstart evidence for the current v0.13.2 candidate. The matching exact-commit release rehearsal completed green as run `52199470123`: https://github.com/sigilco/pyscriptc/actions/runs/52199470123.
