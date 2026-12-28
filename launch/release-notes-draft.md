@@ -83,6 +83,12 @@ https://github.com/sigilco/pyscriptc-growth
   contiguous UTF-8 range in place rather than allocating and copying the slice first. The
   one-million-character consumer-shaped receipt moves from 0.067 seconds to 0.037 seconds natively
   and from 0.121 seconds to 0.068 seconds under wasmtime.
+- **Slice evaluation order** (#2708): the object being sliced now evaluates before its bounds, so
+  side-effecting slice expressions follow CPython's observable order.
+- **Scalar list writes** (#2714): `list[int]`, `list[float]` and `list[bool]` element writes use an
+  inline bounds-checked lane in both emitters while preserving exact negative-index, `IndexError`
+  and live membership-index behavior. Write-dominated numeric loops measure about 10x faster
+  natively and about 7x faster under wasmtime.
 - **Reverse substring scans** (#2683): `str.rfind` and `bytes.rfind` scan from the end, removing the
   quadratic backward-search exposure while preserving overlapping-match and range semantics.
 - **WASI binding ABI and reactor size** (#2684): `ps_bind_alloc` now uses the pointer-width carrier
