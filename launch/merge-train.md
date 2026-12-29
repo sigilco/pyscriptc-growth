@@ -101,9 +101,12 @@ rerun successfully, leaving no live cancellation in the train.
 
 Release-critical candidates #2709 and #2710 are independent of the compiler and consumer tail.
 #2709 touches only `release.yml` and the release-only step tests; #2710 touches only `bench.yml`
-and the same test file. Their pairwise ordering is trivial apart from the shared test-file context.
-They should join before the next rc because #2709 pins, repairs and verifies the draft-release tag for #2273
-while #2710 keeps the same-tag bench race from dropping the release's benchmark assets. #2709 is fully
+and the same test file. They are not textually trivial: both add a `_named_run_script` helper with
+different signatures. The validated resolution keeps #2710's generic helper and passes `RELEASE_YML`
+as its first argument in #2709's test. With that resolution, #2709 + #2710 + #2717 merge cleanly and
+12/12 release-step tests pass. They should join before the next rc because #2709 pins, repairs and
+verifies the draft-release tag for #2273 while #2710 keeps the same-tag bench race from dropping the
+release's benchmark assets. #2709 is fully
 green including `ci-ok` after the successful serial Apple retry; #2710 is now fully green the same way.
 Release-critical candidate #2717 touches only `release.yml` and the same release-only test file. It
 prevents the v0.12/v0.13 duplicate runtime rows in `sha256sums.txt`; every runnable lane is green,
