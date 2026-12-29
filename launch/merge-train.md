@@ -198,3 +198,9 @@ Commit `8fe82b65` fixes both blocking and polling reads. Local validation after 
 compiled/interpreted wake receipt is byte-identical, the input protocol matrix is byte-identical,
 the resize receipt passes in both worlds, the vtlib xterm conformance corpus passes 64/64 in both
 worlds, and the compiler TUI harness passes 5/5.
+
+#2597 tuple-key review found a master-visible runtime correctness bug before merge: tuple keys containing
+`0.0` and `-0.0` compared equal but hashed differently, so the lookup raised `KeyError`. Commit
+`9d84edb6` normalizes zero before hashing and extends the differential probe. Validation: the native
+repro now prints CPython's `True`/`7`, the wasm32-wasi-musl repro matches, and `tuple_dict_keys` is a
+byte-exact differential `MATCH`. The stale pre-repair CI run was force-cancelled as superseded.
