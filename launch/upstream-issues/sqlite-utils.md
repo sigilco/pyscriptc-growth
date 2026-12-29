@@ -6,7 +6,7 @@ Hi. I have been checking a Python application packager,
 [pyscriptc](https://github.com/sigilco/pyscriptc), against real command-line programs, and
 sqlite-utils was one of the behavioral passes in the corpus.
 
-pyscriptc embeds a stock CPython runtime plus the package sources and locked dependency wheels
+pyscriptc embeds a stock CPython runtime plus the package sources and dependency closure
 into one file. The packaged program still runs on CPython with normal Python semantics. The user
 can copy one file to a machine without installing Python or creating a virtual environment.
 
@@ -28,7 +28,7 @@ launch.
 Behavioral validation:
 
 - insert, query and schema output byte-exact against the pip-installed oracle
-- `sqlite-utils --version` works because the locked wheel `.dist-info` metadata is carried
+- `sqlite-utils --version` works because the package `.dist-info` metadata is carried
 - the validation closure included click, click-default-group, pluggy, python-dateutil,
   sqlite-fts4, tabulate and tzdata
 
