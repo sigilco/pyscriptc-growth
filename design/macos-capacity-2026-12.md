@@ -87,4 +87,7 @@ but not committed, so the repository-side mitigation remains reducing queued App
 - At 01:16Z the repository had zero queued workflow runs, so exactly one further serial retry was
   opened for #2717 (`162165900110`). This is a capacity-probing retry after the queue emptied, not
   a parallel retry loop.
+- That capacity-probing retry worked: `162165900110` queued at 01:16:21Z, started at 01:26:25Z
+  and succeeded at 01:33:46Z. #2717 is fully green including `ci-ok`; the earlier losses remain
+  useful evidence because they were exact 15-minute zero-runner cancellations.
 
