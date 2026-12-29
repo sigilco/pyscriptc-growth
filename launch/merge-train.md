@@ -230,3 +230,5 @@ now running is #2592, #2597, #2607 and #2714. The current #2716 branch still pas
 matrix locally (10/10), so it remains review-clean behind #2714. The #2659 conflict with master was a
 mechanical adjacent-test conflict in `tests/test_ci_workflow.py`; the resolution keeps both the windows-wheel
 assertion and the merged architecture-prose assertion and passes 4/4 workflow tests.
+
+#2597 review found a second tuple-key correctness bug before merge: a tuple key containing NaN was unfindable immediately after insertion because packed float equality used `==` and NaN is unordered. Commit `888b391d` treats two NaNs with identical bits as the same key, the only reproducible value-semantics answer once packing copies the unboxed double, and extends the differential probe. Validation: native and wasm32-wasi-musl print the CPython same-key result `True`/`7`, `tests/test_mir_leaf.py` passes 191/191 and `tests/test_tuple_dict_keys.py` passes 12/12. The PR body now records the object-identity caveat. The stale pre-repair CI run was force-cancelled as superseded.
