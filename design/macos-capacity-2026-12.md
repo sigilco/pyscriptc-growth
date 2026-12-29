@@ -81,4 +81,7 @@ but not committed, so the repository-side mitigation remains reducing queued App
 - #2717's first `macos-platform` lane, `162113071061`, was created at 23:25:46Z and cancelled
   with no runner at 23:40:47Z. The sibling mobile cell started within two seconds and passed, so
   this was another capacity abandonment rather than a product failure; one serial retry was opened.
+- #2717's first serial retry of that lane, `162128677089`, likewise queued at 23:57:59Z and was
+  cancelled with no runner at 00:12:59Z. Further immediate retries are paused: the lane is otherwise
+  green, and the remaining red is GitHub hosted-runner scarcity rather than evidence about the patch.
 
