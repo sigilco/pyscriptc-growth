@@ -204,3 +204,8 @@ worlds, and the compiler TUI harness passes 5/5.
 `9d84edb6` normalizes zero before hashing and extends the differential probe. Validation: the native
 repro now prints CPython's `True`/`7`, the wasm32-wasi-musl repro matches, and `tuple_dict_keys` is a
 byte-exact differential `MATCH`. The stale pre-repair CI run was force-cancelled as superseded.
+
+Capacity triage 2026-12-29 09:20 UTC: force-cancelled the current full-CI runs of the milestone-`Future`
+lanes #2640, #2649 and #2659. This is queue prioritization, not a negative review: the v0.14 release
+repairs and correctness lanes were starved behind Future work, especially on the Windows runners. Those
+runs can be requeued when the v0.14 candidates are merged.
