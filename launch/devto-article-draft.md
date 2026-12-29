@@ -8,7 +8,7 @@ Python packaging tools all make the same promise: your program still works after
 
 We wanted the evidence to be the product of the validation work, not a screenshot in a launch post. So we built a public corpus around a simple rule: compile a real project, run the result next to the CPython oracle on the same inputs, and compare stdout, stderr and exit status. When the binary fails, that failure goes in the corpus too. The point is not to prove that pyscriptc never fails. It does. The point is that a reader can inspect exactly where it works, where it does not, and what kind of failure it is.
 
-The current reproducible count is 97 distinct projects assessed and 77 behavioral-validation verdicts. A behavioral-validation verdict means the tested surface was compared with CPython, including error paths where those paths were part of the test. The count comes from `metrics/project_counts.py` in the validation repository, not from a marketing spreadsheet: [corpus link].
+The current reproducible count is 97 distinct projects assessed and 77 behavioral-validation verdicts. A behavioral-validation verdict means the tested surface was compared with CPython, including error paths where those paths were part of the test. The count comes from `metrics/project_counts.py` in the validation repository, not from a marketing spreadsheet: https://github.com/sigilco/pyscriptc-growth.
 
 ## The packaging comparison
 
@@ -34,7 +34,7 @@ The losses are part of the table too. PyInstaller was smaller in every measured 
 
 The useful distinction is repeat-launch cost. If a command runs once a month, the difference is noise. If it runs inside editor integrations, shell pipelines, test harnesses, or automation that invokes the same tool repeatedly, paying the unpacking cost every time becomes visible.
 
-The full table, raw JSON, exact build commands and measurement harness are here: [comparison link].
+The full table, raw JSON, exact build commands and measurement harness are here: https://github.com/sigilco/pyscriptc-growth/blob/main/launch/comparison-table.md.
 
 ## Behavior first
 
@@ -79,10 +79,10 @@ pip install pyscriptc
 
 The quickstart, the comparison harness, the validation corpus and the divergence list are public:
 
-- quickstart: [quickstart link]
-- measured comparison: [comparison link]
-- validation corpus: [corpus link]
-- numbered divergences and limitations: [limitations link]
+- quickstart: https://github.com/sigilco/pyscriptc#quick-start
+- measured comparison: https://github.com/sigilco/pyscriptc-growth/blob/main/launch/comparison-table.md
+- validation corpus: https://github.com/sigilco/pyscriptc-growth
+- numbered divergences and limitations: https://github.com/sigilco/pyscriptc/blob/master/docs/reference/divergences.md
 
 The questions we expect are the right ones. How does this differ from PyInstaller? Mostly packaging mechanics and repeat-launch behavior. How does it differ from Nuitka? The compatibility layer is embedded CPython rather than a reimplementation of the execution semantics. Why does the typed subset exist? Because packaging is the adoption surface, but the long-term performance ceiling still requires a native compiler with explicit memory-management architecture.
 

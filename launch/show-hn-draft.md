@@ -36,10 +36,10 @@ Install:
 pip install pyscriptc
 ```
 
-Apache-2.0. The comparison table, methodology and honest-loss cells are here: [comparison link]. Limitations and numbered divergences are here: [limitations link]. I am happy to answer questions, especially about the cases where it breaks.
+Apache-2.0. The comparison table, methodology and honest-loss cells are here: https://github.com/sigilco/pyscriptc-growth/blob/main/launch/comparison-table.md. Limitations and numbered divergences are here: https://github.com/sigilco/pyscriptc/blob/master/docs/reference/divergences.md. I am happy to answer questions, especially about the cases where it breaks.
 
 ---
 
 Notes for owner: HN rewards specifics and humility. The comment section will test: (1) how this differs from PyInstaller, Nuitka and PyOxidizer, so the comparison table must be linked in the first reply; (2) licensing of embedded CPython, which is the PSF license and compatible; (3) why the typed subset exists at all, where the memory-management architecture story is the credible answer. Do not oversell the native lane in replies.
 
-Before posting: replace the bracketed links, regenerate `metrics/project-counts.json` with `python3 metrics/project_counts.py`, and confirm the numbers still match the final v0.13.2 artifacts.
+Before posting: regenerate `metrics/project-counts.json` with `python3 metrics/project_counts.py`, refresh the comparison links if the final v0.13.2 measurements move, and confirm the numbers still match the final artifacts.

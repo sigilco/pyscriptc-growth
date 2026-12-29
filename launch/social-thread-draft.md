@@ -29,7 +29,7 @@ PyInstaller was smaller in all three cells, faster on two of the three first col
 
 pyscriptc's claim is narrower: repeat-launch packaging cost is lower because there is no fresh `/tmp/_MEI...` extraction every time.
 
-Full table + raw JSON: [comparison link]
+Full table + raw JSON: https://github.com/sigilco/pyscriptc-growth/blob/main/launch/comparison-table.md
 
 4/
 Behavior mattered more than startup numbers.
@@ -38,7 +38,7 @@ The public corpus currently has 97 distinct projects assessed and 77 behavioral-
 
 yt-dlp, sqlite-utils, ssh-audit, fastapi and the SDK closures are in the evidence set, with failures catalogued beside the passes.
 
-[corpus link]
+https://github.com/sigilco/pyscriptc-growth
 
 5/
 Two lanes, kept separate:
@@ -48,4 +48,4 @@ native: typed-subset compilation, roadmap upside
 
 `pip install pyscriptc`
 
-Limitations and numbered divergences: [limitations link]
+Limitations and numbered divergences: https://github.com/sigilco/pyscriptc/blob/master/docs/reference/divergences.md

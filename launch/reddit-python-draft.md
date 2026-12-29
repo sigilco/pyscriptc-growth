@@ -10,7 +10,7 @@ We have been compiling real Python projects with pyscriptc and comparing the res
 
 The useful part is not the pass count by itself. It is that the failures are catalogued next to the passes. Process-model assumptions, dynamic discovery, package metadata, resource lookup and compiler fences show up as distinct failure families rather than a single vague "some programs do not work".
 
-The validation data and per-project notes are public here: [corpus link]
+The validation data and per-project notes are public here: https://github.com/sigilco/pyscriptc-growth
 
 We also measured the packaging behavior directly against PyInstaller onefile on three reference programs, same machine and same hour:
 
@@ -20,9 +20,9 @@ We also measured the packaging behavior directly against PyInstaller onefile on 
 | sqlite-utils | 342.7 ms | 209.5 ms |
 | yt-dlp | 354.0 ms | 212.9 ms |
 
-PyInstaller created 37-84 files under `/tmp` per launch in those builds; pyscriptc created zero because it reuses a persistent extraction cache. PyInstaller still wins size everywhere, wins two of the three first cold starts, and uses less RSS in the measured `--help` cell. The full table and raw data are here: [comparison link]
+PyInstaller created 37-84 files under `/tmp` per launch in those builds; pyscriptc created zero because it reuses a persistent extraction cache. PyInstaller still wins size everywhere, wins two of the three first cold starts, and uses less RSS in the measured `--help` cell. The full table and raw data are here: https://github.com/sigilco/pyscriptc-growth/blob/main/launch/comparison-table.md
 
-The project is pyscriptc: `pip install pyscriptc`. The broad-application lane embeds CPython rather than reimplementing it; the native typed-subset compiler is a separate roadmap lane. Limitations are documented here: [limitations link]
+The project is pyscriptc: `pip install pyscriptc`. The broad-application lane embeds CPython rather than reimplementing it; the native typed-subset compiler is a separate roadmap lane. Limitations are documented here: https://github.com/sigilco/pyscriptc/blob/master/docs/reference/divergences.md
 
 Happy to answer questions about the corpus methodology or the failure taxonomy. I am especially interested in which real-world programs you think are missing from the validation set.
 

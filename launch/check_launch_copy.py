@@ -41,6 +41,8 @@ def main() -> int:
         rel = path.relative_to(REPO)
         if re.search(r"\b100\+\b|\b100 projects\b", text):
             problems.append(f"{rel}: rounded-up corpus count remains")
+        for placeholder in re.findall(r"\[[A-Za-z0-9 /_-]*(?:link|release|video|demo)[A-Za-z0-9 /_-]*\]", text):
+            problems.append(f"{rel}: unresolved placeholder {placeholder}")
         for url in re.findall(r"https://github\.com/sigilco/pyscriptc-growth/blob/main/([^\s)]+)", text):
             target = REPO / url.rstrip("<>.,")
             if not target.exists():
