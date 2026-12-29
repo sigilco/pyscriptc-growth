@@ -218,3 +218,9 @@ prioritization. The immediate batch is the release/capacity lanes #2710, #2717 a
 user-blocker, correctness and performance lanes (#2592, #2597, #2593, #2607, #2643, #2644, #2653,
 #2665 and #2714) form the next requeue batch, and the async/side/terminal lanes follow. This is not a
 negative review of the cancelled lanes.
+
+2026-12-29 release repair wave: #2710 merged at 09:51 UTC and #2717 merged at 09:52 UTC after full green
+CI. The apparent branch-policy block on #2717 was not the unattributed-change approval gate; the direct
+API error showed the read-only PAT lacked `workflow` scope for `.github/workflows/release.yml`, and the
+workflow-scoped gh credential merged it normally. #2592 and #2597 are the first requeued lanes in the
+next batch.
