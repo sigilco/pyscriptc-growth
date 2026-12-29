@@ -7,6 +7,7 @@ and GitHub evidence links whose target files do not exist in this repository.
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -58,6 +59,26 @@ def main() -> int:
             problems.append(f"{rel}: reproducible 97/77 corpus count missing")
         if "tested surface" not in text:
             problems.append(f"{rel}: behavioral validation is not scoped to the tested surface")
+
+    measured = json.loads((ROOT / "comparison-raw.json").read_text(encoding="utf-8"))
+    measured_cells = []
+    for app in ("hello-cli", "sqlite-utils", "yt-dlp"):
+        pinst = measured[app]["pyinstaller"]
+        psc = measured[app]["pyscriptc"]
+        measured_cells.extend((f"{pinst['warm_median_ms']:.1f} ms", f"{psc['warm_median_ms']:.1f} ms"))
+    for path in PUBLIC_COPY[:3]:
+        text = path.read_text(encoding="utf-8")
+        rel = path.relative_to(REPO)
+        for cell in measured_cells:
+            if cell not in text:
+                problems.append(f"{rel}: stale or missing measured warm-start cell {cell}")
+
+    ratios = [measured[app]["pyinstaller"]["warm_median_ms"] / measured[app]["pyscriptc"]["warm_median_ms"] for app in measured]
+    ratio_claim = f"{min(ratios):.1f}x"[:-1] + "x to " + f"{max(ratios):.1f}x"
+    ratio_claim_compact = ratio_claim.replace(" to ", "-")
+    public_text = "\n".join(path.read_text(encoding="utf-8") for path in PUBLIC_COPY[:4])
+    if ratio_claim not in public_text and ratio_claim_compact not in public_text:
+        problems.append(f"public copy: missing measured warm-start range {ratio_claim}")
 
     demo_generator = (ROOT / "bench" / "make_demo_clip_draft.py").read_text(encoding="utf-8")
     for required in ("compile vtree", "--force-island", "--skip-check", "--bundle-exclude wcwidth", "--bundle-exclude requests"):
