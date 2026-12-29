@@ -63,7 +63,7 @@ Proof hierarchy, strongest first:
 
 ## Launch day timeline (all times CET)
 
-- 07:00 — final checks: quickstart cold-run, action works from a fresh repo, showcase release links alive
+- 07:00 — final checks: quickstart cold-run, action works from a fresh repo, showcase release links alive, `python3 launch/check_launch_copy.py` green
 - 08:00 — Show HN posted (owner's account — a founder-posted Show HN massively outperforms)
 - 08:05 — dev.to article live (canonical link to repo)
 - 08:10 — r/Python post: the dataset angle, not the product pitch
