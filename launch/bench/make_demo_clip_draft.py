@@ -1,13 +1,15 @@
 """Render the owner-review draft of the 15-second yt-dlp launch clip.
 
-The transcript lines come from the measured e6e48403 comparison artifacts. This
-is deliberately a draft: regenerate the command/output cells against the exact
-v0.13.2 artifact before posting.
+The comparison cells are read from the measured comparison JSON. The default
+command/output cells come from the e6e48403 artifact; regenerate them against
+the exact v0.13.2 artifact before posting.
 """
 
 from __future__ import annotations
 
+import argparse
 import html
+import json
 import shutil
 import subprocess
 import sys
@@ -24,6 +26,11 @@ MUTED = "#91a19a"
 GREEN = "#78d19a"
 BLUE = "#82aaff"
 YELLOW = "#e5c07b"
+
+DEFAULT_COMPILE_LINES = [
+    "$ python -m pyscriptc compile vtree --emit bin -o OUT \\",
+    "    --embed-python bundle --onefile --strip-runtime",
+]
 
 
 def svg_slide(title: str, lines: list[tuple[str, str]], footer: str) -> str:
@@ -48,67 +55,88 @@ def svg_slide(title: str, lines: list[tuple[str, str]], footer: str) -> str:
 </svg>'''
 
 
-SLIDES = [
-    (
-        "compile yt-dlp into one file",
-        [
-            (GREEN, "$ python -m pyscriptc compile vtree --emit bin -o OUT \\"),
-            (GREEN, "    --embed-python bundle --onefile --strip-runtime"),
-            (TEXT, "OUT.onefile"),
-        ],
-        "actual compile stdout from the measured tree; final clip should use the v0.13.2 spelling",
-    ),
-    (
-        "the artifact is one file",
-        [
-            (GREEN, "$ ls -lh OUT.onefile"),
-            (TEXT, "-rwxr-xr-x 1 ubuntu ubuntu 22M OUT.onefile"),
-            (MUTED, "no Python installation needed on the target"),
-        ],
-        "22M is the measured e6e48403 artifact size, rounded by ls",
-    ),
-    (
-        "it runs the real program",
-        [
-            (GREEN, "$ ./OUT.onefile --version"),
-            (TEXT, "2026.12.12"),
-            (MUTED, "yt-dlp extraction and a direct mp4 download were byte-exact in validation"),
-        ],
-        "behavioral evidence: spikes/yt-dlp/one-pager.md",
-    ),
-    (
-        "warm starts avoid the unpacking tax",
-        [
-            (TEXT, "warm start median, yt-dlp"),
-            (BLUE, "pyscriptc    212.9 ms"),
-            (YELLOW, "PyInstaller  354.0 ms"),
-        ],
-        "median of 20 warm runs on the same machine and hour",
-    ),
-    (
-        "no fresh tempdir unpack per launch",
-        [
-            (TEXT, "files created in /tmp per launch"),
-            (BLUE, "pyscriptc    0"),
-            (YELLOW, "PyInstaller 52"),
-            (MUTED, "size/RSS/first-cold losses are reported in the full table"),
-        ],
-        "draft for owner review; regenerate against v0.13.2 before posting",
-    ),
-]
+def build_slides(args: argparse.Namespace, measured: dict) -> list[tuple[str, list[tuple[str, str]], str]]:
+    psc = measured["yt-dlp"]["pyscriptc"]
+    pinst = measured["yt-dlp"]["pyinstaller"]
+    artifact = args.artifact_label
+    ls_line = args.ls_output or f"-rwxr-xr-x 1 owner owner {psc['size_mb']:.0f}M {artifact}"
+    compile_footer = "compile output cell supplied by the operator" if args.final else "actual compile stdout from the measured tree; final clip should use the v0.13.2 spelling"
+    final_footer = "measured launch evidence" if args.final else "draft for owner review; regenerate against v0.13.2 before posting"
+    return [
+        (
+            "compile yt-dlp into one file",
+            [(GREEN, line) for line in args.compile_line] + [(TEXT, artifact)],
+            compile_footer,
+        ),
+        (
+            "the artifact is one file",
+            [
+                (GREEN, f"$ ls -lh {artifact}"),
+                (TEXT, ls_line),
+                (MUTED, "no Python installation needed on the target"),
+            ],
+            f"{psc['size_mb']:.2f} MB is the measured artifact size",
+        ),
+        (
+            "it runs the real program",
+            [
+                (GREEN, f"$ ./{artifact} --version"),
+                (TEXT, args.version_output),
+                (MUTED, "yt-dlp extraction and a direct mp4 download were byte-exact in validation"),
+            ],
+            "behavioral evidence: spikes/yt-dlp/one-pager.md",
+        ),
+        (
+            "warm starts avoid the unpacking tax",
+            [
+                (TEXT, "warm start median, yt-dlp"),
+                (BLUE, f"pyscriptc    {psc['warm_median_ms']:.1f} ms"),
+                (YELLOW, f"PyInstaller  {pinst['warm_median_ms']:.1f} ms"),
+            ],
+            "median of 20 warm runs on the same machine and hour",
+        ),
+        (
+            "no fresh tempdir unpack per launch",
+            [
+                (TEXT, "files created in /tmp per launch"),
+                (BLUE, f"pyscriptc    {psc['tmp_writes_help']}"),
+                (YELLOW, f"PyInstaller {pinst['tmp_writes_help']:2d}"),
+                (MUTED, "size/RSS/first-cold losses are reported in the full table"),
+            ],
+            final_footer,
+        ),
+    ]
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--comparison-json", type=Path, default=ROOT / "comparison-raw.json")
+    parser.add_argument("--compile-line", action="append", help="one displayed compile command line; repeat for wrapped lines")
+    parser.add_argument("--artifact-label", default="OUT.onefile")
+    parser.add_argument("--ls-output", help="exact displayed ls output line")
+    parser.add_argument("--version-output", default="2026.12.12")
+    parser.add_argument("--output-prefix", default="yt-dlp-demo-draft")
+    parser.add_argument("--final", action="store_true", help="remove owner-review draft wording")
+    args = parser.parse_args()
+    if args.compile_line is None:
+        args.compile_line = DEFAULT_COMPILE_LINES
+    return args
 
 
 def main() -> int:
+    args = parse_args()
     chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
     if chrome is None and Path("/home/ubuntu/.local/bin/google-chrome").exists():
         chrome = "/home/ubuntu/.local/bin/google-chrome"
     if not chrome or not shutil.which("ffmpeg"):
         print("error: need Chrome/Chromium and ffmpeg", file=sys.stderr)
         return 1
+    measured = json.loads(args.comparison_json.read_text(encoding="utf-8"))
+    slides = build_slides(args, measured)
     OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         paths = []
-        for index, (title, lines, footer) in enumerate(SLIDES):
+        for index, (title, lines, footer) in enumerate(slides):
             svg = Path(tmp) / f"slide{index}.svg"
             png = Path(tmp) / f"slide{index}.png"
             svg.write_text(svg_slide(title, lines, footer), encoding="utf-8")
@@ -129,8 +157,8 @@ def main() -> int:
             paths.append(png)
         concat = Path(tmp) / "concat.txt"
         concat.write_text("".join(f"file '{path}'\nduration 3\n" for path in paths) + f"file '{paths[-1]}'\n", encoding="utf-8")
-        mp4 = OUT / "yt-dlp-demo-draft.mp4"
-        webp = OUT / "yt-dlp-demo-draft.webp"
+        mp4 = OUT / f"{args.output_prefix}.mp4"
+        webp = OUT / f"{args.output_prefix}.webp"
         subprocess.run(
             ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-vf", "fps=15,format=yuv420p", "-c:v", "libx264", "-movflags", "+faststart", str(mp4)],
             check=True,
