@@ -14,12 +14,9 @@ approves the full train:
 3. At #2632, keep both census explanatory comments in `tests/test_census_self.py` and regenerate
    the sdk pin. The conflict is real but mechanical: #2593 moves the pin 57 -> 58 while #2632's
    annotation pass moves the old base 57 -> 51, so only regeneration can establish the combined value.
-4. Before #2634, do a semantic rebase rather than a textual one. Its retired-option spellings meet
-   #2585's `--no-host-deps` test. The correct combined assertion keeps `--no-host-deps`, uses the
-   canonical `--fallback=cpython` spelling and drops the retired `--island` and
-   `--allow-host-libpython` assertions. The combined compile-option count is 41 (45 after
-   `--no-host-deps`, minus the four retired spellings), not #2634's base-relative 40. Regenerate the
-   census pins and fence report as well.
+4. #2634 no longer needs the `#2585` semantic union because #2585 is closed. Keep it ahead of
+   #2665; if #2665 is then accepted, its compile-option count and CLI census pin need the semantic
+   union with the retired-option spellings rather than a textual pin edit.
 5. #2638 and #2593 both use divergence D131. Under numeric merge order #2593 owns D131. Renumber
    #2638 to D132 only after #2593 lands; doing it earlier breaks the consecutive-number test on
    master. The renumber includes the probe filename and references, not only the ledger rows.
@@ -30,9 +27,7 @@ approves the full train:
    functions. The `re` import is already shared in the combined file.
 9. After those interventions the rest of the train is textually clean in the full sequential
    simulation: #2645, #2646, #2648, #2652, #2654, #2656, #2660 and #2661 merge without conflicts.
-10. #2590 and #2661 touch the same release workflow files but disjoint hunks; the simulation merged
-   them cleanly.
-11. #2654 and #2659 both touch the Windows support docs but disjoint hunks; the full simulation
+10. #2654 and #2659 both touch the Windows support docs but disjoint hunks; the full simulation
    merged them cleanly. Their combined text remains complementary: host binaries are x86_64-only
    while the pure-Python wheel install chain is CI-verified on Windows x86_64.
 
@@ -41,7 +36,7 @@ completed train produces one extra `tests/test_census_self.py` union: #2667 and 
 line ceiling from 143k to 144k with different explanatory comments. Keep both comments and one 144k
 assertion; the combined final tree measures 143,558 lines, so the shared ceiling is honest.
 
-Post-train candidates: #2663 is outside the 35-PR scope because it is the v0.14 WASI-discoverability
+Post-train candidates: #2665 is the accepted #2527 implementation and follows #2634 with the semantic union above. #2663 is outside the original train scope because it is the v0.14 WASI-discoverability
 fix. It is now fully green; if the owner adds it after the train, the only extra intervention is
 a semantic union in `docs/reference/cli.md`: keep #2634's retired-`PYSC_LINKER` environment text while
 taking #2663's four-WASI-target `--emit bin` paragraph, then regenerate the `pyscriptc.cli._main`
