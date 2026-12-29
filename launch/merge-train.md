@@ -184,3 +184,10 @@ Accelerate out of the top-level manifest into `[link.macos]`, so the merged tree
 rows. #2611 restacked automatically onto master after #2602. #2548 was closed without merging as the
 weaker duplicate of #2593; #2553 stays open because it carries additional f-string, enumerate/zip and
 comprehension scope that #2593 does not implement.
+
+2026-12-29 queue policy: merge the independent master-targeted lanes before the long registered-stack
+bottoms where possible. Landing #2611 or #2664 restacks eight or eighteen upper rows respectively and
+immediately multiplies CI demand; their upper-stack queued runs were force-cancelled because GitHub
+will invalidate them on the cascading restack anyway. This cancellation is capacity triage only, not
+a negative review of those lanes. The release repairs #2710/#2717, the correctness lanes #2592/#2597,
+#2607, #2727 and #2730, and the performance lanes #2643/#2644/#2714 are ahead of the long row train.
