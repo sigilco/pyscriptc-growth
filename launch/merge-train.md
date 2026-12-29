@@ -172,3 +172,7 @@ The first backlog wave merged #2557, #2584, #2586-#2589, #2591, #2603, #2605, #2
 #2635-#2639, #2645, #2646, #2648, #2652, #2654, #2656, #2660, #2661, #2669, #2670 and #2707,
 reducing the open queue from 99 to 59. Conflict repair then continued on #2592, #2593, #2607,
 #2627, #2634, #2640, #2643, #2644, #2653, #2659, #2664, #2665 and the #2715 scalar-list stack.
+
+2026-12-29 second wave: merged green runtime ownership PR #2595. The resulting generated-pin conflicts in
+#2592, #2607, #2634, #2653 and #2665 were regenerated and pushed rather than hand-edited; #2597 is being
+rebased onto the squashed ownership lane next because it is the dependent tuple-key MIR slice.
