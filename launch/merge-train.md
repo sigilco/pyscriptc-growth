@@ -191,3 +191,10 @@ immediately multiplies CI demand; their upper-stack queued runs were force-cance
 will invalidate them on the cascading restack anyway. This cancellation is capacity triage only, not
 a negative review of those lanes. The release repairs #2710/#2717, the correctness lanes #2592/#2597,
 #2607, #2727 and #2730, and the performance lanes #2643/#2644/#2714 are ahead of the long row train.
+
+#2722 terminal consolidation required one real review repair before it can merge: the compiled POSIX
+shim consumed the application wake byte but then blocked on stdin instead of surfacing value 257.
+Commit `8fe82b65` fixes both blocking and polling reads. Local validation after the repair: the
+compiled/interpreted wake receipt is byte-identical, the input protocol matrix is byte-identical,
+the resize receipt passes in both worlds, the vtlib xterm conformance corpus passes 64/64 in both
+worlds, and the compiler TUI harness passes 5/5.
