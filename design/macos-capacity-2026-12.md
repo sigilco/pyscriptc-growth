@@ -84,4 +84,7 @@ but not committed, so the repository-side mitigation remains reducing queued App
 - #2717's first serial retry of that lane, `162128677089`, likewise queued at 23:57:59Z and was
   cancelled with no runner at 00:12:59Z. Further immediate retries are paused: the lane is otherwise
   green, and the remaining red is GitHub hosted-runner scarcity rather than evidence about the patch.
+- At 01:16Z the repository had zero queued workflow runs, so exactly one further serial retry was
+  opened for #2717 (`162165900110`). This is a capacity-probing retry after the queue emptied, not
+  a parallel retry loop.
 
