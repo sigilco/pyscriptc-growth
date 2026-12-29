@@ -128,3 +128,13 @@ The exact quickstart chain passes on current master after the browser-wasm libra
 5. the same binary under `env -i`: correct output, rc=0
 
 This refreshes quickstart evidence for the current v0.13.2 candidate. The matching exact-commit release rehearsal completed green as run `52199470123`: https://github.com/sigilco/pyscriptc/actions/runs/52199470123.
+
+## Published compiler binary verification (2026-12-29, v0.13.1 linux x86-64)
+
+The published GitHub release compiler binary was tested inside a clean `ubuntu:24.04` container with no Python or pip installation. With only the binary, a mounted zig 0.16 toolchain and a writable scratch home:
+
+1. `pyscriptc --version` printed `pyscriptc 0.13.1 (targets CPython 3.14)`.
+2. `pyscriptc compile hello.py --emit bin -o hello` exited 0 for the README hello-world shape.
+3. the resulting 2.7 MB native `hello` binary printed `hello from a native binary` with rc=0.
+
+This validates the compiler binary's happy path on a supported glibc. The same binary correctly fails on Ubuntu 22.04's glibc 2.35 because the release workflow intentionally builds on ubuntu-24.04; the tap formula now refuses that unsupported floor instead of installing a non-runnable binary.
