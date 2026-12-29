@@ -29,6 +29,11 @@ EXPECTED_BINARIES = {
     "pyscriptc-windows-x86_64.exe",
 }
 
+EXPECTED_RUNTIME_PACKS = {
+    "pyscriptc-runtime-cp314-linux-x86_64.tar.zst",
+    "pyscriptc-runtime-cp314-macos-arm64.tar.zst",
+}
+
 
 def release(tag: str, repo: str) -> dict:
     url = f"https://api.github.com/repos/{repo}/releases/tags/{tag}"
@@ -70,9 +75,10 @@ def main() -> int:
     data = release(args.tag, args.repo)
     assets = {asset["name"]: asset for asset in data.get("assets", [])}
     problems: list[str] = []
-    missing = sorted(EXPECTED_BINARIES - assets.keys())
+    expected = EXPECTED_BINARIES | EXPECTED_RUNTIME_PACKS | {f"pyscriptc-wasm-{args.tag.removeprefix('v')}.tar.zst"}
+    missing = sorted(expected - assets.keys())
     if missing:
-        problems.append("missing compiler binaries: " + ", ".join(missing))
+        problems.append("missing release assets: " + ", ".join(missing))
     if "sha256sums.txt" not in assets:
         problems.append("missing sha256sums.txt")
         rows = []
