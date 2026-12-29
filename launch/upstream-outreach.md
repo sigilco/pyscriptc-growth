@@ -28,9 +28,9 @@ the FIRST issue before any are sent — tone is set once, correctly.
 
 ## Anti-goals (adversarial self-check)
 
-- Not yt-dlp/fastapi/django-class flagships this wave — they become launch-day proof, and an early
-  ignored issue there burns nothing but gains nothing either; maintainers of that size need a
-  working PR with CI green, which is a January-implementation project, not an issue.
+- Not yt-dlp or framework/SDK flagships this wave. yt-dlp is measurement-only launch proof;
+  framework/SDK names do not meet the self-contained evidence boundary. Maintainers of large
+  projects need a working PR with CI green, which is a January-implementation project, not an issue.
 - No mass-sending: wave 1 is 5-10, hand-checked, spread over days. Identical timing across repos
   reads as a campaign — because it is one, but it must never read as one.
 

@@ -17,8 +17,10 @@ Proof hierarchy, strongest first:
    public in this repo.
 2. The head-to-head table: pyscriptc vs PyInstaller on 3 reference apps (size, first-run cold,
    warm start, RSS) — measured, not asserted. SEE comparison-methodology.md — MUST exist before launch.
-3. Marquee conversions: yt-dlp bit-identical media downloads; fastapi+pydantic rust-core inside
-   the payload; openai/anthropic/boto3 SDKs.
+3. Marquee conversions with self-contained evidence: yt-dlp bit-identical media downloads,
+   sqlite-utils stateful sqlite behavior, and ssh-audit live network output. Framework and SDK
+   examples stay out of the marquee claim unless they meet the evidence boundary in
+   `design/marquee-evidence-2026-12.md`.
 
 ## Workstreams and owners
 
