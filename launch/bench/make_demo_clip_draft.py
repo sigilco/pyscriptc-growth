@@ -27,9 +27,12 @@ GREEN = "#78d19a"
 BLUE = "#82aaff"
 YELLOW = "#e5c07b"
 
+# Exact yt-dlp compile spelling recorded for the measured tree in the
+# 2026-12-25 benchmark rebuild log.
 DEFAULT_COMPILE_LINES = [
-    "$ python -m pyscriptc compile vtree --emit bin -o OUT \\",
-    "    --embed-python bundle --onefile --strip-runtime",
+    "$ python -m pyscriptc compile ../vt-ytdlp --force-island --skip-check \\",
+    "    --emit bin --embed-python bundle --onefile --strip-runtime \\",
+    "    --bundle-exclude yt_dlp -o OUT",
 ]
 
 
