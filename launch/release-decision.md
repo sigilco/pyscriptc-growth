@@ -152,3 +152,11 @@ the candidate and requires the same refresh before the real tag. The practical c
 | CI capacity | #2711 | halves queued Apple jobs per future PR and reduces the manual retry loop | no product surface; still a commit that requires release-evidence refresh if merged before rc | merge either before the post-release implementation batch or before rc only if the retry loop blocks the required rehearsal lanes |
 
 The narrow recommended pre-rc set is #2709, #2710 and #2717, with #2719 joining if its CI finishes green because it removes a demonstrated first-install failure. #2681-#2686 remain the one deliberate product-scope decision. #2711 can land independently whenever the owner wants to reduce CI starvation; it is not launch content. Fully-green #2663 is a separate small candidate if the owner wants the consumer-reported wasm CLI discoverability repair in the same release.
+
+## Backlog-merge scope expansion (2026-12-29)
+
+The owner explicitly approved merging the six consumer PRs and then instructed the session to review,
+close and merge the large PR backlog. That instruction supersedes the earlier freeze-in-place operating
+assumption for implementation order. It does not relax the release evidence gate: because master has
+moved far beyond `e6e48403`, no commit is rc-ready until the quickstart, fair comparison and
+exact-commit rehearsal are refreshed after the merge wave settles.

@@ -163,3 +163,12 @@ Follow-up slice evaluation-order candidate #2708 is independent of the consumer 
 Pairwise `git merge-tree` checks are clean against #2681 through #2686 and #2704 through #2707.
 It corrects a pre-existing CPython-order divergence rather than a performance shape, so it should not
 be folded into #2707; if accepted, it can join the tail after the consumer-performance cluster.
+
+2026-12-29 owner scope expansion: after the six consumer patches, the owner explicitly shifted the
+session to reviewing, closing and merging the roughly 100-PR backlog. The v0.13.2 freeze note in
+`release-decision.md` is therefore no longer the active constraint; every merge still needs the
+post-wave quickstart, comparison and exact-commit rehearsal refresh before any rc parent is chosen.
+The first backlog wave merged #2557, #2584, #2586-#2589, #2591, #2603, #2605, #2609, #2619, #2632,
+#2635-#2639, #2645, #2646, #2648, #2652, #2654, #2656, #2660, #2661, #2669, #2670 and #2707,
+reducing the open queue from 99 to 59. Conflict repair then continued on #2592, #2593, #2607,
+#2627, #2634, #2640, #2643, #2644, #2653, #2659, #2664, #2665 and the #2715 scalar-list stack.
