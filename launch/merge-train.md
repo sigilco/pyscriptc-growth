@@ -224,3 +224,9 @@ CI. The apparent branch-policy block on #2717 was not the unattributed-change ap
 API error showed the read-only PAT lacked `workflow` scope for `.github/workflows/release.yml`, and the
 workflow-scoped gh credential merged it normally. #2592 and #2597 are the first requeued lanes in the
 next batch.
+
+2026-12-29 10:06 UTC: #2627 merged after its final zig smoke lane completed green. The next validation batch
+now running is #2592, #2597, #2607 and #2714. The current #2716 branch still passes its scalar-list access
+matrix locally (10/10), so it remains review-clean behind #2714. The #2659 conflict with master was a
+mechanical adjacent-test conflict in `tests/test_ci_workflow.py`; the resolution keeps both the windows-wheel
+assertion and the merged architecture-prose assertion and passes 4/4 workflow tests.
