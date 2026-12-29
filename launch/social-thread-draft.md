@@ -36,7 +36,7 @@ Behavior mattered more than startup numbers.
 
 The public corpus currently has 97 distinct projects assessed and 77 behavioral-validation verdicts, where the tested surface is compared against CPython.
 
-yt-dlp, sqlite-utils, ssh-audit, fastapi and the SDK closures are in the evidence set, with failures catalogued beside the passes.
+yt-dlp, sqlite-utils, ssh-audit, tox, pipx and pipenv are in the evidence set, with failures catalogued beside the passes.
 
 https://github.com/sigilco/pyscriptc-growth
 

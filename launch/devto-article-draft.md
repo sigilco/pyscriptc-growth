@@ -45,7 +45,7 @@ The validation corpus is built around real programs rather than synthetic exampl
 - yt-dlp matched the pip-installed oracle byte for byte on a live extraction surface, including warning paths. A real media download produced bit-identical files.
 - sqlite-utils produced byte-exact rows and schema output over a real SQLite database.
 - ssh-audit completed a live network audit against github.com with the same output as the oracle.
-- fastapi served correct success responses and the same validation-error shape for malformed input, with pydantic validation running inside the embedded interpreter.
+- tox created a virtualenv and completed a testenv workflow through frozen-interpreter emulation, with output matching the oracle modulo timing.
 
 These are not proofs that every Python program works. They are evidence that the packaging layer is not changing the language underneath the program. The corpus includes the opposite evidence as well: projects that hit compiler fences, runtime limits, process-model assumptions, or validation surfaces too shallow to count.
 

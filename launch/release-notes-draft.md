@@ -6,12 +6,11 @@ Regenerate the commit list at cut time.*
 ## Headline
 
 This release carries the island-lane distribution arc: real-world Python programs, including
-fastapi + pydantic v2, yt-dlp, the openai/anthropic SDKs, the django/pallets stack and
-tox/nox/hatch/pipx, package as single-file binaries that run with no python on the target machine
-and do not unpack themselves to a fresh temp dir per launch. In the public validation corpus,
-97 distinct projects were assessed and 77 reached a behavioral-validation verdict against CPython
-on the tested surface, including error paths where tested:
-https://github.com/sigilco/pyscriptc-growth
+yt-dlp, sqlite-utils and ssh-audit, have been packaged as single-file binaries that run with no
+python on the target machine and do not unpack themselves to a fresh temp dir per launch. In the
+public validation corpus, 97 distinct projects were assessed and 77 reached a
+behavioral-validation verdict against CPython on the tested surface, including error paths where
+tested: https://github.com/sigilco/pyscriptc-growth
 
 ## The distribution arc (island lane)
 
@@ -21,8 +20,9 @@ https://github.com/sigilco/pyscriptc-growth
 - **Payload `.py` staging** (#2531): submodule enumeration, `.py`-as-data consumers
   (virtualenv's `activate_this.py` class), and `inspect.getsource` all work in payloads.
 - **Frozen-interpreter emulation** (#2521): `-m`/`-c`/script-path/stdin shapes, venv prefix
-  rebasing, SIGPIPE fidelity and extensionless payload scripts. tox/nox/hatch/pipx/pipenv run
-  their core workflows as single-file binaries.
+  rebasing, SIGPIPE fidelity and extensionless payload scripts. Environment-management tools
+  in the corpus exercise their core workflows through this lane; tox, hatch, pipx and pipenv have
+  public evidence pages, and nox is recorded in the metrics ledger.
 - **Resource staging** (#2520, #2525): `importlib.resources` reads package data in payloads,
   including plane-split group closures.
 - **`stderr=STDOUT` subprocess shape** (#2532): the boot rewire no longer leaves

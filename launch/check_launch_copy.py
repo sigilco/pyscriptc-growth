@@ -43,6 +43,9 @@ def main() -> int:
             problems.append(f"{rel}: rounded-up corpus count remains")
         for placeholder in re.findall(r"\[[A-Za-z0-9 /_-]*(?:link|release|video|demo)[A-Za-z0-9 /_-]*\]", text):
             problems.append(f"{rel}: unresolved placeholder {placeholder}")
+        for unsupported in ("openai SDK", "anthropic SDK", "Django", "fastapi"):
+            if unsupported.lower() in text.lower():
+                problems.append(f"{rel}: unsupported marquee example {unsupported}")
         for url in re.findall(r"https://github\.com/sigilco/pyscriptc-growth/blob/main/([^\s)]+)", text):
             target = REPO / url.rstrip("<>.,")
             if not target.exists():
