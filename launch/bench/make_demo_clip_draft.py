@@ -27,12 +27,14 @@ GREEN = "#78d19a"
 BLUE = "#82aaff"
 YELLOW = "#e5c07b"
 
-# Exact yt-dlp compile spelling recorded for the measured tree in the
-# 2026-12-25 benchmark rebuild log.
+# Exact yt-dlp compile spelling published in launch/comparison-table.md for
+# the measured e6e48403 artifact.
 DEFAULT_COMPILE_LINES = [
-    "$ python -m pyscriptc compile ../vt-ytdlp --force-island --skip-check \\",
+    "$ python -m pyscriptc compile vtree --force-island --skip-check \\",
     "    --emit bin --embed-python bundle --onefile --strip-runtime \\",
-    "    --bundle-exclude yt_dlp -o OUT",
+    "    --bundle-exclude hypothesis --bundle-exclude mypy \\",
+    "    --bundle-exclude ziglang --bundle-exclude pyrefly \\",
+    "    --bundle-exclude wcwidth --bundle-exclude requests -o OUT",
 ]
 
 

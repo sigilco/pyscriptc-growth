@@ -59,6 +59,11 @@ def main() -> int:
         if "tested surface" not in text:
             problems.append(f"{rel}: behavioral validation is not scoped to the tested surface")
 
+    demo_generator = (ROOT / "bench" / "make_demo_clip_draft.py").read_text(encoding="utf-8")
+    for required in ("compile vtree", "--force-island", "--skip-check", "--bundle-exclude wcwidth", "--bundle-exclude requests"):
+        if required not in demo_generator:
+            problems.append(f"demo generator drifted from the measured yt-dlp command: missing {required}")
+
     if problems:
         for problem in problems:
             print(f"ERROR {problem}", file=sys.stderr)
