@@ -32,13 +32,16 @@ yq because the pip installation already starts close to bare-interpreter cost.
 Validation writeup:
 <https://github.com/sigilco/pyscriptc-growth/blob/main/spikes/yq/one-pager.md>
 
-If upstream wants this as a release lane, I am happy to prepare a PR that builds Linux, macOS and
-Windows single-file binaries. If not, no problem; yq was still a useful real-world validation
-case because it exercises PyYAML, tomlkit, xmltodict and argcomplete in a small closure.
+If upstream wants this as a release lane, I am happy to prepare a PR that builds single-file
+binaries for the platforms validated by pyscriptc's release lane. If not, no problem; yq was
+still a useful real-world validation case because it exercises PyYAML, tomlkit, xmltodict and
+argcomplete in a small closure.
 
 ## Internal review notes
 
-- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior before sending; the quoted spike-time binary measurements are shape-dependent.
+- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior
+  before sending; the quoted spike-time binary measurements are shape-dependent. Confirm the
+  supported platform matrix before naming platforms.
 - Do not send before v0.13.2 artifacts exist. Replace the evidence link with final release
   workflow artifacts when available.
 - Post as a comment on `kislyuk/yq#14`, not as a new issue. A fresh issue would be noisy because

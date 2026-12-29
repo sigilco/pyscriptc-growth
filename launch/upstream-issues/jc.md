@@ -28,13 +28,16 @@ interpreter speed.
 Validation writeup:
 <https://github.com/sigilco/pyscriptc-growth/blob/main/spikes/jc/one-pager.md>
 
-Would you be interested in a PR that builds and attaches Linux, macOS and Windows single-file
-binaries during release? If not, feel free to close this. jc was useful to test because it is a
-real parser-heavy CLI with pygments, ruamel.yaml and xmltodict in its dependency closure.
+Would you be interested in a PR that builds and attaches single-file binaries for the platforms
+validated by pyscriptc's release lane? If not, feel free to close this. jc was useful to test
+because it is a real parser-heavy CLI with pygments, ruamel.yaml and xmltodict in its dependency
+closure.
 
 ## Internal review notes
 
-- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior before sending; the quoted spike-time binary measurements are shape-dependent.
+- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior
+  before sending; the quoted spike-time binary measurements are shape-dependent. Confirm the
+  supported platform matrix before naming platforms.
 - Do not send before v0.13.2 artifacts exist. Replace the evidence links with final release
   workflow artifacts when available.
 - jc already ships rpm and Darwin tarballs manually, so frame this as reducing packaging labor,

@@ -44,7 +44,9 @@ sqlite behavior through click, pluggy, dateutil and tabulate.
 
 ## Internal review notes
 
-- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior before sending; the quoted spike-time binary measurements are shape-dependent.
+- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior
+  before sending; the quoted spike-time binary measurements are shape-dependent. Confirm the
+  supported platform matrix before naming platforms.
 - Do not send before v0.13.2 artifacts exist. Replace the evidence links with the final release
   workflow artifacts when available.
 - This is a reach: sqlite-utils has a pip/Homebrew distribution philosophy rather than a binary

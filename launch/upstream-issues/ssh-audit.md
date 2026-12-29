@@ -29,13 +29,15 @@ Binary:
 Validation writeup and packaging notes:
 <https://github.com/sigilco/pyscriptc-growth/blob/main/spikes/ssh-audit/one-pager.md>
 
-Would you be interested in a PR that builds and attaches Linux, macOS and Windows single-file
-binaries during release? If not, feel free to close this. ssh-audit was useful to test because
-it is self-contained and exercises real network input/output.
+Would you be interested in a PR that builds and attaches single-file binaries for the platforms
+validated by pyscriptc's release lane? If not, feel free to close this. ssh-audit was useful to
+test because it is self-contained and exercises real network input/output.
 
 ## Internal review notes
 
-- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior before sending; the quoted spike-time binary measurements are shape-dependent.
+- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior
+  before sending; the quoted spike-time binary measurements are shape-dependent. Confirm the
+  supported platform matrix before naming platforms.
 - Lead candidate because ssh-audit already pays manual binary-release cost for Windows.
 - Do not send before v0.13.2 artifacts exist; replace the temporary Linux-only artifact with the
   final release workflow evidence when available.

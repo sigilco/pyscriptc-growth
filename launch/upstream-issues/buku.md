@@ -26,13 +26,15 @@ than a claim that every optional feature has been revalidated.
 Validation writeup:
 <https://github.com/sigilco/pyscriptc-growth/blob/main/spikes/buku/one-pager.md>
 
-Would you be interested in a PR that builds and attaches Linux, macOS and Windows single-file
-binaries during release? If not, feel free to close this. buku was useful to test because it is a
-real sqlite-backed CLI with stateful behavior instead of only startup behavior.
+Would you be interested in a PR that builds and attaches single-file binaries for the platforms
+validated by pyscriptc's release lane? If not, feel free to close this. buku was useful to test
+because it is a real sqlite-backed CLI with stateful behavior instead of only startup behavior.
 
 ## Internal review notes
 
-- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior before sending; the quoted spike-time binary measurements are shape-dependent.
+- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior
+  before sending; the quoted spike-time binary measurements are shape-dependent. Confirm the
+  supported platform matrix before naming platforms.
 - Do not send before v0.13.2 artifacts exist. Replace the evidence links with final release
   workflow artifacts when available.
 - Verify current upstream release practices again before sending; the receptivity note says buku

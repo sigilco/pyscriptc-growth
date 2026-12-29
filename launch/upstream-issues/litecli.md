@@ -22,13 +22,15 @@ Measured on Linux x86-64:
 Validation writeup:
 <https://github.com/sigilco/pyscriptc-growth/blob/main/spikes/litecli/one-pager.md>
 
-Would you be interested in a PR that builds and attaches Linux, macOS and Windows single-file
-binaries during release? If not, feel free to close this. litecli was useful to test because it
-exercises real terminal formatting, sqlite behavior and application state.
+Would you be interested in a PR that builds and attaches single-file binaries for the platforms
+validated by pyscriptc's release lane? If not, feel free to close this. litecli was useful to test
+because it exercises real terminal formatting, sqlite behavior and application state.
 
 ## Internal review notes
 
-- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior before sending; the quoted spike-time binary measurements are shape-dependent.
+- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior
+  before sending; the quoted spike-time binary measurements are shape-dependent. Confirm the
+  supported platform matrix before naming platforms.
 - Do not send before v0.13.2 artifacts exist. Replace the evidence links with final release
   workflow artifacts when available.
 - The original spike needed a one-line vendor rewrite for the dbcli-family

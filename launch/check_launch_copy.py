@@ -62,8 +62,11 @@ def main() -> int:
 
     for path in sorted((ROOT / "upstream-issues").glob("*.md")):
         rel = path.relative_to(REPO)
-        if "shape-dependent" not in path.read_text(encoding="utf-8"):
+        text = path.read_text(encoding="utf-8")
+        if "shape-dependent" not in text:
             problems.append(f"{rel}: missing final-artifact remeasurement warning")
+        if "Linux, macOS and Windows" in text:
+            problems.append(f"{rel}: platform offer precedes release-matrix validation")
 
     measured = json.loads((ROOT / "comparison-raw.json").read_text(encoding="utf-8"))
     measured_cells = []
