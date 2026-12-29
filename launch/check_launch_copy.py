@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -121,6 +123,20 @@ def main() -> int:
     for required in ("compile vtree", "--force-island", "--skip-check", "--bundle-exclude wcwidth", "--bundle-exclude requests"):
         if required not in demo_generator:
             problems.append(f"demo generator drifted from the measured yt-dlp command: missing {required}")
+
+    demo_mp4 = ROOT / "media" / "yt-dlp-demo-draft.mp4"
+    if demo_mp4.exists() and shutil.which("ffprobe"):
+        probe = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(demo_mp4)],
+            capture_output=True,
+            text=True,
+        )
+        try:
+            duration = float(probe.stdout.strip())
+        except ValueError:
+            duration = 0.0
+        if not 14.5 <= duration <= 15.5:
+            problems.append(f"demo clip duration is {duration:.2f}s, outside the 15s target")
 
     if problems:
         for problem in problems:
