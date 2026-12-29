@@ -68,6 +68,35 @@ def main() -> int:
         if "Linux, macOS and Windows" in text:
             problems.append(f"{rel}: platform offer precedes release-matrix validation")
 
+        public_part = text.split("## Internal review notes", 1)[0]
+        evidence = []
+        for linked in re.findall(r"https://github\.com/sigilco/pyscriptc-growth/blob/main/([^\s)<>]+)", public_part):
+            evidence_path = REPO / linked
+            if evidence_path.exists():
+                evidence.append(evidence_path.read_text(encoding="utf-8"))
+        comparison_evidence = []
+        if "comparison-table.md" in public_part:
+            comparison_raw = json.loads((ROOT / "comparison-raw.json").read_text(encoding="utf-8"))
+            for app in comparison_raw.values():
+                for side in app.values():
+                    comparison_evidence.append(f"{side['size_mb']:g}MB")
+                    comparison_evidence.append(f"{side['first_run_cold_ms']:g}ms")
+                    comparison_evidence.append(f"{side['warm_median_ms']:g}ms")
+                    comparison_evidence.append(f"{side['rss_help_kb'] / 1000:.1f}MB")
+        evidence_text = "\n".join(evidence + comparison_evidence)
+
+        def measurements(blob: str) -> set[str]:
+            found = set()
+            for number, unit in re.findall(r"(\d+(?:\.\d+)?)\s?(MB|ms|x)\b", blob, flags=re.IGNORECASE):
+                canonical = f"{float(number):g}{unit.lower()}"
+                found.add(canonical)
+            return found
+
+        if evidence_text:
+            evidence_measurements = measurements(evidence_text)
+            for measurement in measurements(public_part) - evidence_measurements:
+                problems.append(f"{rel}: quoted measurement {measurement} not found in linked evidence")
+
     measured = json.loads((ROOT / "comparison-raw.json").read_text(encoding="utf-8"))
     measured_cells = []
     for app in ("hello-cli", "sqlite-utils", "yt-dlp"):
