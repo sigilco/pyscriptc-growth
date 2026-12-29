@@ -62,6 +62,15 @@ def main() -> int:
         if "tested surface" not in text:
             problems.append(f"{rel}: behavioral validation is not scoped to the tested surface")
 
+    internal_docs = sorted(ROOT.glob("*.md")) + sorted((REPO / "design").glob("*.md"))
+    for path in internal_docs:
+        if path.name == "marquee-evidence-2026-12.md":
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = path.relative_to(REPO)
+        if re.search(r"\b(fastapi|openai|anthropic|django)\b", text, flags=re.IGNORECASE):
+            problems.append(f"{rel}: unsupported marquee framework/SDK name outside the boundary document")
+
     for path in sorted((ROOT / "upstream-issues").glob("*.md")):
         rel = path.relative_to(REPO)
         text = path.read_text(encoding="utf-8")
