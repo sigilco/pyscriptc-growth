@@ -105,6 +105,9 @@ and the same test file. Their pairwise ordering is trivial apart from the shared
 They should join before the next rc because #2709 pins, repairs and verifies the draft-release tag for #2273
 while #2710 keeps the same-tag bench race from dropping the release's benchmark assets. #2709 is fully
 green including `ci-ok` after the successful serial Apple retry; #2710 is now fully green the same way.
+Release-critical candidate #2717 touches only `release.yml` and the same release-only test file. It
+prevents the v0.12/v0.13 duplicate runtime rows in `sha256sums.txt`; every runnable lane is green,
+but its first independent Apple lane hit the same zero-step capacity abandonment and is in serial retry.
 CI-capacity candidate #2711 is also independent of the compiler tail. It touches only `ci.yml` and
 its static workflow test, keeps the same Darwin and iOS coverage, and halves the number of queued
 macOS jobs per PR. It is not release content, but merging it before the next implementation batch
