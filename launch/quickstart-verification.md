@@ -81,6 +81,11 @@ The exact quickstart chain now passes on the post-merge release tree:
 
 This closes the cold-start hazards for the launch quickstart: the host-python caveat (#2546) and the HOME-less runtime caveat (#2543) are both gone on the release tree.
 
+
+## Slim-container toolchain gap reproduced and patched (2026-12-29)
+
+A fresh `python:3.13-slim` container still failed current master `e6e48403` after the #2546 fix because `onefile` required a system `cc` plus zlib development files even though the wheel already carried `ziglang`. Filed as pyscriptc #2718. The branch behind pyscriptc PR #2719 was installed from source into the same clean container shape and completed `pip install` -> `build` -> `hello.onefile` -> correct output with no system compiler or zlib development files. If #2719 merges green, the quickstart no longer needs a "system C compiler" requirement for the validated Linux wheel path; it only needs the normal pyscriptc install.
+
 ## Release-tree cold verification (2026-12-25, master 570e3094)
 
 The exact quickstart chain passes on the post-#2563 release commit:
