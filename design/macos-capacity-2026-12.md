@@ -95,3 +95,5 @@ but not committed, so the repository-side mitigation remains reducing queued App
 ## 2026-12-29 macos-15 probe
 
 The pull-request `macos-platform` lane on `macos-15` started and passed in PR #2741 while a same-hour `macos-26` lane in the row-train PR was cancelled before runner assignment. The macos-26 cancellations are therefore pool/queue starvation rather than a general absence of Apple runners. Merge #2741 before further Apple retries; otherwise a retry repeats the known zero-runner macos-26 shape.
+
+Correction on pool shape: GitHub's hosted-runner table places `macos-latest`, `macos-15` and `macos-26` in the same arm64 standard-runner row, so the label change is not evidence of a separate hardware class. It is still useful operational hygiene (oldest sufficient image), but it is not sufficient capacity isolation. The durable repair is repository-level serialization of the Apple lane plus serial retry discipline. `macos-15-intel` is not a valid substitute while the embedded runtime lock only ships `macos-arm64`.
