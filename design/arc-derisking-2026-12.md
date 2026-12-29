@@ -132,7 +132,13 @@ the emitting module or source span for the census layouts, still opt-in.
    exact teardown order and resurrection behavior, not merely on reaching zero.
 5. implement cycle tracing as stage 4 with layout descriptors. do not borrow
    Nim's exact collector blindly; copy the separation and evaluate the
-   algorithm against CPython behavior probes.
+   algorithm against CPython behavior probes. The open #2387 spike is not a
+   merge candidate after the zig runtime-core consolidation: its release hooks
+   patch the retired C implementations, it still traces only list/dict shells
+   rather than the now-counted class instances, and review found its
+   scan-black restoration pushing children onto the outer scan worklist, so
+   nested live structure would not restore correctly. Treat the branch as
+   algorithmic reference material only.
 6. add a debug quarantine or no-immediate-reuse mode only after correctness
    stabilizes. it is a useful UAF detector, but it changes reuse locality and
    can hide the performance behavior the allocator exists to create.
