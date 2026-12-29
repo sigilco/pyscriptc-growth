@@ -176,3 +176,11 @@ reducing the open queue from 99 to 59. Conflict repair then continued on #2592, 
 2026-12-29 second wave: merged green runtime ownership PR #2595. The resulting generated-pin conflicts in
 #2592, #2607, #2634, #2653 and #2665 were regenerated and pushed rather than hand-edited; #2597 is being
 rebased onto the squashed ownership lane next because it is the dependent tuple-key MIR slice.
+
+2026-12-29 third wave: merged green stack bottoms #2647 (FFI framework/MSVC link inputs) and #2602
+(runtime-ABI MIR ownership rows). #2649's semantic merge resolution was validated against its original
+branch diff, regenerated census pins and pushed; the key non-textual overlap was the example moving
+Accelerate out of the top-level manifest into `[link.macos]`, so the merged tree must not carry both
+rows. #2611 restacked automatically onto master after #2602. #2548 was closed without merging as the
+weaker duplicate of #2593; #2553 stays open because it carries additional f-string, enumerate/zip and
+comprehension scope that #2593 does not implement.
