@@ -192,12 +192,14 @@ will invalidate them on the cascading restack anyway. This cancellation is capac
 a negative review of those lanes. The release repairs #2710/#2717, the correctness lanes #2592/#2597,
 #2607, #2727 and #2730, and the performance lanes #2643/#2644/#2714 are ahead of the long row train.
 
-#2722 terminal consolidation required one real review repair before it can merge: the compiled POSIX
-shim consumed the application wake byte but then blocked on stdin instead of surfacing value 257.
-Commit `8fe82b65` fixes both blocking and polling reads. Local validation after the repair: the
-compiled/interpreted wake receipt is byte-identical, the input protocol matrix is byte-identical,
-the resize receipt passes in both worlds, the vtlib xterm conformance corpus passes 64/64 in both
-worlds, and the compiler TUI harness passes 5/5.
+#2722 terminal consolidation required two real review repairs before it can merge: the compiled POSIX
+shim consumed the application wake byte but then blocked on stdin instead of surfacing value 257, and
+the input decoder accepted malformed UTF-8 far enough for an out-of-range scalar to crash `chr` while
+the interpreted wake pipe treated every signal as a resize. Commits `8fe82b65` and `4bed8bcb` fix those
+lanes. Local validation after the repairs: the compiled/interpreted wake receipt is byte-identical, the
+input protocol matrix is byte-identical including malformed UTF-8, the resize receipt passes in both
+worlds, the vtlib xterm conformance corpus passes 64/64 in both worlds, and the compiler TUI harness
+passes 5/5.
 
 #2597 tuple-key review found a master-visible runtime correctness bug before merge: tuple keys containing
 `0.0` and `-0.0` compared equal but hashed differently, so the lookup raised `KeyError`. Commit
@@ -209,3 +211,10 @@ Capacity triage 2026-12-29 09:20 UTC: force-cancelled the current full-CI runs o
 lanes #2640, #2649 and #2659. This is queue prioritization, not a negative review: the v0.14 release
 repairs and correctness lanes were starved behind Future work, especially on the Windows runners. Those
 runs can be requeued when the v0.14 candidates are merged.
+
+Capacity triage 2026-12-29 10:15 UTC: the backlog had 367 queued jobs against about 17 concurrent
+runners, so the active validation of every non-immediate lane was force-cancelled as queue
+prioritization. The immediate batch is the release/capacity lanes #2710, #2717 and #2627 only; the
+user-blocker, correctness and performance lanes (#2592, #2597, #2593, #2607, #2643, #2644, #2653,
+#2665 and #2714) form the next requeue batch, and the async/side/terminal lanes follow. This is not a
+negative review of the cancelled lanes.
