@@ -60,6 +60,11 @@ def main() -> int:
         if "tested surface" not in text:
             problems.append(f"{rel}: behavioral validation is not scoped to the tested surface")
 
+    for path in sorted((ROOT / "upstream-issues").glob("*.md")):
+        rel = path.relative_to(REPO)
+        if "shape-dependent" not in path.read_text(encoding="utf-8"):
+            problems.append(f"{rel}: missing final-artifact remeasurement warning")
+
     measured = json.loads((ROOT / "comparison-raw.json").read_text(encoding="utf-8"))
     measured_cells = []
     for app in ("hello-cli", "sqlite-utils", "yt-dlp"):

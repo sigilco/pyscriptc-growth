@@ -32,6 +32,7 @@ real sqlite-backed CLI with stateful behavior instead of only startup behavior.
 
 ## Internal review notes
 
+- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior before sending; the quoted spike-time binary measurements are shape-dependent.
 - Do not send before v0.13.2 artifacts exist. Replace the evidence links with final release
   workflow artifacts when available.
 - Verify current upstream release practices again before sending; the receptivity note says buku

@@ -28,6 +28,7 @@ exercises real terminal formatting, sqlite behavior and application state.
 
 ## Internal review notes
 
+- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior before sending; the quoted spike-time binary measurements are shape-dependent.
 - Do not send before v0.13.2 artifacts exist. Replace the evidence links with final release
   workflow artifacts when available.
 - The original spike needed a one-line vendor rewrite for the dbcli-family

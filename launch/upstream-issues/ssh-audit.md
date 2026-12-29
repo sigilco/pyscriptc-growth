@@ -35,6 +35,7 @@ it is self-contained and exercises real network input/output.
 
 ## Internal review notes
 
+- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior before sending; the quoted spike-time binary measurements are shape-dependent.
 - Lead candidate because ssh-audit already pays manual binary-release cost for Windows.
 - Do not send before v0.13.2 artifacts exist; replace the temporary Linux-only artifact with the
   final release workflow evidence when available.

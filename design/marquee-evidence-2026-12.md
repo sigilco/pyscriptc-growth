@@ -38,3 +38,12 @@ There is no public evidence in this repository for these as validated pyscriptc 
 
 Do not name them in public launch copy as validated examples. A general statement that users can
 try arbitrary Python programs is fine; naming them as evidence is not.
+
+## Upstream outreach measurement shape
+
+The small-binary numbers quoted in the upstream outreach drafts come from spike-time builds. They
+are useful behavioral evidence, but they are not automatically measurements of the final
+v0.13.2 self-contained onefile shape. Before any upstream issue or comment is sent, rebuild the
+program with the exact release artifact, re-measure size, cold start, RSS and behavior in one run,
+and replace the quoted cells if they move. This applies especially to buku, jc, litecli and yq,
+whose quoted binaries are only 3.46-7.0 MB.

@@ -38,6 +38,7 @@ case because it exercises PyYAML, tomlkit, xmltodict and argcomplete in a small 
 
 ## Internal review notes
 
+- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior before sending; the quoted spike-time binary measurements are shape-dependent.
 - Do not send before v0.13.2 artifacts exist. Replace the evidence link with final release
   workflow artifacts when available.
 - Post as a comment on `kislyuk/yq#14`, not as a new issue. A fresh issue would be noisy because
