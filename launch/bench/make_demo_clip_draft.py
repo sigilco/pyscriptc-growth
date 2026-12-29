@@ -55,6 +55,7 @@ def svg_slide(title: str, lines: list[tuple[str, str]], footer: str) -> str:
 <rect x="36" y="34" width="1208" height="652" rx="20" fill="{PANEL}" stroke="#2b3933"/>
 <circle cx="72" cy="66" r="7" fill="#ff5f57"/><circle cx="96" cy="66" r="7" fill="#febc2e"/><circle cx="120" cy="66" r="7" fill="#28c840"/>
 <text x="150" y="73" fill="{MUTED}" class="title" xml:space="preserve">{html.escape(title)}</text>
+<text x="900" y="73" fill="{MUTED}" class="foot" xml:space="preserve">github.com/sigilco/pyscriptc</text>
 {chr(10).join(body)}
 <text x="72" y="654" fill="{MUTED}" class="foot" xml:space="preserve">{html.escape(footer)}</text>
 </svg>'''
