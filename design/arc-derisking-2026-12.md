@@ -29,8 +29,8 @@ performance design.
 PR #2557 is the sidechain hardening slice. it safe-links the small-object free
 lists, pins saturated counts into dynamic immortality instead of letting a carry
 reach layout bits, adds positive corruption controls to the Valgrind lane, and
-adds `PS_HEAP_CENSUS=1` as an exit-time live-object census by layout. it is
-mergeable and was deliberately held out of the v0.13.2 launch scope.
+adds `PS_HEAP_CENSUS=1` as an exit-time live-object census by layout. it merged
+in the first owner-approved backlog wave on 2026-12-29.
 
 ## what comparable runtimes do
 
@@ -64,7 +64,10 @@ divergence or an honest leak, never a silent claim of parity.
 the useful Nim lesson is separation, not the specific trial-deletion algorithm.
 acyclic ownership should stay cheap and deterministic; the cycle mechanism
 should be an additive collector over traced layouts, not a reason to make every
-reference count operation heavier.
+reference count operation heavier. Nim also exposes an `acyclic` annotation so
+types known acyclic do not pay collector registration overhead. pyscriptc's
+layout-id machinery should carry the same fact statically where the type system
+proves it, while class-shaped recursion stays in the traced inventory.
 
 ## allocator hardening: what is table stakes now
 
@@ -115,8 +118,8 @@ the emitting module or source span for the census layouts, still opt-in.
 
 ## recommended consolidation order
 
-1. land #2557 after the v0.13.2 freeze. it is already a coherent hardening and
-   observability slice.
+1. treat #2557 as landed baseline. the next hardening work should build on its
+   safe-linking, saturation and census controls rather than reopening them.
 2. replace conservative thread escalation with the measured biased-RC layout
    before generalized object ownership widens. this is the highest correctness
    and performance risk because the current bridge makes RC traffic globally
