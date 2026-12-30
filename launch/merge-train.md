@@ -381,3 +381,7 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 
 - Scratch integration `4531e596` now combines #2750, #2755 and #2753 plus the unpublished pool payload commit. The three-way merge is clean except for a trivial additive async-design-doc context merge.
 - Validation on that exact combined tree: 15 targeted async/pool/packaging/selfpack tests passed, and all three differential probes MATCH (`asyncio_reverse_bridge_deterministic`, `pool_map`, `island_compat_surface`). This is the post-rc merge candidate order evidence: #2750, #2755, then the integrated #2753 head.
+
+## 2026-12-30 14:28 UTC — PR #2755 Apple retry status
+
+- The first retried `macos platform tests` job (`163314590062`) was again zero-runner-cancelled at 14:13:20Z. A second failed-only retry produced job `163326722739`, queued at 14:18:56Z. All non-Apple #2755 lanes remain green; this is still the GitHub Apple-capacity incident, not product signal. The next bounded check is scheduled for 15:45 CET.
