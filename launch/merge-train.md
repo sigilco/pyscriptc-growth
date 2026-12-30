@@ -385,3 +385,7 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 ## 2026-12-30 14:28 UTC — PR #2755 Apple retry status
 
 - The first retried `macos platform tests` job (`163314590062`) was again zero-runner-cancelled at 14:13:20Z. A second failed-only retry produced job `163326722739`, queued at 14:18:56Z. All non-Apple #2755 lanes remain green; this is still the GitHub Apple-capacity incident, not product signal. The next bounded check is scheduled for 15:45 CET.
+
+## 2026-12-30 14:48 UTC — Intel macOS capacity experiment opened
+
+- Opened PR #2759 (`c781b793`) moving the pull-request `macos platform tests` lane to `macos-15-intel`. The lane needs Darwin/Xcode rather than Apple Silicon; native arm64/x86_64 coverage remains in the release matrix. This is a live capacity experiment because community reports say public arm64 hosted runners are broadly timing out while Intel macOS capacity remains available.
