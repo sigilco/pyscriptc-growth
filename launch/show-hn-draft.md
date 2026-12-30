@@ -18,9 +18,9 @@ Warm starts, median of 20 `--help` runs:
 
 | program | PyInstaller | pyscriptc |
 |---|---:|---:|
-| hello-cli | 197.6 ms | 62.7 ms |
-| sqlite-utils | 373.2 ms | 213.5 ms |
-| yt-dlp | 436.1 ms | 226.4 ms |
+| hello-cli | 208.9 ms | 65.7 ms |
+| sqlite-utils | 378.7 ms | 222.9 ms |
+| yt-dlp | 433.8 ms | 223.5 ms |
 
 That is 1.7x to 3.2x faster warm starts. PyInstaller created 37 to 84 files under `/tmp` per launch in these builds. pyscriptc created zero, verified with strace.
 

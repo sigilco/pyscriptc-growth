@@ -40,19 +40,19 @@ Proof hierarchy, strongest first:
 
 | # | state |
 |---|---|
-| 1 | done for exact final master `ed363afc`; artifacts in `comparison-table.md` and `comparison-raw.json`, with copy mechanically refreshed by `launch/bench/refresh_comparison_copy.py` |
+| 1 | done for exact final master `d6a1a0aa`; artifacts in `comparison-table.md` and `comparison-raw.json`, with copy mechanically refreshed by `launch/bench/refresh_comparison_copy.py` |
 | 2 | action source exists in `sigilco/pyscriptc`; declared-dependency dogfood targets are prepared and pre-release-compiled here, final Action matrix validation waits for the v0.13.2 tag. Known polish gap: the Action still calls deprecated `compile`. A pyproject program directory can use `build --program`, but that is not byte-identical to the current auto-detected `compile DIR` shape (the island program flag changes), so this needs an explicit v0.14 CLI decision rather than a mechanical spelling swap |
 | 3 | tap formula and checksum bump script exist; running the bump waits for the release tag. Live Linuxbrew verification found and fixed two install-path issues: Homebrew 7 needs `brew trust sigilco/tap`, and the formula now refuses glibc older than 2.38 with a PyPI-wheel message instead of installing a non-runnable binary. The published Linux x86-64 binary itself prints `pyscriptc 0.13.1` correctly inside a clean `ubuntu:24.04` container |
 | 4 | mise verified working through `github:sigilco/pyscriptc` with no registry PR; aqua entry remains prepared but unsent by design |
 | 5 | done; `metrics/fence-stats.json` is the public corpus-stats artifact |
 | 6 | first-wave plan plus six owner-review drafts prepared (ssh-audit, sqlite-utils, buku, jc, litecli, yq); all linked public evidence pages and the temporary ssh-audit showcase artifact return HTTP 200. Nothing sent before owner review |
-| 7 | Show HN, full longform, r/Python and social-thread drafts exist with corrected corpus counts and the marquee evidence boundary applied (`design/marquee-evidence-2026-12.md`); the final 15-second yt-dlp demo clip exists at `launch/media/yt-dlp-demo-v0.13.2.mp4` (plus webp), regenerated from the exact `ed363afc` measurement. Owner voice/edit pass is still required |
-| 8 | quickstart verification is automated by `launch/bench/verify_quickstart.sh` and passes on exact final master `ed363afc`; landing update is merged through pyscriptc PR #2633, with owner review of the final public page still required |
+| 7 | Show HN, full longform, r/Python and social-thread drafts exist with corrected corpus counts and the marquee evidence boundary applied (`design/marquee-evidence-2026-12.md`); the final 15-second yt-dlp demo clip exists at `launch/media/yt-dlp-demo-v0.13.2.mp4` (plus webp), regenerated from the exact `d6a1a0aa` measurement. Owner voice/edit pass is still required |
+| 8 | quickstart verification is automated by `launch/bench/verify_quickstart.sh` and passes on exact final master `d6a1a0aa`; landing measurement copy is merged through pyscriptc PR #2633 and final refresh #2748, with owner review of the final public page still required |
 | 9 | verified as a no-op: the GitHub language endpoint already reports Python as the dominant language by a wide margin, so no `.gitattributes` PR is needed |
 
 ## Owner critical path
 
-1. Wait for final master CI on `ed363afc` (`52722084912`) and then dispatch the exact-commit rehearsal with `gh workflow run release.yml --repo sigilco/pyscriptc -f ref=ed363afcff0d5163d5a2c33535321da00fdccc5c`. Quickstart, comparison evidence, launch copy and the final demo clip are already refreshed.
+1. Wait for final master CI on `d6a1a0aa` (`52725237679`) and then dispatch the exact-commit rehearsal with `gh workflow run release.yml --repo sigilco/pyscriptc -f ref=d6a1a0aa767019f2e7c5cdea64d3c6df207a7b96`. Quickstart, comparison evidence, launch copy and the final demo clip are already refreshed.
 2. Configure `RELEASE_TOKEN` or plan to push the rc tag manually; without that owner action the rc cannot be cut even after the rehearsal is green.
 3. Cut `v0.13.2-rc.1`, verify the produced artifact shape with `python3 launch/bench/verify_release_assets.py v0.13.2-rc.1`, then cut stable v0.13.2 and rerun the verifier against the stable tag.
 4. Review the landing-page PR and the first upstream issue before anything public goes out.

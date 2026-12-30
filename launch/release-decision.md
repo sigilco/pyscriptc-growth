@@ -164,7 +164,7 @@ exact-commit rehearsal are refreshed after the merge wave settles.
 ## Final merge-wave outcome (2026-12-30)
 
 The owner deliberately widened scope and the backlog wave is now complete: every open implementation PR
-was either merged or closed as superseded/stale, and final master is `ed363afcff0d5163d5a2c33535321da00fdccc5c`.
+was either merged or closed as superseded/stale, and final master is `d6a1a0aa767019f2e7c5cdea64d3c6df207a7b96`.
 That makes the earlier "freeze now" and "hold the full train" rows historical operating options, not the
 current state. The v0.13.2 candidate is therefore the final merge-wave master once its evidence refresh
 finishes, not `e6e48403`.

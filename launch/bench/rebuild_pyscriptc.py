@@ -165,6 +165,15 @@ def prepare_vtrees(root: Path, refresh: bool) -> dict[str, Path]:
 
 
 def compile_one(compiler: Path, vtree: Path, outbase: Path, extra_excludes: list[str]) -> Path:
+    # The compiler leaves its non-onefile output directory at `outbase`; make
+    # exact-commit rebuilds idempotent instead of failing on the second run.
+    if outbase.is_dir():
+        shutil.rmtree(outbase)
+    elif outbase.exists():
+        outbase.unlink()
+    stale_onefile = outbase.with_suffix(".onefile")
+    if stale_onefile.exists():
+        stale_onefile.unlink()
     outbase.parent.mkdir(parents=True, exist_ok=True)
     command = [
         "uv",
