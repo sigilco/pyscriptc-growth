@@ -337,3 +337,8 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 - Review of the exact rehearsal binary exposed a production-only #2755 gap: Nuitka's extracted payload carries data files but no `pyscriptc/*.py` module sources, so the compat facade's filesystem lookup would have produced an empty veneer set in the release compiler even though source-checkout validation passed.
 - Root cause confirmed by inspecting `onefile-0.13.1-d6a1a0aa7670`: `__init__.py`, `_annotations.py`, `_runtime_model.py` and `_runtime_db.py` are absent. Nuitka explicit `--include-data-files` entries do copy `.py` files despite the suffix filter that affects directory inclusion; a minimal standalone binary also proves a compiled module's `__file__` repoints at the extracted data path after the source tree is moved away.
 - Local #2755 head is now `85c761ba`: release packaging and the selfpack payload both carry the four current compat veneer sources; targeted release/selfpack tests pass 3/3 plus ruff and format checks. The commit remains unpushed behind the exact-commit rehearsal freeze.
+
+## 2026-12-30 13:24 UTC — release workflow hardening note
+
+- The runtime-pack cancellation exposed one release-workflow weakness outside the freeze scope: `checksums and draft release` gates on `build` and `verify` only, so it ran and produced a rehearsal bundle while `runtime pack (macos-arm64)` was cancelled. The whole run still correctly concluded failure and `--failed` requeued the missing lane, but a tag build could create a partial draft before the overall failure is obvious.
+- Post-release hardening candidate: require `needs.runtime-pack.result == 'success'` and `needs.wasm-assets.result == 'success'` in that job's `if`. Not a v0.13.2 freeze change.
