@@ -143,3 +143,15 @@ The published GitHub release compiler binary was tested inside a clean `ubuntu:2
 3. the resulting 2.7 MB native `hello` binary printed `hello from a native binary` with rc=0.
 
 This validates the compiler binary's happy path on a supported glibc. The same binary correctly fails on Ubuntu 22.04's glibc 2.35 because the release workflow intentionally builds on ubuntu-24.04; the tap formula now refuses that unsupported floor instead of installing a non-runnable binary.
+
+## Release-tree cold verification (2026-12-30, master 5a5dcd46)
+
+The exact quickstart chain passes on current master after the union-lane merge:
+
+1. clean `python:3.13` container, `pip install git+https://github.com/sigilco/pyscriptc.git@5a5dcd46f0273b87c89171b936093ce0fe4dfb80`
+2. `python -m pyscriptc build app.py --skip-check --emit bin -o hello --embed-python bundle --onefile --strip-runtime`
+3. 14,051,089-byte `hello.onefile` produced successfully on the 3.13 host
+4. binary copied into `debian:bookworm-slim` with no python, pip, or venv: correct output, rc=0
+5. the same binary under `env -i`: correct output, rc=0 in both containers
+
+This is an intermediate freshness check only. The launch evidence still must be regenerated on the final merge-wave commit before the rc.
