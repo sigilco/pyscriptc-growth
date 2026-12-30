@@ -44,7 +44,10 @@ python3 launch/bench/measure.py \
 The rebuild script pins the three vendored input closures, prunes pip's host-side
 scaffolding back to the measured site-package trees, compiles the three force-island
 onefiles with the commands recorded in the comparison table, and writes the measurement
-spec. PyInstaller cells are rebuilt separately only when the PyInstaller version or
-reference inputs change. The script was validated on master `5a5dcd46`: all three outputs
-compiled, `sqlite-utils :memory: "select 1"` returned `[{"1": 1}]`, and yt-dlp printed
-`2026.12.12`.
+spec. It passes `--no-host-deps`: optional imports absent from the pinned input closure
+must stay absent rather than being filled from the compiler host's site-packages.
+PyInstaller cells are rebuilt separately only when the PyInstaller version or reference
+inputs change. The host-isolated path was validated on master `5a5dcd46`: sqlite-utils
+returned `[{"1": 1}]` with dependency staging disabled, and yt-dlp both printed
+`2026.12.12` and completed the measured file-URL JSON workload with dependency staging
+disabled.

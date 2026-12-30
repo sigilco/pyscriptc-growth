@@ -60,6 +60,7 @@ COMMON_ARGS = [
     "bundle",
     "--onefile",
     "--strip-runtime",
+    "--no-host-deps",
     "--bundle-exclude",
     "hypothesis",
     "--bundle-exclude",
