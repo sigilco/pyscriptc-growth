@@ -375,7 +375,7 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 
 - Independent of the release freeze, local branch `work/fuzz-oracle-widening` now carries `e5a477b7` for issue #2326 lane 2. The grammar adds probe-verified enumerate/zip/reversed/dict-items loops, negative/step slicing and list slice assignment, list/dict/set/nested comprehensions and generator expressions, plus bytes/str/list/builtin method-tail shapes, including nonzero-start enumerate, strict equal-length zip, reverse bytes search/split, empty partition/rpartition and newline splitlines.
 - Validation on the exact branch: 11/11 generator pins, `mise run format-check` green, ruff green, and one strict-native differential run over seeds `0-399` reported 400 match / 0 differ / 0 fenced / 0 error.
-- The branch is deliberately unpublished for the moment because scripts/tests classify as compiler changes and would consume another scarce Apple CI slot behind PR #2755.
+- The branch is pushed as `work/fuzz-oracle-widening`, but the PR is deliberately unopened for the moment because scripts/tests classify as compiler changes and opening it would consume another scarce Apple CI slot behind PR #2755. Branch pushes do not run CI in this repository.
 
 ## 2026-12-30 14:29 UTC — combined v0.14 integration receipt
 
