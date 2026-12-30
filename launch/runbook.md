@@ -60,7 +60,9 @@ Proof hierarchy, strongest first:
 
 ## Post-rc implementation state (no owner action needed)
 
-The v0.14 lanes are deliberately held so master stays at the rehearsed exact head. The prepared merge order after the rc freeze lifts is pyscriptc PR #2750, then #2755, then the integrated #2753 head; #2769 is independent and nearly green. The combined #2750/#2755/#2753 tree has passed 67 focused tests plus 5 expected xfails and all three relevant differential probes byte-match CPython. #2755 is fully green; #2750 is substantively green except a zero-runner macOS cancellation; #2753 has the synthesized-seed fix pushed and a fresh matrix running. The widened oracle-fuzz lanes #2760 and #2764 are already merged.
+The v0.14 lanes are deliberately held so master stays at the rehearsed exact head. The prepared merge order after the rc freeze lifts is pyscriptc PR #2750, then #2755, then the integrated #2753 head; #2769 is independent and fully green (43 passed, 0 failed). The combined #2750/#2755/#2753/#2769 tree has passed 34 focused tests plus 5 expected xfails, and all four relevant differential probes (`pool_map`, `island_compat_surface`, `asyncio_reverse_bridge_deterministic`, `arc_immortal_strings`) byte-match CPython. #2755 is fully green; #2750 is substantively green except a zero-runner macOS cancellation; #2753's macOS lane hit one host-libpython compile timeout that a 1.17-second Linux control makes likely host/flake noise rather than the pool change. The widened oracle-fuzz lanes #2760 and #2764 are already merged.
+
+Two non-product release-infrastructure fixes are prepared behind the same exact-head decision: PR #2772 fixes the prerelease `cut-release` tag spelling, and issue #2771 plus branch `work/apple-concurrency-queue` fix the Apple concurrency group's older-queued-job cancellation. They are not part of the v0.14 product scope decision; merging either before rc still requires a fresh exact-head rehearsal because the release bar is commit-pinned.
 
 ## Launch day timeline (all times CET)
 
