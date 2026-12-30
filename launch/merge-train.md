@@ -389,3 +389,7 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 ## 2026-12-30 14:48 UTC — Intel macOS capacity experiment opened
 
 - Opened PR #2759 (`c781b793`) moving the pull-request `macos platform tests` lane to `macos-15-intel`. The lane needs Darwin/Xcode rather than Apple Silicon; native arm64/x86_64 coverage remains in the release matrix. This is a live capacity experiment because community reports say public arm64 hosted runners are broadly timing out while Intel macOS capacity remains available.
+
+## 2026-12-30 14:55 UTC — PR #2755 fully green
+
+- PR #2755's fourth macOS attempt acquired a runner at 14:46 UTC and passed; `ci-ok` then passed. The exact head `dde92e9c` is fully green across 44 lanes with zero failures. It remains unmerged only because the v0.13.2 freeze keeps master at rehearsed `d6a1a0aa`. The post-rc merge order remains #2750, #2755, then integrated #2753.

@@ -60,7 +60,7 @@ Proof hierarchy, strongest first:
 
 ## Post-rc implementation state (no owner action needed)
 
-The v0.14 lanes are deliberately held so master stays at rehearsed `d6a1a0aa`. The prepared merge order after the rc freeze lifts is pyscriptc PR #2750, then #2755, then the integrated #2753 head; the combined tree has already passed targeted async/pool/packaging tests and all three relevant differential probes. #2755 is green everywhere except repeated zero-runner Apple capacity cancellations. The widened oracle-fuzz branch `work/fuzz-oracle-widening` is pushed with 400/400 byte-exact seeds, but its PR is deliberately unopened until doing so no longer competes for the scarce Apple lane.
+The v0.14 lanes are deliberately held so master stays at rehearsed `d6a1a0aa`. The prepared merge order after the rc freeze lifts is pyscriptc PR #2750, then #2755, then the integrated #2753 head; the combined tree has already passed targeted async/pool/packaging tests and all three relevant differential probes. #2755 is now fully green on its exact head after the Apple retry acquired a runner. The widened oracle-fuzz branch `work/fuzz-oracle-widening` is pushed with 400/400 byte-exact seeds, but its PR is deliberately unopened until doing so no longer competes for the scarce Apple lane.
 
 ## Launch day timeline (all times CET)
 
