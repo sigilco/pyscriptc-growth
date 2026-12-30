@@ -1,6 +1,6 @@
 # Release notes draft: v0.13.2 (or whatever the cut is numbered)
 
-*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `ed363afc`.
+*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `d6a1a0aa`.
 Regenerate the commit list at cut time.*
 
 ## Headline

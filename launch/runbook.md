@@ -55,7 +55,7 @@ Proof hierarchy, strongest first:
 1. Wait for final master CI on `d6a1a0aa` (`52725237679`) and then dispatch the exact-commit rehearsal with `gh workflow run release.yml --repo sigilco/pyscriptc -f ref=d6a1a0aa767019f2e7c5cdea64d3c6df207a7b96`. Quickstart, comparison evidence, launch copy and the final demo clip are already refreshed.
 2. Configure `RELEASE_TOKEN` or plan to push the rc tag manually; without that owner action the rc cannot be cut even after the rehearsal is green.
 3. Cut `v0.13.2-rc.1`, verify the produced artifact shape with `python3 launch/bench/verify_release_assets.py v0.13.2-rc.1`, then cut stable v0.13.2 and rerun the verifier against the stable tag.
-4. Review the landing-page PR and the first upstream issue before anything public goes out.
+4. Review the final landing page and the first upstream issue before anything public goes out.
 5. After the GitHub release assets exist, run `scripts/bump-pyscriptc 0.13.2` in `homebrew-tap`, test the formula, and push it. The bump script was validated against the published v0.13.1 asset set on 2026-12-28: it found all four required binaries and left the already-current formula unchanged.
 
 ## Launch day timeline (all times CET)
