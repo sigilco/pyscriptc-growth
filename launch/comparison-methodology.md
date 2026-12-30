@@ -47,7 +47,10 @@ onefiles with the commands recorded in the comparison table, and writes the meas
 spec. It passes `--no-host-deps`: optional imports absent from the pinned input closure
 must stay absent rather than being filled from the compiler host's site-packages.
 PyInstaller cells are rebuilt separately only when the PyInstaller version or reference
-inputs change. The host-isolated path was validated on master `5a5dcd46`: sqlite-utils
-returned `[{"1": 1}]` with dependency staging disabled, and yt-dlp both printed
-`2026.12.12` and completed the measured file-URL JSON workload with dependency staging
-disabled.
+inputs change. The host-isolated path was validated on master `69659edf`: all three
+force-island onefiles compiled with `--no-host-deps`; hello printed `hello benchmark`,
+sqlite-utils returned `[{"1": 1}]` with no stderr, and yt-dlp completed the measured
+file-URL JSON workload with rc 0, 1,996 output bytes and no stderr. The produced sizes
+were 14,139,948 bytes for hello-cli, 15,404,653 for sqlite-utils and 22,245,969 for
+yt-dlp. This is an intermediate correctness receipt only; final launch measurements are
+still rerun on the final merge-wave commit.
