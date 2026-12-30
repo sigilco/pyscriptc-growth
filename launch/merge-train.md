@@ -348,3 +348,8 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 - Exact-commit release rehearsal `52733841512` on `d6a1a0aa767019f2e7c5cdea64d3c6df207a7b96` is fully green: preflight, verify-dists, all five shipping binaries, experimental windows-arm64, browser bundle, both runtime packs, checksums and draft-release shape. `publish to PyPI` remained correctly skipped for the rehearsal.
 - `build (macos-arm64)` passed build plus full smoke on attempt 5. `runtime pack (macos-arm64)` passed on attempt 7 after two zero-runner cancellations; the final checksum job then reran and uploaded the complete 291,131,145-byte release-bundle artifact at 13:27:16Z.
 - The release gate for v0.13.2-rc.1 is therefore satisfied on the exact commit. Remaining owner blocker: configure `RELEASE_TOKEN` or push the rc tag manually.
+
+## 2026-12-30 13:32 UTC — rehearsal bundle verification
+
+- Downloaded the final 13:27:16Z `release-bundle` artifact from rehearsal `52733841512`: it contains exactly the five shipping compiler binaries, both runtime packs, the wasm bundle and `sha256sums.txt` (9 files).
+- `sha256sum -c sha256sums.txt` passes for every row locally. The wasm asset is correctly stamped `0.13.1` because the rehearsal intentionally ran on the pre-release-bump parent commit; the release-bar parent-rehearsal rule covers the later version-only release commit.
