@@ -167,3 +167,15 @@ The exact quickstart chain passes on current master after the class-dispatch and
 5. the same binary under `env -i`: correct output, rc=0
 
 This is an intermediate freshness check only. The launch evidence still must be regenerated on the final merge-wave commit before the rc.
+
+## Release-tree cold verification (2026-12-30, master ae70cbb0)
+
+The exact quickstart chain passes on current master after the async-bridge merge:
+
+1. clean `python:3.13` container, `pip install git+https://github.com/sigilco/pyscriptc.git@ae70cbb0a2ede173d5f309eeaebd01f3892d180b`
+2. `python -m pyscriptc build app.py --skip-check --emit bin -o hello --embed-python bundle --onefile --strip-runtime`
+3. 14,051,021-byte `hello.onefile` produced successfully on the 3.13 host
+4. binary copied into `debian:bookworm-slim` with no python, pip, or venv: correct output, rc=0
+5. the same binary under `env -i`: correct output, rc=0
+
+This is an intermediate freshness check only. The launch evidence still must be regenerated on the final merge-wave commit before the rc.
