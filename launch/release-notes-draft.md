@@ -1,7 +1,7 @@
-# Release notes draft: v0.13.2 (or whatever the cut is numbered)
+# Release notes draft: v0.13.2rc1 / tag v0.13.2-rc.1
 
 *Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `d6a1a0aa`.
-Regenerate the commit list at cut time.*
+The dry-run release bar confirms the rc numbering and base commit. Regenerate the date and commit list at cut time.*
 
 ## Headline
 
