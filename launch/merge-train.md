@@ -358,3 +358,9 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 
 - Dry-run-only `cut-release` run `52760530759` created no branch, PR or tag. It computed `version 0.13.1 -> 0.13.2rc1`, tag `v0.13.2-rc.1`, base `d6a1a0aa767019f2e7c5cdea64d3c6df207a7b96`.
 - The release bar passed all rows: rc count, perf smoke and rehearsal. `HAVE_RELEASE_TOKEN` remains false, so the owner still must configure the secret or perform the manual tag path.
+
+## 2026-12-30 13:42 UTC — pool/facade integration prepared
+
+- PR #2755 head `dde92e9c` is pushed. The authorship guard initially failed only because the PR-update tool appended the session footer after the required disclosure line; the body was repatched exactly and the guard is green.
+- Scratch integration `scratch/pool-facade-integration` now merges #2755 into the #2753 branch and adds local commit `77ecf9e8`, carrying `_runtime_pool.py` in the Nuitka and selfpack compiler payloads. Validation on that exact integrated tree: 12 targeted packaging/selfpack/pool tests passed, `differential/pool_map` MATCH, and a force-island program printed `pool [1, 4, 9]`.
+- This scratch commit is deliberately unpublished until #2755 lands; then it belongs in #2753 as the pool-side half of the facade packaging contract.
