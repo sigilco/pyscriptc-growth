@@ -326,3 +326,8 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 
 - The exact rehearsal's `build (macos-arm64)` lane acquired a runner on attempt 5 and passed build plus full smoke at 12:42:32Z. `runtime pack (macos-arm64)` is the only remaining lane.
 - Local contingency evidence: `uv run python scripts/build_runtime_pack.py --platform macos-arm64 -o /tmp/macos-runtime-pack-test` succeeds on Linux and produces a 39.3 MB pack, so the runtime-pack lane does not inherently need scarce Apple capacity; moving it to Ubuntu is a post-release hardening candidate, not a v0.13.2 freeze change.
+
+## 2026-12-30 13:06 UTC — deferred PR hardening
+
+- PR #2755 local head `40ecb7ab` now also passes the broader island suite: 140 passed, 10 skipped, 6 xfailed across all `tests/test_island_*` modules. This is validation only; the three strengthened commits remain unpushed behind the exact-commit release freeze.
+- The stale PR #2753 CI run on remote head `b516063c` was cancelled after its final zig lanes passed because local head `4076b01a` will supersede it; this avoids tying up scarce Apple runners for a lane that cannot merge before #2755.
