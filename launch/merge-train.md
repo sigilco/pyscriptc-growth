@@ -419,3 +419,15 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 - PR #2760 is now pushed at `3aa9543f`. Review of the widened grammar exposed a real generator-ordering bug: helper selection ran only after `call_helper_stmt`, so the helper-call site always saw no selected helper and cross-function shapes never executed. The generator now selects helpers before emitting the body.
 - The same pushed head adds executed object-model and function-boundary shapes: class construction/method mutation, default and keyword calls, tuple returns, recursion, list copy/multiplication, dictionary update/pop, bytes decode/encode/hex, true assertions, and `while`/`else`.
 - Exact-head local validation: 20/20 generator pins, ruff and repository format check clean, seeds `0-399` all byte-matched strict-native versus the pinned oracle (400 match / 0 differ / 0 fenced / 0 error). Fresh PR CI has started on the exact head.
+
+## 2026-12-30 15:55 UTC — musl libm shim root cause fixed locally
+
+- The musl `float_math` timeout rows are root-caused to `ps_libmshim.c`: the shim strong-defines the transcendentals even for statically linked musl, then `dlopen("libm.so.6")` fails and the shim calls the resulting null pointer. Bisect identified the system-libm shim commit as first bad; direct zig/musl C probes ruled out zig or musl alone.
+- Opened issue #2761 and PR #2762 at `56cf191d`. The fix compiles the strong shim only for glibc, leaving the musl translation unit empty so the static libm implementation executes. Object-symbol proof: the musl object defines none of the shimmed symbols while the glibc object defines all seven.
+- Exact local validation: x86_64 musl receipt harness 5 built / 5 ran / 5 matched, focused static-musl regression test passed, `tests/test_receipts.py` plus `tests/test_stdlib_math.py` 29 passed, `math_surface` differential probe MATCH, and the glibc target still byte-matches the pinned oracle inside Ubuntu 24.04.
+- Release consequence: this bug exists on rehearsed master `d6a1a0aa`. Merging #2762 before rc invalidates the exact rehearsal and requires revalidation/rehearsal; shipping rc without it ships a known static-musl crash. This is an owner release decision, not a CI question.
+
+## 2026-12-30 15:58 UTC — generated snapshot review
+
+- Closed PR #2756 as noncurrent: its musl failures are real but now tracked in #2761/#2762, and the release freeze means the first post-freeze nightly supersedes the snapshot before it can land.
+- Closed PR #2757 as noncurrent and unclean: `builtins.bytearray.pop` became `build-error` only because the runner lacked the zig shim, while `top100.pyparsing` is an unadjudicated compile timeout. A clean post-freeze nightly should supersede it rather than hand-editing generated data.
