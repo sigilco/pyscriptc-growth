@@ -1,6 +1,6 @@
 # Release notes draft: v0.13.2 (or whatever the cut is numbered)
 
-*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `5a5dcd46`.
+*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `a64fa72a`.
 Regenerate the commit list at cut time.*
 
 ## Headline
@@ -118,12 +118,21 @@ tested: https://github.com/sigilco/pyscriptc-growth
 - **Stdlib pure-call row migration** (#2703): the demonstrated scalar, container, logging, sys, base64,
   math, urllib, re, time, datetime, shutil and hash constructor rows move into generated lowering rows,
   making that demonstrated surface data-driven rather than handwritten.
+- **Sequence scalar MIR lanes** (#2644): `list(str)` expands characters into one pre-sized result and
+  dynamic `str` repetition enters the MIR lane, avoiding iterator temporaries and repeated append growth
+  while preserving byte-exact string behavior. A 500,000-character receipt measures `list(str)` at 15.93 ms
+  compiled versus 46.08 ms for the previous comprehension shape.
 - **Release asset integrity** (#2709, #2710, #2717): tag-triggered drafts pin and verify their tag,
   benchmark assets wait for the draft instead of vanishing, and `sha256sums.txt` checksums each bundle
   asset exactly once.
 
 ## Native lane increments
 
+- **Closed-world class and Protocol dispatch** (#2724): base-typed and Protocol-typed method, property
+  and dunder calls now dispatch on the receiver's exact runtime layout, including structural Protocol
+  conformance, nominal primary-chain substitution, cross-module overrides and exact evaluation order.
+  Runtime metaclass machinery, monkeypatching, instance dictionaries, runtime class objects, Protocol data
+  attributes and reflected-operator priority remain explicit fences.
 - sys.getrefcount lowering (#2486); enum member `.value` through variables (#2475);
   dataclasses.asdict static unroll (#2492); bytearray kind slice 1 + split/rsplit (#2489 #2498);
   KMP substring scans close the quadratic find/count exposure (#2476 #2478);
