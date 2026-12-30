@@ -105,3 +105,10 @@ Correction on pool shape: GitHub's hosted-runner table places `macos-latest`, `m
   the sole Apple waiter. No retry could be opened immediately because the same workflow's long zig lanes
   were still running; the correct retry point is when the workflow completes and `rerun-failed-jobs`
   recreates the Apple lane plus `ci-ok` together.
+- The serial policy then cleared two lanes in a row: #2746's retry `162978691286` started at 02:34:29Z
+  and succeeded, and #2721's retry `162979419377` started at 02:41:29Z and succeeded. Those successes do
+  not remove the capacity problem; they show that a sole serialized waiter can still win the pool.
+- 2026-12-30 03:16 UTC: #2734's serialized platform job `162990170564` was created at 03:00:41Z, never
+  started, and was cancelled at 03:16:30Z with zero steps. This was another sole-waiter runner-acquisition
+  loss, not a product signal. The correct retry point is when the same workflow's long zig lanes complete,
+  so `rerun-failed-jobs` recreates the Apple lane plus `ci-ok` together.
