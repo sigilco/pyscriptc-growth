@@ -397,3 +397,9 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 ## 2026-12-30 14:58 UTC — fuzz widening PR opened
 
 - Opened PR #2760 at `e5a477b7` for issue #2326 lane 2. Local validation before opening: 11/11 generator pins, ruff/format clean, and seeds `0-399` all byte-matched strict-native versus the pinned oracle (400 match / 0 differ / 0 fenced / 0 error).
+
+## 2026-12-30 15:14 UTC — Intel macOS lane repair under test
+
+- PR #2759's first Intel execution acquired a runner at 14:58:30 UTC, proving pool availability, then exposed two host-architecture test-harness assumptions rather than product regressions: fake archive objects mixed host C objects with honest aarch64 zig objects, and two embed override tests implicitly resolved the host platform. Fixed locally as `537c8291`; the four focused tests pass and the resulting fake-build C/zig objects are both host x86-64 objects on Linux.
+- PR #2760's arm64 macOS job never acquired a runner and was blocking the repository-wide serial Apple queue. Its CI run `52774651708` was deliberately cancelled after 31 lanes had passed with zero product failures so the fixed PR #2759 Intel lane could run; this is capacity sequencing, not fuzz-product signal. PR #2760 needs a fresh full run after the capacity lane settles.
+- The fixed PR #2759 Intel job `163358976264` acquired runner `GitHub Actions 1000185729` at 15:13:17 UTC and is executing.
