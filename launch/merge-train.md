@@ -358,6 +358,7 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 
 - Dry-run-only `cut-release` run `52760530759` created no branch, PR or tag. It computed `version 0.13.1 -> 0.13.2rc1`, tag `v0.13.2-rc.1`, base `d6a1a0aa767019f2e7c5cdea64d3c6df207a7b96`.
 - The release bar passed all rows: rc count, perf smoke and rehearsal. `HAVE_RELEASE_TOKEN` remains false, so the owner still must configure the secret or perform the manual tag path.
+- Dry-run inspection also exposed a post-release hardening item: prepare-stage existing-tag and changelog-link spelling use the PEP-normalized `v0.13.2rc1`, while the actual tag stage correctly derives `v0.13.2-rc.1`. This does not block rc1 because no such tag exists and the tag stage is correct, but the release PR editor should use the hyphenated tag in the compare link.
 
 ## 2026-12-30 13:42 UTC — pool/facade integration prepared
 
