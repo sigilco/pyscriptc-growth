@@ -52,13 +52,11 @@ Proof hierarchy, strongest first:
 
 ## Owner critical path
 
-1. Decide when to stop the backlog merge wave and refresh launch evidence. The six consumer patches #2681-#2686 are already merged, along with the landing update, wasm CLI discoverability, the onefile slim-container repair, the Apple-capacity reduction, the #2704-#2708 consumer-performance/correctness tail, and the release repairs #2709/#2710/#2717. Current master is therefore far ahead of the last exact rehearsal parent `e6e48403`; the next rehearsal must run on the final merge-wave commit. The live order and capacity assessment is `launch/merge-train.md`.
-2. Decide whether the remaining numeric list-access stack joins before the rc: fully-green #2714 scalar writes, then fully-green #2716 spare-capacity scalar appends. Both are behavior-preserving #2677 slices but have not yet merged.
-3. Decide whether any of the remaining v0.14 correctness/compatibility lanes join before the rc or wait for the next minor. The active review batch is #2592, #2593, #2597, #2607, #2643, #2644, #2653 and #2665; each inclusion requires the same quickstart/benchmark/exact-rehearsal refresh.
-4. Configure `RELEASE_TOKEN` or plan to push the rc tag manually; the exact-commit rehearsal for `e6e48403` is green but stale, and any later merge still requires the same rehearsal refresh.
-5. Cut `v0.13.2-rc.1`, verify the produced artifact shape with `python3 launch/bench/verify_release_assets.py v0.13.2-rc.1`, then cut stable v0.13.2 and rerun the verifier against the stable tag.
-6. Review the landing-page PR and the first upstream issue before anything public goes out.
-7. After the GitHub release assets exist, run `scripts/bump-pyscriptc 0.13.2` in `homebrew-tap`, test the formula, and push it. The bump script was validated against the published v0.13.1 asset set on 2026-12-28: it found all four required binaries and left the already-current formula unchanged.
+1. Decide when to stop the backlog merge wave and refresh launch evidence. The open implementation backlog is down to seven PRs; the active v0.14 lanes are #2724, #2729, #2734 and #2644, while #2641, #2649 and #2659 are milestone-`Future` lanes that need an explicit merge-or-defer decision. Current master is far ahead of the last exact rehearsal parent `e6e48403`; the next rehearsal must run on the final merge-wave commit. The live order and capacity assessment is `launch/merge-train.md`.
+2. Configure `RELEASE_TOKEN` or plan to push the rc tag manually; the exact-commit rehearsal for `e6e48403` is green but stale, and any later merge still requires the same rehearsal refresh.
+3. Cut `v0.13.2-rc.1`, verify the produced artifact shape with `python3 launch/bench/verify_release_assets.py v0.13.2-rc.1`, then cut stable v0.13.2 and rerun the verifier against the stable tag.
+4. Review the landing-page PR and the first upstream issue before anything public goes out.
+5. After the GitHub release assets exist, run `scripts/bump-pyscriptc 0.13.2` in `homebrew-tap`, test the formula, and push it. The bump script was validated against the published v0.13.1 asset set on 2026-12-28: it found all four required binaries and left the already-current formula unchanged.
 
 ## Launch day timeline (all times CET)
 
