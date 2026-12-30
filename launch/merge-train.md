@@ -376,3 +376,8 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 - Independent of the release freeze, local branch `work/fuzz-oracle-widening` now carries `d681766e` for issue #2326 lane 2. The grammar adds probe-verified enumerate/zip/reversed/dict-items loops, negative/step slicing and list slice assignment, list/dict/set/nested comprehensions and generator expressions, plus bytes/str/list/builtin method-tail shapes.
 - Validation on the exact branch: 10/10 generator pins, `mise run format-check` green, ruff green, and two independent 100-seed strict-native differential runs (`0-99`, `100-199`) each reported 100 match / 0 differ / 0 fenced / 0 error.
 - The branch is deliberately unpublished for the moment because scripts/tests classify as compiler changes and would consume another scarce Apple CI slot behind PR #2755.
+
+## 2026-12-30 14:29 UTC — combined v0.14 integration receipt
+
+- Scratch integration `4531e596` now combines #2750, #2755 and #2753 plus the unpublished pool payload commit. The three-way merge is clean except for a trivial additive async-design-doc context merge.
+- Validation on that exact combined tree: 15 targeted async/pool/packaging/selfpack tests passed, and all three differential probes MATCH (`asyncio_reverse_bridge_deterministic`, `pool_map`, `island_compat_surface`). This is the post-rc merge candidate order evidence: #2750, #2755, then the integrated #2753 head.
