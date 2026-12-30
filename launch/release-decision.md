@@ -160,3 +160,18 @@ close and merge the large PR backlog. That instruction supersedes the earlier fr
 assumption for implementation order. It does not relax the release evidence gate: because master has
 moved far beyond `e6e48403`, no commit is rc-ready until the quickstart, fair comparison and
 exact-commit rehearsal are refreshed after the merge wave settles.
+
+## Final merge-wave outcome (2026-12-30)
+
+The owner deliberately widened scope and the backlog wave is now complete: every open implementation PR
+was either merged or closed as superseded/stale, and final master is `ed363afcff0d5163d5a2c33535321da00fdccc5c`.
+That makes the earlier "freeze now" and "hold the full train" rows historical operating options, not the
+current state. The v0.13.2 candidate is therefore the final merge-wave master once its evidence refresh
+finishes, not `e6e48403`.
+
+The working recommendation remains `v0.13.2` rather than `v0.14.0` because the v0.14 native-surface and
+memory-rearchitecture milestone is still incomplete. The owner should treat that as a numbering decision
+rather than an automatic consequence of the merge wave: v0.13.2 is now a large feature-bearing patch-line
+release, but cutting `v0.14.0` early would misstate the milestone's rearchitecture scope. The release gates
+remain unchanged and blocking: final master CI, exact-commit quickstart, fair comparison measurement,
+release rehearsal on the exact rc parent, rc artifact verification, then stable-tag verification.
