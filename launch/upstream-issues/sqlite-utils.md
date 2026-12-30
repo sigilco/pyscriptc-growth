@@ -15,15 +15,15 @@ with both binaries using `--help` for the startup cell:
 
 | metric | PyInstaller onefile | pyscriptc onefile |
 |---|---:|---:|
-| size | 15.34 MB | 15.50 MB |
-| first-run cold start | 328.6 ms | 340.9 ms |
-| warm start, median of 20 | 342.7 ms | 209.5 ms |
-| peak RSS | 36.7 MB | 39.5 MB |
+| size | 15.34 MB | 15.40 MB |
+| first-run cold start | 415.4 ms | 396.8 ms |
+| warm start, median of 20 | 373.2 ms | 213.5 ms |
+| peak RSS | 37.0 MB | 39.4 MB |
 | files created in `/tmp` per launch | 84 | 0 |
 
-The first-run, size and RSS cells are honest losses. The useful difference is that pyscriptc
-reuses its extraction cache instead of unpacking into a fresh temporary directory on every
-launch.
+The size and RSS cells are honest losses; the first-run cold cells are single samples
+reported exactly as measured. The useful difference is that pyscriptc reuses its extraction
+cache instead of unpacking into a fresh temporary directory on every launch.
 
 Behavioral validation:
 
@@ -44,9 +44,9 @@ sqlite behavior through click, pluggy, dateutil and tabulate.
 
 ## Internal review notes
 
-- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior
-  before sending; the quoted spike-time binary measurements are shape-dependent. Confirm the
-  supported platform matrix before naming platforms.
+- Verify the quoted measurements still match the final release table before sending; the
+  first-run cold cells are shape-dependent single samples. Confirm the supported platform matrix
+  before naming platforms.
 - Do not send before v0.13.2 artifacts exist. Replace the evidence links with the final release
   workflow artifacts when available.
 - This is a reach: sqlite-utils has a pip/Homebrew distribution philosophy rather than a binary

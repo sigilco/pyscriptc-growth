@@ -1,35 +1,35 @@
 # PyInstaller vs pyscriptc — measured head-to-head
 
-measured 2026-12-28, same linux x86_64 machine, same hour, no warmup tricks.
+measured 2026-12-30, same linux x86_64 machine, same hour, no warmup tricks.
 methodology: launch/comparison-methodology.md. raw data: comparison-raw.json. every cell below is what it is - the honest losses ship.
 
-The pyscriptc binaries were built from the exact post-merge release tree (`sigilco/pyscriptc` master `e6e48403`), using `--force-island` onefile packaging. PyInstaller was 6.22.3 on Python 3.14.11.
+The pyscriptc binaries were built from the exact post-merge release tree (`sigilco/pyscriptc` master `ed363afcff0d5163d5a2c33535321da00fdccc5c`), using `--force-island` onefile packaging. PyInstaller was 6.22.3 on Python 3.14.11.
 
 | app | metric | PyInstaller --onefile | pyscriptc onefile |
 |---|---|---|---|
-| hello-cli | size MB | 11.28 | 14.12 |
-| hello-cli | first-run cold ms | 182.4 | 180.0 |
-| hello-cli | warm start ms (median of 20) | 187.3 | 58.7 |
+| hello-cli | size MB | 11.28 | 14.14 |
+| hello-cli | first-run cold ms | 194.9 | 189.7 |
+| hello-cli | warm start ms (median of 20) | 197.6 | 62.7 |
 | hello-cli | peak RSS help KB | 19840 | 23552 |
 | hello-cli | files created in /tmp per launch | 37 | 0 |
-| sqlite-utils | size MB | 15.34 | 15.50 |
-| sqlite-utils | first-run cold ms | 328.6 | 340.9 |
-| sqlite-utils | warm start ms (median of 20) | 342.7 | 209.5 |
-| sqlite-utils | peak RSS help KB | 36692 | 39524 |
+| sqlite-utils | size MB | 15.34 | 15.40 |
+| sqlite-utils | first-run cold ms | 415.4 | 396.8 |
+| sqlite-utils | warm start ms (median of 20) | 373.2 | 213.5 |
+| sqlite-utils | peak RSS help KB | 36952 | 39384 |
 | sqlite-utils | files created in /tmp per launch | 84 | 0 |
-| yt-dlp | size MB | 19.89 | 22.71 |
-| yt-dlp | first-run cold ms | 388.0 | 457.5 |
-| yt-dlp | warm start ms (median of 20) | 354.0 | 212.9 |
-| yt-dlp | peak RSS help KB | 38280 | 41912 |
+| yt-dlp | size MB | 19.89 | 22.25 |
+| yt-dlp | first-run cold ms | 375.1 | 479.9 |
+| yt-dlp | warm start ms (median of 20) | 436.1 | 226.4 |
+| yt-dlp | peak RSS help KB | 38536 | 40068 |
 | yt-dlp | files created in /tmp per launch | 52 | 0 |
 
 ## what the numbers say
 
-- **warm start: pyscriptc wins every cell, 1.6x-3.2x.** PyInstaller's onefile pays its bootstrap tax on every launch (187-354ms across these apps); pyscriptc drops to 59-213ms warm because the payload reads in place from the persistent extraction cache.
+- **warm start: pyscriptc wins every cell, 1.7x-3.2x.** PyInstaller's onefile pays its bootstrap tax on every launch (198-436ms across these apps); pyscriptc drops to 63-226ms warm because the payload reads in place from the persistent extraction cache.
 - **per-launch tempdir file creation: pyscriptc zero, always.** PyInstaller creates 37-84 files under a fresh `/tmp/_MEI...` directory on every launch. This is the unpacking tax, measured.
-- **size: PyInstaller wins every cell honestly, by 0.16-2.84MB.** It strips harder. Ships as-is.
+- **size: PyInstaller wins every cell honestly, by 0.06-2.86MB.** It strips harder. Ships as-is.
 - **first-run cold: the single-run cells ship exactly as measured, including whichever side loses.** They are noise-sensitive by construction; the repeat-launch median is the meaningful packaging comparison.
-- **RSS: PyInstaller lower everywhere in the help cell (~2.8-3.6MB).** Ships as-is.
+- **RSS: PyInstaller lower everywhere in the help cell (~1.5-3.6MB).** Ships as-is.
 
 ## honesty notes
 
@@ -47,7 +47,7 @@ python -m PyInstaller --onefile --clean --log-level ERROR hello_cli.py
 python -m PyInstaller --onefile --clean --log-level ERROR --collect-all sqlite_utils sq_entry.py
 python -m PyInstaller --onefile --clean --log-level ERROR yt_entry.py
 
-# pyscriptc side (master e6e48403, force-island onefile shape)
+# pyscriptc side (master ed363afcff0d5163d5a2c33535321da00fdccc5c, force-island onefile shape)
 # hello-cli
 python -m pyscriptc compile vtree --force-island --skip-check --emit bin \
   --embed-python bundle --onefile --strip-runtime \

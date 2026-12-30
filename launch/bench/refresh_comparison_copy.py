@@ -111,6 +111,23 @@ def main() -> int:
             text = re.sub(r"roughly \d+\.\d+ MB to \d+\.\d+ MB less", f"roughly {min(rss_diffs):.1f} MB to {max(rss_diffs):.1f} MB less", text, count=1)
         edits[path] = text
 
+    for app in ("sqlite-utils", "yt-dlp"):
+        path = ROOT / "upstream-issues" / f"{app}.md"
+        text = path.read_text(encoding="utf-8")
+        pinst, psc = rows[app]
+        metrics = (
+            ("size", f"{pinst['size_mb']:.2f} MB", f"{psc['size_mb']:.2f} MB"),
+            ("first-run cold start", one(pinst["first_run_cold_ms"]) + " ms", one(psc["first_run_cold_ms"]) + " ms"),
+            ("warm start, median of 20", one(pinst["warm_median_ms"]) + " ms", one(psc["warm_median_ms"]) + " ms"),
+            ("peak RSS", f"{pinst['rss_help_kb'] / 1000:.1f} MB", f"{psc['rss_help_kb'] / 1000:.1f} MB"),
+            ("files created in `/tmp` per launch", str(pinst["tmp_writes_help"]), str(psc["tmp_writes_help"])),
+        )
+        for metric, left, right in metrics:
+            pattern = rf"^\| {re.escape(metric)} \| [^|]+ \| [^|]+ \|$"
+            replacement = f"| {metric} | {left} | {right} |"
+            text = replace_once(text, pattern, replacement, f"{app} upstream {metric}", path)
+        edits[path] = text
+
     social_path = ROOT / "social-thread-draft.md"
     social = social_path.read_text(encoding="utf-8")
     social = re.sub(r"\d+\.\dx-\d+\.\dx faster", ratio_compact + " faster", social, count=1)

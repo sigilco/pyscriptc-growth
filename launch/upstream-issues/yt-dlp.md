@@ -19,14 +19,15 @@ binaries using `--help` for the startup cell:
 
 | metric | PyInstaller onefile | pyscriptc onefile |
 |---|---:|---:|
-| size | 19.89 MB | 22.71 MB |
-| first-run cold start | 388.0 ms | 457.5 ms |
-| warm start, median of 20 | 354.0 ms | 212.9 ms |
-| peak RSS | 38.3 MB | 41.9 MB |
+| size | 19.89 MB | 22.25 MB |
+| first-run cold start | 375.1 ms | 479.9 ms |
+| warm start, median of 20 | 436.1 ms | 226.4 ms |
+| peak RSS | 38.5 MB | 40.1 MB |
 | files created in `/tmp` per launch | 52 | 0 |
 
-The size, first-run and RSS cells are honest losses. The measurable difference is warm-start cost
-and per-launch temporary-directory writes.
+The size and RSS cells are honest losses; the first-run cold cells are single samples
+reported exactly as measured. The measurable difference is warm-start cost and per-launch
+temporary-directory writes.
 
 Behavioral validation:
 
@@ -49,9 +50,9 @@ behavior.
 
 ## Internal review notes
 
-- Rebuild with the final v0.13.2 compiler and re-measure size, cold start, RSS and behavior
-  before sending; the quoted spike-time binary measurements are shape-dependent. Confirm the
-  supported platform matrix before naming platforms.
+- Verify the quoted measurements still match the final release table before sending; the
+  first-run cold cells are shape-dependent single samples. Confirm the supported platform matrix
+  before naming platforms.
 - Do not send before v0.13.2 artifacts exist. Replace the evidence links with the final release
   workflow artifacts when available.
 - yt-dlp already has a binary pipeline, so the ask must stay measurement-first and must not imply
