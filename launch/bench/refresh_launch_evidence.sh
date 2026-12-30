@@ -31,6 +31,7 @@ spec="/tmp/bench-release/spec-$sha.json"
 quickout="/tmp/quickstart-$sha"
 
 bash "$repo/launch/bench/verify_quickstart.sh" "$sha" "$quickout"
+python3 "$repo/launch/bench/record_quickstart.py" "$quickout/result.json"
 python3 "$repo/launch/bench/rebuild_pyscriptc.py" \
   --compiler "$compiler" \
   --root /tmp/bench-release \
