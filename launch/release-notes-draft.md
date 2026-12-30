@@ -127,6 +127,17 @@ tested: https://github.com/sigilco/pyscriptc-growth
 - **Release asset integrity** (#2709, #2710, #2717): tag-triggered drafts pin and verify their tag,
   benchmark assets wait for the draft instead of vanishing, and `sha256sums.txt` checksums each bundle
   asset exactly once.
+- **Raw ONNX output bytes** (#2635): output tensors now always carry owned `raw` payload bytes, and
+  `InferenceSession.run_raw` returns that metadata and payload without materializing one Python object
+  per output element; `run` keeps the compatibility behavior.
+- **TOML temporal scalars** (#2638): TOML date, time and datetime scalars lower instead of raising
+  `ValueError`, represented as normalized strings whose print shape matches CPython. The remaining
+  type-sensitive representation difference is explicit divergence D131.
+- **Compile discovery and browser payload cost** (#2591, #2669): sibling-module discovery in crowded
+  directories now scales with plausible module names rather than every unrelated artifact (0.512 s to
+  0.032 s in the 22,000-file receipt), and the browser compiler replaces its clang object step with a
+  wasm-only LLVM ir2obj artifact, saving 4.5 MiB compressed while preserving object and linked-output
+  hashes.
 
 ## Native lane increments
 
