@@ -451,3 +451,8 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 - Quickstart receipt for `1039d876aa0ee288d9bbbe55edb4b17f9fe13aaa` passes end to end in clean containers, including `env -i` in Python-less Debian.
 - Comparison evidence refreshed on the same exact head: warm medians now give a 1.9x-3.7x pyscriptc advantage across hello-cli/sqlite-utils/yt-dlp, with 0 temp writes. `launch/check_launch_copy.py` passes.
 - Object/generator fuzz widening validated locally at 400/400 exact matches and pushed as `54b1bce95` on `work/pyscriptc-fuzz-object-widening`; its PR is deliberately held while the release rehearsal owns the Apple queue.
+
+## 2026-12-30 17:30 UTC — baseline adjudicated as ARC string-traffic regression
+
+- Controlled same-host A/B evidence now answers the nightly baseline question: integer-only loops do not regress, while `len(sys.version)`, constant-string comparison and full `sys-const` loops regress by 1.31x, 1.12x and 1.38x respectively in paired medians. Generated IR shows per-iteration ARC retain/release traffic around constant strings and string-length reads. Filed as focused v0.14 performance issue #2765, with raw evidence preserved under `launch/bench/evidence/`.
+- The musl libm crash fix also exposes expected last-bit target-libm differences in exact transcendental digits (`math.exp(1.0)` and `math.log10(0.75)` observed). Filed documentation/adjudication issue #2766; this is not a launch blocker because the release story does not claim cross-libc transcendental byte identity.
