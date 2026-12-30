@@ -33,28 +33,34 @@ packages:
     repo_owner: sigilco
     repo_name: pyscriptc
     description: Compile Python programs into single-file executables with embedded CPython
-    asset: pyscriptc-{{.OS}}-{{.Arch}}
-    format: raw
-    supported_envs:
-      - linux
-      - darwin
-      - windows/amd64
-    replacements:
-      darwin: macos
-      amd64: x86_64
-    overrides:
-      - goos: linux
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: "true"
+        asset: pyscriptc-{{.OS}}-{{.Arch}}
+        format: raw
+        supported_envs:
+          - linux
+          - darwin
+          - windows/amd64
         replacements:
-          arm64: aarch64
-    checksum:
-      type: github_release
-      asset: sha256sums.txt
-      algorithm: sha256
+          darwin: macos
+          amd64: x86_64
+        overrides:
+          - goos: linux
+            replacements:
+              arm64: aarch64
+        checksum:
+          type: github_release
+          asset: sha256sums.txt
+          algorithm: sha256
 ```
 
 the linux-aarch64 vs macos-arm64 naming asymmetry needs the overrides block. The template uses
 aqua's dotted `{{.OS}}`/`{{.Arch}}` syntax and relies on aqua's Windows `.exe` completion, matching
-the raw-binary entries in the upstream registry. Expanded cells:
+the raw-binary entries in the upstream registry. On 2026-12-30 the exact YAML block was extracted
+from this file and validated against the live aqua registry JSON schema; it also follows the
+registry's required `version_constraint`/`version_overrides` shape. The v0.13.1 release asset
+listing contains every expanded binary asset plus `sha256sums.txt`. Expanded cells:
 
 | aqua env | resolved asset |
 |---|---|
