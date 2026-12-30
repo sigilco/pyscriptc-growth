@@ -408,3 +408,8 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 
 - PR #2760 is now pushed at `72fe257a` with a second validation-only widening slice: chained comparisons, conditional expressions, tuple unpacking and multiple assignment, loop `else`, subscript augmented assignment, truthiness, and combined `try`/`except`/`else`/`finally` cleanup.
 - Local validation on the exact pushed head: 17/17 generator pins, ruff and repository format check clean, and seeds `0-399` all byte-matched strict-native versus the pinned oracle (400 match / 0 differ / 0 fenced / 0 error). Its fresh CI matrix is running; the Apple lane queues behind the PR #2759 Intel proof.
+
+## 2026-12-30 15:34 UTC — Intel macOS lane passes
+
+- PR #2759's repaired `macos platform tests` job `163358976264` completed successfully at 15:27:58 UTC. The Intel-capacity experiment is now positive product signal, not just pool availability: the Darwin/Xcode platform suite passes on `macos-15-intel` after the two host-architecture harness fixes.
+- The remaining #2759 lanes are the two long zig smoke jobs; the PR still stays unmerged while the exact v0.13.2 rehearsal freeze is in force.
