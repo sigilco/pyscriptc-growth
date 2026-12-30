@@ -32,6 +32,9 @@ The launch host is the linux x86_64 measurement VM: Ubuntu 22.04, kernel 6.8.0-1
 build trees and an autorefreshing CI browser tab were removed because both measurably
 contaminated process-startup timings. The measured sequence itself remains exactly one cold first
 run followed by 20 warm runs; no extra warmup iterations are inserted inside a cell.
+The cold cell is therefore a single sample and is noise-sensitive; copy must not turn it
+into an ordering claim beyond the measured cell. The warm median is the packaging-cost
+comparison used in launch prose.
 
 ## Rebuild path
 
