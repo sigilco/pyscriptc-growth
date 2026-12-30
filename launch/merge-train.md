@@ -431,3 +431,10 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 
 - Closed PR #2756 as noncurrent: its musl failures are real but now tracked in #2761/#2762, and the release freeze means the first post-freeze nightly supersedes the snapshot before it can land.
 - Closed PR #2757 as noncurrent and unclean: `builtins.bytearray.pop` became `build-error` only because the runner lacked the zig shim, while `top100.pyparsing` is an unadjudicated compile timeout. A clean post-freeze nightly should supersede it rather than hand-editing generated data.
+
+## 2026-12-30 16:10 UTC — capacity and fuzz lanes fully green
+
+- PR #2759 is fully green: 40 passed, 0 failed, 4 skipped, including the Intel `macos platform tests` lane, both zig versions and `ci-ok`. It remains unmerged only because the exact-release freeze keeps master at `d6a1a0aa`.
+- PR #2760 is fully green on exact head `3aa9543f`: 40 passed, 0 failed, 4 skipped, including macOS, Windows, sanitizer, wasm, both zig versions and `ci-ok`. It also remains held by the freeze.
+- The nightly network receipt failure is root-caused independently of product code: the current `ubuntu-24.04` runner no longer carries libcurl development files, so the receipt compile fails before measurement. A validated fix branch is pushed as `work/pyscriptc-nightly-net-libcurl` (`d5dbc1a3f`); its PR is deliberately held until the critical #2762 matrix clears so it does not consume another serialized Apple slot.
+- The same nightly baseline failure is not yet a proven product regression. The artifact shows threshold misses concentrated in filesystem/sys/island rows on an Azure 4-vCPU runner, while the committed reference was recorded on an AWS 8-vCPU host; local affected-row measurements are materially better for `os-files` and `pathlib-read`. Treat it as host-class/reference drift until a same-host A/B says otherwise.
