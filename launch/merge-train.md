@@ -353,3 +353,8 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 
 - Downloaded the final 13:27:16Z `release-bundle` artifact from rehearsal `52733841512`: it contains exactly the five shipping compiler binaries, both runtime packs, the wasm bundle and `sha256sums.txt` (9 files).
 - `sha256sum -c sha256sums.txt` passes for every row locally. The wasm asset is correctly stamped `0.13.1` because the rehearsal intentionally ran on the pre-release-bump parent commit; the release-bar parent-rehearsal rule covers the later version-only release commit.
+
+## 2026-12-30 13:36 UTC — rc dry-run bar green
+
+- Dry-run-only `cut-release` run `52760530759` created no branch, PR or tag. It computed `version 0.13.1 -> 0.13.2rc1`, tag `v0.13.2-rc.1`, base `d6a1a0aa767019f2e7c5cdea64d3c6df207a7b96`.
+- The release bar passed all rows: rc count, perf smoke and rehearsal. `HAVE_RELEASE_TOKEN` remains false, so the owner still must configure the secret or perform the manual tag path.
