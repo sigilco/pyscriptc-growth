@@ -51,12 +51,14 @@ python -m PyInstaller --onefile --clean --log-level ERROR yt_entry.py
 # hello-cli
 python -m pyscriptc compile vtree --force-island --skip-check --emit bin \
   --embed-python bundle --onefile --strip-runtime \
+  --no-host-deps \
   --bundle-exclude hypothesis --bundle-exclude mypy --bundle-exclude ziglang \
   --bundle-exclude pyrefly -o OUT
 
 # sqlite-utils: the compiler host's wcwidth distribution is scan junk here
 python -m pyscriptc compile vtree --force-island --skip-check --emit bin \
   --embed-python bundle --onefile --strip-runtime \
+  --no-host-deps \
   --bundle-exclude hypothesis --bundle-exclude mypy --bundle-exclude ziglang \
   --bundle-exclude pyrefly --bundle-exclude wcwidth -o OUT
 
@@ -64,6 +66,7 @@ python -m pyscriptc compile vtree --force-island --skip-check --emit bin \
 # excluding it also excludes its compiled-extension charset-normalizer dependency.
 python -m pyscriptc compile vtree --force-island --skip-check --emit bin \
   --embed-python bundle --onefile --strip-runtime \
+  --no-host-deps \
   --bundle-exclude hypothesis --bundle-exclude mypy --bundle-exclude ziglang \
   --bundle-exclude pyrefly --bundle-exclude wcwidth --bundle-exclude requests -o OUT
 ```

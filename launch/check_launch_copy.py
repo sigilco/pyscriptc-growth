@@ -133,6 +133,10 @@ def main() -> int:
         if required not in demo_generator:
             problems.append(f"demo generator drifted from the measured yt-dlp command: missing {required}")
 
+    comparison_table = (ROOT / "comparison-table.md").read_text(encoding="utf-8")
+    if comparison_table.count("--no-host-deps") < 3:
+        problems.append("comparison table exact commands omit --no-host-deps")
+
     demo_mp4 = ROOT / "media" / "yt-dlp-demo-draft.mp4"
     if demo_mp4.exists() and shutil.which("ffprobe"):
         probe = subprocess.run(
