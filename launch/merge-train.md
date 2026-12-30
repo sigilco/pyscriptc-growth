@@ -315,3 +315,9 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 - Validation on the strengthened head: island/db focused suite 36 passed/5 xfailed, `island_compat_surface` probe MATCH, census/compat selection 50 passed, selfhost-inventory/divergence selection 105 passed, and a direct seed harness covered `db_query`, `db_query_one` and `db_execute`. The bundled embedded-runtime binary also printed `all 1 8 8` for the same three-helper shape.
 - Scratch integration of #2755 + #2753 still compiles and runs the force-island pool smoke (`pool [1, 4, 9]`) with `_runtime_pool` present in the facade payload.
 - Release rehearsal `52733841512` attempt 3 hit the same 15-minute zero-runner macOS arm64 cancellation (`runner_id: 0`, no steps); attempt 4 was queued at 12:06:44Z. This matches the current GitHub-hosted Apple Silicon capacity incident, not a product failure.
+
+## 2026-12-30 12:30 UTC — deferred v0.14 lane review
+
+- PR #2750 review remains positive: the reverse-bridge deterministic probe is byte-exact and `test_virtual_clock_orders_reverse_bridge_rows` passes on head `2c03dde0`.
+- PR #2753 review found the same synthetic-source-span hazard in its pool support nodes. Local commit `4076b01a` marks those nodes for the #2755 seed extractor; `test_pool_map.py`/`test_runtime_pool.py` pass 9/9 and the `pool_map` probe is byte-exact. `git merge-tree` still reports a clean #2755 + #2753 integration.
+- Both lanes remain unpushed/unmerged behind the v0.13.2 release freeze; pushing them now would only spend scarce Apple CI capacity.
