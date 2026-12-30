@@ -187,3 +187,11 @@ tested: https://github.com/sigilco/pyscriptc-growth
 - The compile host no longer needs to match the embedded pack's python minor for same-platform
   compiles: bytecompilation runs through the pack's own interpreter (#2551). Cross-compile packs
   that cannot execute on the host still use the guarded host path.
+
+## Known performance regression
+
+- Synthetic constant-string loops regressed with the v0.14 ownership instrumentation now riding
+  this line: controlled same-host A/B measurement shows `len(sys.version)` and full `sys-const`
+  loop medians at 1.31x and 1.38x the pre-instrumentation compiler, while integer-only loops do
+  not regress. This is launch-visible as a known microbenchmark cost, not a correctness or startup
+  regression; the focused fix is tracked as #2765 under the v0.14 memory rearchitecture.
