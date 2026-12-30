@@ -175,3 +175,17 @@ rather than an automatic consequence of the merge wave: v0.13.2 is now a large f
 release, but cutting `v0.14.0` early would misstate the milestone's rearchitecture scope. The release gates
 remain unchanged and blocking: final master CI, exact-commit quickstart, fair comparison measurement,
 release rehearsal on the exact rc parent, rc artifact verification, then stable-tag verification.
+
+## Post-freeze owner scope decision (2026-12-30)
+
+The owner chose to treat the static-musl libm crash as launch-blocking and to rerun the exact rehearsal
+rather than ship v0.13.2 with the known crash. PR #2762 therefore merged fully green. Because the exact
+rehearsal had to be rerun anyway, the already-green non-product validation/CI lanes #2759, #2760 and
+#2763 also merged. The new rc parent candidate is exact master
+`1039d876aa0ee288d9bbbe55edb4b17f9fe13aaa`; all prior quickstart, comparison and rehearsal evidence is
+historical until refreshed or explicitly justified as unaffected. Replacement rehearsal run
+https://github.com/sigilco/pyscriptc/actions/runs/52795957916 is in progress.
+
+Product-scope v0.14 lanes #2750, #2753 and #2755 remain outside the release candidate unless the owner
+makes another explicit scope decision. The recommended numbering remains v0.13.2 for the same milestone
+reason above.
