@@ -29,7 +29,9 @@ WARM_RUNS = 20
 
 def run_timed(binary: str, args: list[str], env: dict[str, str]) -> float:
     start = time.perf_counter()
-    subprocess.run([binary, *args], capture_output=True, timeout=120, env=env)
+    proc = subprocess.run([binary, *args], capture_output=True, timeout=120, env=env)
+    if proc.returncode != 0:
+        raise RuntimeError(f"{binary} exited {proc.returncode}: {proc.stderr.decode(errors='replace')[:500]}")
     return (time.perf_counter() - start) * 1000
 
 
@@ -44,6 +46,8 @@ def peak_rss_kb(binary: str, args: list[str], env: dict[str, str]) -> int:
             timeout=120,
             env=env,
         )
+        if proc.returncode != 0:
+            raise RuntimeError(f"{binary} exited {proc.returncode} during RSS measurement")
         for line in proc.stderr.splitlines():
             if "Maximum resident set size" in line:
                 return int(line.rsplit(None, 1)[-1])
@@ -58,7 +62,9 @@ def peak_rss_kb(binary: str, args: list[str], env: dict[str, str]) -> int:
         except FileNotFoundError:
             break
         time.sleep(0.005)
-    pid.wait()
+    rc = pid.wait()
+    if rc != 0:
+        raise RuntimeError(f"{binary} exited {rc} during RSS measurement")
     return peak
 
 
@@ -66,12 +72,14 @@ def tmp_writes(binary: str, args: list[str], env: dict[str, str]) -> int:
     with tempfile.NamedTemporaryFile(suffix=".trace", delete=False) as fh:
         trace = fh.name
     try:
-        subprocess.run(
+        proc = subprocess.run(
             ["strace", "-f", "-o", trace, "-e", "trace=write,openat", binary, *args],
             capture_output=True,
             timeout=120,
             env=env,
         )
+        if proc.returncode != 0:
+            raise RuntimeError(f"{binary} exited {proc.returncode} during strace measurement")
         count = 0
         with open(trace, errors="replace") as fh:
             for line in fh:
