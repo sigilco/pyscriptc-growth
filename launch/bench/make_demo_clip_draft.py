@@ -32,7 +32,7 @@ YELLOW = "#e5c07b"
 DEFAULT_COMPILE_LINES = [
     "$ python -m pyscriptc compile vtree --force-island --skip-check \\",
     "    --emit bin --embed-python bundle --onefile --strip-runtime \\",
-    "    --bundle-exclude hypothesis --bundle-exclude mypy \\",
+    "    --no-host-deps --bundle-exclude hypothesis --bundle-exclude mypy \\",
     "    --bundle-exclude ziglang --bundle-exclude pyrefly \\",
     "    --bundle-exclude wcwidth --bundle-exclude requests -o OUT",
 ]

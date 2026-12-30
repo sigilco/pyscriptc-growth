@@ -129,7 +129,7 @@ def main() -> int:
         problems.append(f"public copy: missing measured warm-start range {ratio_claim}")
 
     demo_generator = (ROOT / "bench" / "make_demo_clip_draft.py").read_text(encoding="utf-8")
-    for required in ("compile vtree", "--force-island", "--skip-check", "--bundle-exclude wcwidth", "--bundle-exclude requests"):
+    for required in ("compile vtree", "--force-island", "--skip-check", "--no-host-deps", "--bundle-exclude wcwidth", "--bundle-exclude requests"):
         if required not in demo_generator:
             problems.append(f"demo generator drifted from the measured yt-dlp command: missing {required}")
 
