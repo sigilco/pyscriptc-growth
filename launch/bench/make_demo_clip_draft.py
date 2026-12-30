@@ -66,7 +66,7 @@ def build_slides(args: argparse.Namespace, measured: dict) -> list[tuple[str, li
     pinst = measured["yt-dlp"]["pyinstaller"]
     artifact = args.artifact_label
     ls_line = args.ls_output or f"-rwxr-xr-x 1 owner owner {psc['size_mb']:.0f}M {artifact}"
-    compile_footer = "compile output cell supplied by the operator" if args.final else "actual compile stdout from the measured tree; final clip should use the v0.13.2 spelling"
+    compile_footer = "exact compile spelling used for the measured artifact" if args.final else "actual compile stdout from the measured tree; final clip should use the v0.13.2 spelling"
     final_footer = "measured launch evidence" if args.final else "draft for owner review; regenerate against v0.13.2 before posting"
     return [
         (
