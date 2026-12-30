@@ -456,3 +456,14 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 
 - Controlled same-host A/B evidence now answers the nightly baseline question: integer-only loops do not regress, while `len(sys.version)`, constant-string comparison and full `sys-const` loops regress by 1.31x, 1.12x and 1.38x respectively in paired medians. Generated IR shows per-iteration ARC retain/release traffic around constant strings and string-length reads. Filed as focused v0.14 performance issue #2765, with raw evidence preserved under `launch/bench/evidence/`.
 - The musl libm crash fix also exposes expected last-bit target-libm differences in exact transcendental digits (`math.exp(1.0)` and `math.log10(0.75)` observed). Filed documentation/adjudication issue #2766; this is not a launch blocker because the release story does not claim cross-libc transcendental byte identity.
+
+## 2026-12-30 17:49 UTC — replacement rehearsal and bundle verification green
+
+- Exact-commit replacement rehearsal `52795957916` on `1039d876aa0ee288d9bbbe55edb4b17f9fe13aaa` is fully green: preflight, dist verification, every shipping compiler build, experimental windows-arm64, browser bundle, both runtime packs, checksums and draft-release shape. Master CI `52795175378` on the same commit is also fully green.
+- Downloaded `release-bundle` from that run: exactly the five shipping compiler binaries, both runtime packs, the wasm bundle and `sha256sums.txt` (9 files). `sha256sum -c sha256sums.txt` passes for every row locally.
+- Offline clean-container smoke passes with `--network none`: the bundle's `pyscriptc-linux-x86_64` plus exact `pyscriptc-runtime-cp314-linux-x86_64.tar.zst` compiled a force-island program using the pinned zig toolchain and `PYSC_RUNTIME_DIR`; the relocatable output printed `release island ok` with rc=0 and empty stderr. Output shape: `smoke/out/bin/out` (3.1 MB), `smoke/out/lib/libpython3.14.so.1.0` (33.6 MB) and `smoke/out/lib/python314.zip` (4.6 MB).
+
+## 2026-12-30 17:52 UTC — exact-head rc dry-run green
+
+- Dry-run-only `cut-release` run `52805491739` created no branch, PR or tag. It computed `version 0.13.1 -> 0.13.2rc1`, tag `v0.13.2-rc.1`, base `1039d876aa0ee288d9bbbe55edb4b17f9fe13aaa`.
+- The release bar passed all rows on the exact head: rc count, perf smoke and rehearsal. `HAVE_RELEASE_TOKEN` remains false, so the owner-controlled token/manual-tag step is now the only rc blocker.
