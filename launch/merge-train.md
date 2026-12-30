@@ -364,3 +364,8 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 - PR #2755 head `dde92e9c` is pushed. The authorship guard initially failed only because the PR-update tool appended the session footer after the required disclosure line; the body was repatched exactly and the guard is green.
 - Scratch integration `scratch/pool-facade-integration` now merges #2755 into the #2753 branch and adds local commit `77ecf9e8`, carrying `_runtime_pool.py` in the Nuitka and selfpack compiler payloads. Validation on that exact integrated tree: 12 targeted packaging/selfpack/pool tests passed, `differential/pool_map` MATCH, and a force-island program printed `pool [1, 4, 9]`.
 - This scratch commit is deliberately unpublished until #2755 lands; then it belongs in #2753 as the pool-side half of the facade packaging contract.
+
+## 2026-12-30 14:03 UTC — offline release-bundle smoke
+
+- The exact final rehearsal bundle's `pyscriptc-linux-x86_64` plus `pyscriptc-runtime-cp314-linux-x86_64.tar.zst` were smoke-tested inside a clean `ubuntu:24.04` container with `--network none` and only the pinned zig toolchain mounted. The compiler printed `pyscriptc 0.13.1 (targets CPython 3.14)` (expected for the pre-bump rehearsal parent), compiled a force-island program with `PYSC_RUNTIME_DIR` pointing at the exact unpacked runtime pack, and the relocatable output printed `release island ok` with empty stderr.
+- Output shape: `out/bin/out` (3.2 MB), `out/lib/libpython3.14.so.1.0` (33.6 MB) and `out/lib/python314.zip` (4.6 MB).
