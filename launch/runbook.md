@@ -58,6 +58,10 @@ Proof hierarchy, strongest first:
 4. Review the final landing page and the first upstream issue before anything public goes out.
 5. After the GitHub release assets exist, run `scripts/bump-pyscriptc 0.13.2` in `homebrew-tap`, test the formula, and push it. The bump script was validated against the published v0.13.1 asset set on 2026-12-28: it found all four required binaries and left the already-current formula unchanged.
 
+## Post-rc implementation state (no owner action needed)
+
+The v0.14 lanes are deliberately held so master stays at rehearsed `d6a1a0aa`. The prepared merge order after the rc freeze lifts is pyscriptc PR #2750, then #2755, then the integrated #2753 head; the combined tree has already passed targeted async/pool/packaging tests and all three relevant differential probes. #2755 is green everywhere except repeated zero-runner Apple capacity cancellations. The widened oracle-fuzz branch `work/fuzz-oracle-widening` is pushed with 400/400 byte-exact seeds, but its PR is deliberately unopened until doing so no longer competes for the scarce Apple lane.
+
 ## Launch day timeline (all times CET)
 
 - 07:00 — final checks: quickstart cold-run, action works from a fresh repo, showcase release links alive, `python3 launch/check_launch_copy.py` green
