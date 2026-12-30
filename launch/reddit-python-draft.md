@@ -20,7 +20,7 @@ We also measured the packaging behavior directly against PyInstaller onefile on 
 | sqlite-utils | 342.7 ms | 209.5 ms |
 | yt-dlp | 354.0 ms | 212.9 ms |
 
-PyInstaller created 37-84 files under `/tmp` per launch in those builds; pyscriptc created zero because it reuses a persistent extraction cache. PyInstaller still wins size everywhere, wins two of the three first cold starts, and uses less RSS in the measured `--help` cell. The full table and raw data are here: https://github.com/sigilco/pyscriptc-growth/blob/main/launch/comparison-table.md
+PyInstaller created 37-84 files under `/tmp` per launch in those builds; pyscriptc created zero because it reuses a persistent extraction cache. PyInstaller still wins size everywhere and uses less RSS in the measured `--help` cell; the single-run first-cold cells ship exactly as measured. The full table and raw data are here: https://github.com/sigilco/pyscriptc-growth/blob/main/launch/comparison-table.md
 
 The project is pyscriptc: `pip install pyscriptc`. The broad-application lane embeds CPython rather than reimplementing it; the native typed-subset compiler is a separate roadmap lane. Limitations are documented here: https://github.com/sigilco/pyscriptc/blob/master/docs/reference/divergences.md
 

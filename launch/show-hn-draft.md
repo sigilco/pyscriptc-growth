@@ -24,7 +24,7 @@ Warm starts, median of 20 `--help` runs:
 
 That is 1.6x to 3.2x faster warm starts. PyInstaller created 37 to 84 files under `/tmp` per launch in these builds. pyscriptc created zero, verified with strace.
 
-The losses are real and ship in the table: PyInstaller was smaller in every measured cell, faster on two of the three first cold launches, and lower on peak RSS. pyscriptc loses size by 0.16-2.84 MB, first cold launch by 12-70 ms where it loses, and RSS by about 2.8-3.6 MB. The win is repeat-launch packaging cost, not universal startup superiority.
+The losses are real and ship in the table: PyInstaller was smaller in every measured cell and lower on peak RSS. pyscriptc loses size by 0.16-2.84 MB and RSS by about 2.8-3.6 MB. The first-run cold cells are single-run measurements and ship exactly as measured. The win is repeat-launch packaging cost, not universal startup superiority.
 
 Behavior mattered more than startup numbers in the validation program. yt-dlp live extraction matched the pip-installed oracle byte for byte, including warning paths, and a real media download produced bit-identical files. sqlite-utils and ssh-audit also passed stateful and network-facing checks. Across the public corpus, 97 distinct projects were assessed and 77 reached a behavioral-validation verdict, where that verdict means stdout, stderr and exit semantics were compared against CPython on the tested surface. The corpus and per-program evidence are public: https://github.com/sigilco/pyscriptc-growth
 

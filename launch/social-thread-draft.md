@@ -25,7 +25,7 @@ PyInstaller created 37-84 temp files per launch in these builds. pyscriptc creat
 3/
 The losses are in the table too:
 
-PyInstaller was smaller in all three cells, faster on two of the three first cold launches, and lower on peak RSS.
+PyInstaller was smaller in all three cells and lower on peak RSS; the single-run first-cold cells are in the table.
 
 pyscriptc's claim is narrower: repeat-launch packaging cost is lower because there is no fresh `/tmp/_MEI...` extraction every time.
 

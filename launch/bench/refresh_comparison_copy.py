@@ -64,8 +64,6 @@ def main() -> int:
     tmp_max = max(pinst["tmp_writes_help"] for pinst, _ in rows.values())
     size_diffs = [psc["size_mb"] - pinst["size_mb"] for pinst, psc in rows.values()]
     size_range = f"{min(size_diffs):.2f}-{max(size_diffs):.2f}"
-    cold_losses = [psc["first_run_cold_ms"] - pinst["first_run_cold_ms"] for pinst, psc in rows.values() if psc["first_run_cold_ms"] > pinst["first_run_cold_ms"]]
-    cold_range = f"{integer(min(cold_losses))}-{integer(max(cold_losses))}"
     rss_diffs = [mib(psc["rss_help_kb"] - pinst["rss_help_kb"]) for pinst, psc in rows.values()]
     rss_range = f"{min(rss_diffs):.1f}-{max(rss_diffs):.1f}"
 
@@ -93,7 +91,6 @@ def main() -> int:
     table = re.sub(r"drops to \d+-\d+ms warm", f"drops to {warm_psc_range} warm", table, count=1)
     table = re.sub(r"creates \d+-\d+ files", f"creates {tmp_min}-{tmp_max} files", table, count=1)
     table = re.sub(r"by \d+\.\d+-\d+\.\d+MB", f"by {size_range}MB", table, count=1)
-    table = re.sub(r"lose by \d+-\d+ms", f"lose by {cold_range}ms", table, count=1)
     table = re.sub(r"\(~\d+\.\d+-\d+\.\d+MB\)", f"(~{rss_range}MB)", table, count=1)
     edits[table_path] = table
 
@@ -108,11 +105,9 @@ def main() -> int:
         text = re.sub(r"(?:created|creates?) \d+-\d+ (?:temp )?files", f"created {tmp_min}-{tmp_max} files", text, count=1)
         if name == "show-hn-draft.md":
             text = re.sub(r"size by \d+\.\d+-\d+\.\d+ MB", f"size by {size_range} MB", text, count=1)
-            text = re.sub(r"first cold launch by \d+-\d+ ms", f"first cold launch by {cold_range} ms", text, count=1)
             text = re.sub(r"RSS by about \d+\.\d+-\d+\.\d+ MB", f"RSS by about {rss_range} MB", text, count=1)
         elif name == "devto-article-draft.md":
             text = re.sub(r"by \d+\.\d+ MB to \d+\.\d+ MB", f"by {min(size_diffs):.2f} MB to {max(size_diffs):.2f} MB", text, count=1)
-            text = re.sub(r"by \d+ ms to \d+ ms", f"by {integer(min(cold_losses))} ms to {integer(max(cold_losses))} ms", text, count=1)
             text = re.sub(r"roughly \d+\.\d+ MB to \d+\.\d+ MB less", f"roughly {min(rss_diffs):.1f} MB to {max(rss_diffs):.1f} MB less", text, count=1)
         edits[path] = text
 

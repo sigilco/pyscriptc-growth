@@ -30,7 +30,7 @@ Warm start, median of 20 `--help` runs:
 
 That is a 1.6x to 3.2x warm-start win for pyscriptc. The reason is not magic. PyInstaller onefile creates a fresh temporary directory and unpacks itself there on every launch. In these builds it created 37 to 84 files under `/tmp` per launch. pyscriptc extracts once into a persistent cache and later launches read from that cache. It created zero files under `/tmp` per launch in the strace measurement.
 
-The losses are part of the table too. PyInstaller was smaller in every measured cell, by 0.16 MB to 2.84 MB. It was faster on two of the three first cold launches, by 12 ms to 70 ms where it won. It also used less peak RSS in the `--help` cell, roughly 2.8 MB to 3.6 MB less. Those cells ship exactly as measured.
+The losses are part of the table too. PyInstaller was smaller in every measured cell, by 0.16 MB to 2.84 MB. It also used less peak RSS in the `--help` cell, roughly 2.8 MB to 3.6 MB less. The first-run cold cells are single-run measurements. Those cells ship exactly as measured.
 
 The useful distinction is repeat-launch cost. If a command runs once a month, the difference is noise. If it runs inside editor integrations, shell pipelines, test harnesses, or automation that invokes the same tool repeatedly, paying the unpacking cost every time becomes visible.
 

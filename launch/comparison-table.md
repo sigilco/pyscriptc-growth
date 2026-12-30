@@ -28,7 +28,7 @@ The pyscriptc binaries were built from the exact post-merge release tree (`sigil
 - **warm start: pyscriptc wins every cell, 1.6x-3.2x.** PyInstaller's onefile pays its bootstrap tax on every launch (187-354ms across these apps); pyscriptc drops to 59-213ms warm because the payload reads in place from the persistent extraction cache.
 - **per-launch tempdir file creation: pyscriptc zero, always.** PyInstaller creates 37-84 files under a fresh `/tmp/_MEI...` directory on every launch. This is the unpacking tax, measured.
 - **size: PyInstaller wins every cell honestly, by 0.16-2.84MB.** It strips harder. Ships as-is.
-- **first-run cold: PyInstaller wins sqlite-utils and yt-dlp honestly; hello-cli is a 2ms pyscriptc win, effectively a tie.** pyscriptc extracts its embedded runtime once into the persistent cache; the measured first launches lose by 12-70ms where they lose. Ships as-is.
+- **first-run cold: the single-run cells ship exactly as measured, including whichever side loses.** They are noise-sensitive by construction; the repeat-launch median is the meaningful packaging comparison.
 - **RSS: PyInstaller lower everywhere in the help cell (~2.8-3.6MB).** Ships as-is.
 
 ## honesty notes
