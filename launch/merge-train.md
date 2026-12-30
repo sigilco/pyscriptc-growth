@@ -312,6 +312,6 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 ## 2026-12-30 12:10 UTC — island facade hardening
 
 - PR #2755 local follow-up `06c43584` fixes a deeper stage-2 seed defect found during review: synthesized db helpers no longer read impossible line numbers back through the user source, and their island form delegates to the pure-Python db veneer so real stdlib `sqlite3.description` semantics apply.
-- Validation on the strengthened head: island/db focused suite 36 passed/5 xfailed, `island_compat_surface` probe MATCH, census/compat selection 50 passed, and a direct seed harness covered `db_query`, `db_query_one` and `db_execute`.
+- Validation on the strengthened head: island/db focused suite 36 passed/5 xfailed, `island_compat_surface` probe MATCH, census/compat selection 50 passed, selfhost-inventory/divergence selection 105 passed, and a direct seed harness covered `db_query`, `db_query_one` and `db_execute`. The bundled embedded-runtime binary also printed `all 1 8 8` for the same three-helper shape.
 - Scratch integration of #2755 + #2753 still compiles and runs the force-island pool smoke (`pool [1, 4, 9]`) with `_runtime_pool` present in the facade payload.
 - Release rehearsal `52733841512` attempt 3 hit the same 15-minute zero-runner macOS arm64 cancellation (`runner_id: 0`, no steps); attempt 4 was queued at 12:06:44Z. This matches the current GitHub-hosted Apple Silicon capacity incident, not a product failure.
