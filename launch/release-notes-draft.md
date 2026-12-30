@@ -1,6 +1,6 @@
 # Release notes draft: v0.13.2 (or whatever the cut is numbered)
 
-*Drafted 2026-12-28 against master `e6e48403`, the exact commit with the green v0.13.2 rehearsal.
+*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `5a5dcd46`.
 Regenerate the commit list at cut time.*
 
 ## Headline
@@ -61,7 +61,7 @@ tested: https://github.com/sigilco/pyscriptc-growth
   `libpyscriptc.wasm` reactor whose typed exports a web host can call after `_initialize()` and
   `ps_bind_init()`.
 
-## Contingent consumer-patch entries (not yet merged; delete this section if excluded)
+## Consumer performance and correctness train
 
 - **String and bytes ownership** (#2681): element reads and slice comparisons release the input
   references and slice temporaries they touch, so long-running native and WASI services no longer
@@ -102,6 +102,25 @@ tested: https://github.com/sigilco/pyscriptc-growth
   objects.
 - **Optional dynamic values** (#2686): `object | None` uses the existing dynamic-value representation,
   so optional JSON-loader style values can narrow and return `None` without the old lowering fence.
+
+- **Dynamic container values** (#2593): `Any` inside lists and dictionaries materializes as the tagged
+  dynamic-value representation instead of reinterpreting slots, widening heterogeneous container support
+  while keeping wrong-arm projections honest.
+- **Tuple-keyed dictionaries in MIR** (#2595, #2597, #2600): tuple-key records carry correct ownership,
+  negative-zero and NaN key behavior, and construction-only exception captures in the opt-in MIR lane.
+- **Compile and bundle surface** (#2665): vendored native extensions ride in island bundles,
+  `--no-host-deps` suppresses compiler-host site-packages fallback for self-contained bundles,
+  strict-posture hosts honor explicit `--no-strict`, and retired compatibility spellings leave the CLI.
+- **FFI link vocabularies** (#2647): manifests can spell macOS frameworks, framework search paths and
+  MSVC `.lib` inputs, with the Accelerate example covering the framework path.
+- **Runnable wasm artifact guidance** (#2663): omitting `--emit bin` on a wasm target now prints the
+  exact correction instead of silently leaving a textual LLVM artifact.
+- **Stdlib pure-call row migration** (#2703): the demonstrated scalar, container, logging, sys, base64,
+  math, urllib, re, time, datetime, shutil and hash constructor rows move into generated lowering rows,
+  making that demonstrated surface data-driven rather than handwritten.
+- **Release asset integrity** (#2709, #2710, #2717): tag-triggered drafts pin and verify their tag,
+  benchmark assets wait for the draft instead of vanishing, and `sha256sums.txt` checksums each bundle
+  asset exactly once.
 
 ## Native lane increments
 
