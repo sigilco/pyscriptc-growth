@@ -15,7 +15,7 @@ Each app built two ways on the same linux x86_64 machine:
 ## Measurements per cell
 - artifact size MB
 - cold start ms, FIRST run with a fresh pyscriptc extraction-cache root (the first-launch unpack cost lives here); PyInstaller pays its own first-launch extraction by design
-- cold start ms, warm (median of 20), reusing that same cache root exactly as a real user profile does
+- warm start ms (median of 20), reusing that same cache root exactly as a real user profile does
 - cold/warm timing uses `--help` uniformly so workload noise does not contaminate startup cost
 - peak RSS during --help and during one real workload
 - strace verification: files created in `/tmp` per launch (the differentiator — expect PyInstaller >0, pyscriptc 0)
@@ -24,6 +24,14 @@ Each app built two ways on the same linux x86_64 machine:
 launch/comparison-table.md — the markdown table + raw JSON + exact commands, committed here.
 Rules: same machine, same hour, no warmup tricks, PyInstaller given its best case (defaults).
 If pyscriptc loses a cell honestly, the cell ships as-is.
+
+## Measurement host
+
+The launch host is the linux x86_64 measurement VM: Ubuntu 22.04, kernel 6.8.0-1060-aws,
+8 Intel Xeon vCPUs at 2.4 GHz and 32 GB RAM. Before the final measurement, stale temporary
+build trees and an autorefreshing CI browser tab were removed because both measurably
+contaminated process-startup timings. The measured sequence itself remains exactly one cold first
+run followed by 20 warm runs; no extra warmup iterations are inserted inside a cell.
 
 ## Rebuild path
 
