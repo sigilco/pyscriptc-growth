@@ -374,7 +374,7 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 ## 2026-12-30 14:24 UTC — oracle fuzz widening prepared
 
 - Independent of the release freeze, local branch `work/fuzz-oracle-widening` now carries `d681766e` for issue #2326 lane 2. The grammar adds probe-verified enumerate/zip/reversed/dict-items loops, negative/step slicing and list slice assignment, list/dict/set/nested comprehensions and generator expressions, plus bytes/str/list/builtin method-tail shapes.
-- Validation on the exact branch: 10/10 generator pins, `mise run format-check` green, ruff green, and two independent 100-seed strict-native differential runs (`0-99`, `100-199`) each reported 100 match / 0 differ / 0 fenced / 0 error.
+- Validation on the exact branch: 10/10 generator pins, `mise run format-check` green, ruff green, and strict-native differential runs over seeds `0-399` reported 400 match / 0 differ / 0 fenced / 0 error in three batches.
 - The branch is deliberately unpublished for the moment because scripts/tests classify as compiler changes and would consume another scarce Apple CI slot behind PR #2755.
 
 ## 2026-12-30 14:29 UTC — combined v0.14 integration receipt
