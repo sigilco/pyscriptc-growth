@@ -112,3 +112,7 @@ Correction on pool shape: GitHub's hosted-runner table places `macos-latest`, `m
   started, and was cancelled at 03:16:30Z with zero steps. This was another sole-waiter runner-acquisition
   loss, not a product signal. The correct retry point is when the same workflow's long zig lanes complete,
   so `rerun-failed-jobs` recreates the Apple lane plus `ci-ok` together.
+- 2026-12-30 04:03 UTC: #2734's retry `163011158383` was created at 03:47:43Z as the sole serialized
+  Apple waiter, never started, and was cancelled at 04:03:04Z with zero steps. This repeated the
+  same runner-acquisition starvation shape on the next attempt. Because every substantive #2734 lane
+  is green, the retry capacity is now better spent on #2724, the bottom of the dependent side chain.
