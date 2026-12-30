@@ -1,7 +1,7 @@
 # Release notes draft: v0.13.2rc1 / tag v0.13.2-rc.1
 
-*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `d6a1a0aa`.
-The dry-run release bar confirms the rc numbering and base commit. Regenerate the date and commit list at cut time.*
+*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `1039d876a`.
+The first dry-run release bar confirmed the rc numbering and the previous base commit. Regenerate the date, base and commit list at cut time.*
 
 ## Headline
 
@@ -53,6 +53,10 @@ tested: https://github.com/sigilco/pyscriptc-growth
 - **Runtime correctness** (#2577, #2578): regular expressions match over code points and follow
   CPython empty-match and fullmatch behavior; boolean runtime helpers use the correct i64 ABI;
   `wfile.write` returns the written byte count.
+- **Static musl transcendentals** (#2762): statically linked musl binaries no longer carry the
+  glibc-only libm forwarding shim, fixing crashes and hangs in `math.exp`, `math.log`, `math.log2`,
+  `math.log10`, `math.sin`, `math.cos` and `math.tan` while glibc targets keep bit-exact system-libm
+  results.
 - **WASI invocation discoverable** (#2579): `build --help` and getting-started now carry the exact
   wasm32 WASI target spellings, the required `--emit bin`, the wasmtime invocation, and the
   native-only/browser boundary.
