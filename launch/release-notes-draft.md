@@ -1,6 +1,6 @@
 # Release notes draft: v0.13.2 (or whatever the cut is numbered)
 
-*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `69659edf`.
+*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `ae70cbb0`.
 Regenerate the commit list at cut time.*
 
 ## Headline
@@ -128,6 +128,12 @@ tested: https://github.com/sigilco/pyscriptc-growth
 
 ## Native lane increments
 
+- **Async loop boundary, deterministic clock and reverse bridge** (#2734): `asyncio.run` now follows
+  CPython's stop-callback ordering boundary, an unfinished root can no longer let the loop return merely
+  because every cooperative primitive is parked, and an opt-in deterministic virtual clock handles
+  timer-only loops. `loop.call_soon_threadsafe` and `asyncio.run_coroutine_threadsafe` now cross into the
+  loop thread through a generation-checked synchronized FIFO with explicit ownership fences for containers,
+  class instances and mutable callback arguments; wasm keeps the no-working-pthreads refusal.
 - **Zero-cost `NewType` and refinement proofs** (#2729): scalar `NewType` declarations now compile as
   distinct compile-time types with the base representation unchanged, including chained phantom types,
   containers and optional arms. Nonzero integer proofs also flow through loop guards until the exact
