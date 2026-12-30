@@ -413,3 +413,9 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 
 - PR #2759's repaired `macos platform tests` job `163358976264` completed successfully at 15:27:58 UTC. The Intel-capacity experiment is now positive product signal, not just pool availability: the Darwin/Xcode platform suite passes on `macos-15-intel` after the two host-architecture harness fixes.
 - The remaining #2759 lanes are the two long zig smoke jobs; the PR still stays unmerged while the exact v0.13.2 rehearsal freeze is in force.
+
+## 2026-12-30 15:39 UTC — fuzzer helper-call repair and object widening
+
+- PR #2760 is now pushed at `3aa9543f`. Review of the widened grammar exposed a real generator-ordering bug: helper selection ran only after `call_helper_stmt`, so the helper-call site always saw no selected helper and cross-function shapes never executed. The generator now selects helpers before emitting the body.
+- The same pushed head adds executed object-model and function-boundary shapes: class construction/method mutation, default and keyword calls, tuple returns, recursion, list copy/multiplication, dictionary update/pop, bytes decode/encode/hex, true assertions, and `while`/`else`.
+- Exact-head local validation: 20/20 generator pins, ruff and repository format check clean, seeds `0-399` all byte-matched strict-native versus the pinned oracle (400 match / 0 differ / 0 fenced / 0 error). Fresh PR CI has started on the exact head.
