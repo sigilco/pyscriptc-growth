@@ -24,13 +24,13 @@ Warm start, median of 20 `--help` runs:
 
 | program | PyInstaller onefile | pyscriptc onefile |
 |---|---:|---:|
-| hello-cli | 208.9 ms | 65.7 ms |
-| sqlite-utils | 378.7 ms | 222.9 ms |
-| yt-dlp | 433.8 ms | 223.5 ms |
+| hello-cli | 251.1 ms | 67.6 ms |
+| sqlite-utils | 468.9 ms | 226.5 ms |
+| yt-dlp | 384.8 ms | 202.8 ms |
 
-That is a 1.7x to 3.2x warm-start win for pyscriptc. The reason is not magic. PyInstaller onefile creates a fresh temporary directory and unpacks itself there on every launch. In these builds it created 37 to 84 files under `/tmp` per launch. pyscriptc extracts once into a persistent cache and later launches read from that cache. It created zero files under `/tmp` per launch in the strace measurement.
+That is a 1.9x to 3.7x warm-start win for pyscriptc. The reason is not magic. PyInstaller onefile creates a fresh temporary directory and unpacks itself there on every launch. In these builds it created 37 to 84 files under `/tmp` per launch. pyscriptc extracts once into a persistent cache and later launches read from that cache. It created zero files under `/tmp` per launch in the strace measurement.
 
-The losses are part of the table too. PyInstaller was smaller in every measured cell, by 0.06 MB to 2.86 MB. It also used less peak RSS in the `--help` cell, roughly 1.5 MB to 3.6 MB less. The first-run cold cells are single-run measurements. Those cells ship exactly as measured.
+The losses are part of the table too. PyInstaller was smaller in every measured cell, by 0.06 MB to 2.86 MB. It also used less peak RSS in the `--help` cell, roughly 1.7 MB to 3.5 MB less. The first-run cold cells are single-run measurements. Those cells ship exactly as measured.
 
 The useful distinction is repeat-launch cost. If a command runs once a month, the difference is noise. If it runs inside editor integrations, shell pipelines, test harnesses, or automation that invokes the same tool repeatedly, paying the unpacking cost every time becomes visible.
 
