@@ -1,6 +1,6 @@
 # Release notes draft: v0.13.2 (or whatever the cut is numbered)
 
-*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `a64fa72a`.
+*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `69659edf`.
 Regenerate the commit list at cut time.*
 
 ## Headline
@@ -128,6 +128,11 @@ tested: https://github.com/sigilco/pyscriptc-growth
 
 ## Native lane increments
 
+- **Zero-cost `NewType` and refinement proofs** (#2729): scalar `NewType` declarations now compile as
+  distinct compile-time types with the base representation unchanged, including chained phantom types,
+  containers and optional arms. Nonzero integer proofs also flow through loop guards until the exact
+  rebinding statement, so guarded division compiles without a spurious zero test while rebinding still
+  preserves CPython `ZeroDivisionError` behavior.
 - **Closed-world class and Protocol dispatch** (#2724): base-typed and Protocol-typed method, property
   and dunder calls now dispatch on the receiver's exact runtime layout, including structural Protocol
   conformance, nominal primary-chain substitution, cross-module overrides and exact evaluation order.
