@@ -20,7 +20,7 @@ with the native lane as roadmap upside, never the headline. Concrete deltas:
 
 - KEEP the native-lane micro-benchmarks but move them below the fold under "the native lane
   today". They are honest and impressive for what they measure.
-- ADD the head-to-head table (link launch/comparison-table.md): warm starts 1.6x-3.2x faster
+- ADD the head-to-head table (link launch/comparison-table.md): warm starts 1.7x-3.2x faster
   than PyInstaller onefile, zero per-launch /tmp file creation strace-verified, and the honest
   size/RSS-loss cells shown as-is. The honest losses are the credibility engine.
 
@@ -42,6 +42,7 @@ with the native lane as roadmap upside, never the headline. Concrete deltas:
 
 ## Status
 
-Implemented in [pyscriptc PR #2633](https://github.com/sigilco/pyscriptc/pull/2633). The page
+Implemented in [pyscriptc PR #2633](https://github.com/sigilco/pyscriptc/pull/2633) and refreshed
+to the final measurement in [pyscriptc PR #2748](https://github.com/sigilco/pyscriptc/pull/2748). The page
 source is `apps/web` in `sigilco/pyscriptc`; the earlier unknown-repo note is obsolete. Owner
-review of the merged or final landing copy is still required before launch.
+review of the final landing copy is still required before launch.
