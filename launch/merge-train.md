@@ -321,3 +321,8 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 - PR #2750 review remains positive: the reverse-bridge deterministic probe is byte-exact and `test_virtual_clock_orders_reverse_bridge_rows` passes on head `2c03dde0`.
 - PR #2753 review found the same synthetic-source-span hazard in its pool support nodes. Local commit `4076b01a` marks those nodes for the #2755 seed extractor; `test_pool_map.py`/`test_runtime_pool.py` pass 9/9 and the `pool_map` probe is byte-exact. `git merge-tree` still reports a clean #2755 + #2753 integration.
 - Both lanes remain unpushed/unmerged behind the v0.13.2 release freeze; pushing them now would only spend scarce Apple CI capacity.
+
+## 2026-12-30 12:48 UTC — release capacity observation
+
+- The exact rehearsal's `build (macos-arm64)` lane acquired a runner on attempt 5 and passed build plus full smoke at 12:42:32Z. `runtime pack (macos-arm64)` is the only remaining lane.
+- Local contingency evidence: `uv run python scripts/build_runtime_pack.py --platform macos-arm64 -o /tmp/macos-runtime-pack-test` succeeds on Linux and produces a 39.3 MB pack, so the runtime-pack lane does not inherently need scarce Apple capacity; moving it to Ubuntu is a post-release hardening candidate, not a v0.13.2 freeze change.
