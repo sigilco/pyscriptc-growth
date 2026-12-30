@@ -40,27 +40,27 @@ Proof hierarchy, strongest first:
 
 | # | state |
 |---|---|
-| 1 | done for exact final master `d6a1a0aa`; artifacts in `comparison-table.md` and `comparison-raw.json`, with copy mechanically refreshed by `launch/bench/refresh_comparison_copy.py` |
+| 1 | done for exact final master `1039d876a`; artifacts in `comparison-table.md` and `comparison-raw.json`, with copy mechanically refreshed by `launch/bench/refresh_comparison_copy.py` |
 | 2 | action source exists in `sigilco/pyscriptc`; declared-dependency dogfood targets are prepared and pre-release-compiled here, final Action matrix validation waits for the v0.13.2 tag. Known polish gap: the Action still calls deprecated `compile`. A pyproject program directory can use `build --program`, but that is not byte-identical to the current auto-detected `compile DIR` shape (the island program flag changes), so this needs an explicit v0.14 CLI decision rather than a mechanical spelling swap |
 | 3 | tap formula and checksum bump script exist; running the bump waits for the release tag. Live Linuxbrew verification found and fixed two install-path issues: Homebrew 7 needs `brew trust sigilco/tap`, and the formula now refuses glibc older than 2.38 with a PyPI-wheel message instead of installing a non-runnable binary. The published Linux x86-64 binary itself prints `pyscriptc 0.13.1` correctly inside a clean `ubuntu:24.04` container |
 | 4 | mise verified working through `github:sigilco/pyscriptc` with no registry PR; aqua entry remains prepared but unsent by design |
 | 5 | done; `metrics/fence-stats.json` is the public corpus-stats artifact |
 | 6 | first-wave plan plus six owner-review drafts prepared (ssh-audit, sqlite-utils, buku, jc, litecli, yq); all linked public evidence pages and the temporary ssh-audit showcase artifact return HTTP 200. Nothing sent before owner review |
-| 7 | Show HN, full longform, r/Python and social-thread drafts exist with corrected corpus counts and the marquee evidence boundary applied (`design/marquee-evidence-2026-12.md`); the final 15-second yt-dlp demo clip exists at `launch/media/yt-dlp-demo-v0.13.2.mp4` (plus webp), regenerated from the exact `d6a1a0aa` measurement. Owner voice/edit pass is still required |
-| 8 | quickstart verification is automated by `launch/bench/verify_quickstart.sh` and passes on exact final master `d6a1a0aa`; landing measurement copy is merged through pyscriptc PR #2633 and final refresh #2748, with owner review of the final public page still required |
+| 7 | Show HN, full longform, r/Python and social-thread drafts exist with corrected corpus counts and the marquee evidence boundary applied (`design/marquee-evidence-2026-12.md`); the final 15-second yt-dlp demo clip exists at `launch/media/yt-dlp-demo-v0.13.2.mp4` (plus webp), regenerated from the exact `1039d876a` measurement. Owner voice/edit pass is still required |
+| 8 | quickstart verification is automated by `launch/bench/verify_quickstart.sh` and passes on exact final master `1039d876a`; landing measurement copy is merged through pyscriptc PR #2633 and final refresh #2748, with owner review of the final public page still required |
 | 9 | verified as a no-op: the GitHub language endpoint already reports Python as the dominant language by a wide margin, so no `.gitattributes` PR is needed |
 
 ## Owner critical path
 
-1. Final master CI on `d6a1a0aa` (`52725237679`) is green. Exact-commit rehearsal `52733841512` is fully green, including macOS arm64 build+smoke, both runtime packs, checksums and the complete release bundle; the Apple failures were zero-runner capacity cancellations, not product signal. Quickstart, comparison evidence, launch copy and the final demo clip are already refreshed.
-2. Configure `RELEASE_TOKEN` or plan to push the rc tag manually; without that owner action the rc cannot be cut even after the rehearsal is green. Dry-run-only `cut-release` run `52760530759` passed the rc bar for `0.13.2rc1` / tag `v0.13.2-rc.1` on base `d6a1a0aa` (rc count, perf smoke and rehearsal all pass).
+1. The exact release head is now `1039d876aa0ee288d9bbbe55edb4b17f9fe13aaa` after the launch-blocking static-musl fix (#2762) and non-product validation/CI lanes (#2759/#2760/#2763). The prior green rehearsal on `d6a1a0aa` is invalidated by design; replacement rehearsal `52795957916` is running on the exact head. Quickstart, comparison evidence, launch copy and the final demo clip are already refreshed on `1039d876a`.
+2. Configure `RELEASE_TOKEN` or plan to push the rc tag manually; without that owner action the rc cannot be cut even after the replacement rehearsal is green. The prior dry-run-only `cut-release` run passed the rc-bar logic on the old base, but a fresh exact-head dry run/check is required after rehearsal evidence lands.
 3. Cut `v0.13.2-rc.1`, verify the produced artifact shape with `python3 launch/bench/verify_release_assets.py v0.13.2-rc.1`, then cut stable v0.13.2 and rerun the verifier against the stable tag.
 4. Review the final landing page and the first upstream issue before anything public goes out.
 5. After the GitHub release assets exist, run `scripts/bump-pyscriptc 0.13.2` in `homebrew-tap`, test the formula, and push it. The bump script was validated against the published v0.13.1 asset set on 2026-12-28: it found all four required binaries and left the already-current formula unchanged.
 
 ## Post-rc implementation state (no owner action needed)
 
-The v0.14 lanes are deliberately held so master stays at rehearsed `d6a1a0aa`. The prepared merge order after the rc freeze lifts is pyscriptc PR #2750, then #2755, then the integrated #2753 head; the combined tree has already passed targeted async/pool/packaging tests and all three relevant differential probes. #2755 is now fully green on its exact head after the Apple retry acquired a runner. The widened oracle-fuzz lane is now PR #2760 with 400/400 byte-exact seeds locally.
+The v0.14 lanes are deliberately held so master stays at the rehearsed exact head. The prepared merge order after the rc freeze lifts is pyscriptc PR #2750, then #2755, then the integrated #2753 head; the combined tree has already passed targeted async/pool/packaging tests and all three relevant differential probes. #2755 is fully green on its pre-freeze head, and #2750 has now been locally merged onto current master with its 11 focused tests passing. The first widened oracle-fuzz lane merged as #2760; the object/generator widening is PR #2764, validated locally at 400/400 byte-exact seeds and held behind the same rc freeze.
 
 ## Launch day timeline (all times CET)
 
