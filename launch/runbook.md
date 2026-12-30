@@ -52,7 +52,7 @@ Proof hierarchy, strongest first:
 
 ## Owner critical path
 
-1. Final master CI on `d6a1a0aa` (`52725237679`) is green. Exact-commit rehearsal `52733841512` has Linux, Windows and macOS x86_64 green; macOS arm64 is blocked only by the current GitHub-hosted Apple Silicon capacity incident (zero-runner cancellations after 15 minutes) and is being retried. Quickstart, comparison evidence, launch copy and the final demo clip are already refreshed.
+1. Final master CI on `d6a1a0aa` (`52725237679`) is green. Exact-commit rehearsal `52733841512` has Linux, Windows and macOS x86_64 green; macOS arm64 is blocked only by the current GitHub-hosted Apple Silicon capacity incident (zero-runner cancellations after 15 minutes; public report: https://github.com/orgs/community/discussions/216661) and is being retried. Quickstart, comparison evidence, launch copy and the final demo clip are already refreshed.
 2. Configure `RELEASE_TOKEN` or plan to push the rc tag manually; without that owner action the rc cannot be cut even after the rehearsal is green.
 3. Cut `v0.13.2-rc.1`, verify the produced artifact shape with `python3 launch/bench/verify_release_assets.py v0.13.2-rc.1`, then cut stable v0.13.2 and rerun the verifier against the stable tag.
 4. Review the final landing page and the first upstream issue before anything public goes out.
