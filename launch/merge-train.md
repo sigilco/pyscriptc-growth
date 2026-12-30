@@ -331,3 +331,9 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 
 - PR #2755 local head `40ecb7ab` now also passes the broader island suite: 140 passed, 10 skipped, 6 xfailed across all `tests/test_island_*` modules. This is validation only; the three strengthened commits remain unpushed behind the exact-commit release freeze.
 - The stale PR #2753 CI run on remote head `b516063c` was cancelled after its final zig lanes passed because local head `4076b01a` will supersede it; this avoids tying up scarce Apple runners for a lane that cannot merge before #2755.
+
+## 2026-12-30 13:18 UTC — production payload root cause
+
+- Review of the exact rehearsal binary exposed a production-only #2755 gap: Nuitka's extracted payload carries data files but no `pyscriptc/*.py` module sources, so the compat facade's filesystem lookup would have produced an empty veneer set in the release compiler even though source-checkout validation passed.
+- Root cause confirmed by inspecting `onefile-0.13.1-d6a1a0aa7670`: `__init__.py`, `_annotations.py`, `_runtime_model.py` and `_runtime_db.py` are absent. Nuitka explicit `--include-data-files` entries do copy `.py` files despite the suffix filter that affects directory inclusion.
+- Local #2755 head is now `85c761ba`: release packaging and the selfpack payload both carry the four current compat veneer sources; targeted release/selfpack tests pass 3/3 plus ruff and format checks. The commit remains unpushed behind the exact-commit rehearsal freeze.
