@@ -189,3 +189,7 @@ https://github.com/sigilco/pyscriptc/actions/runs/52795957916 is in progress.
 Product-scope v0.14 lanes #2750, #2753 and #2755 remain outside the release candidate unless the owner
 makes another explicit scope decision. The recommended numbering remains v0.13.2 for the same milestone
 reason above.
+
+## Exact-head evidence refresh (2026-12-30 17:20 UTC)
+
+The replacement exact head `1039d876aa0ee288d9bbbe55edb4b17f9fe13aaa` now has its clean-container quickstart receipt and comparison evidence refreshed. The quickstart chain passes in a clean `python:3.13` build container and then in Python-less `debian:bookworm-slim`, including `env -i`; the produced onefile is 14,051,021 bytes. The refreshed comparison remains directionally unchanged and is now 1.9x-3.7x warm-start faster than PyInstaller across hello-cli, sqlite-utils and yt-dlp, with zero per-launch temp writes. The launch-copy evidence gate passes for all 11 public drafts. Final release-bundle/rehearsal evidence is still pending in run 52795957916.

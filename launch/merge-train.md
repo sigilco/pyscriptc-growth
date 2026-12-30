@@ -445,3 +445,9 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 - Merged PR #2762 fully green (`1b5fcdf41`), closing #2761. Because the exact rehearsal had to be rerun anyway, the already-green non-product validation/CI lanes were merged too: PR #2759 Intel PR-macOS capacity (`620729d2f`), PR #2760 oracle-fuzz widening (`c3d3258fc`), and PR #2763 nightly libcurl dependency (`1039d876a`).
 - New exact master candidate: `1039d876aa0ee288d9bbbe55edb4b17f9fe13aaa`. Replacement rehearsal dispatched as run 52795957916 with title `rehearsal 1039d876aa0ee288d9bbbe55edb4b17f9fe13aaa`; master CI on the same SHA is running in parallel. Product v0.14 PRs #2750/#2753/#2755 remain unmerged.
 - Same-host baseline refinement: exact CPython 3.14.9 affected-row runs on the AWS/glibc2.35/8-vCPU reference host class show `pathlib-read` and the island RSS rows passing, but `os-files` and `sys-const` narrowly miss the October reference margins. A same-host November-vs-current A/B is mixed rather than a uniform regression: `pathlib-read` improved while `os-files`/`sys-const` slowed, with high sub-millisecond noise. This is not pure host drift, but it is not yet a localized compiler regression either; it needs either owner-approved recalibration after the ARC performance work or a focused perf ticket.
+
+## 2026-12-30 17:20 UTC — exact head evidence refreshed; fuzz widening staged
+
+- Quickstart receipt for `1039d876aa0ee288d9bbbe55edb4b17f9fe13aaa` passes end to end in clean containers, including `env -i` in Python-less Debian.
+- Comparison evidence refreshed on the same exact head: warm medians now give a 1.9x-3.7x pyscriptc advantage across hello-cli/sqlite-utils/yt-dlp, with 0 temp writes. `launch/check_launch_copy.py` passes.
+- Object/generator fuzz widening validated locally at 400/400 exact matches and pushed as `54b1bce95` on `work/pyscriptc-fuzz-object-widening`; its PR is deliberately held while the release rehearsal owns the Apple queue.
