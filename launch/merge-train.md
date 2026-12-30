@@ -342,3 +342,9 @@ Backlog closure review 2026-12-29 10:20 UTC: #2387 closed as a stale cycle-colle
 
 - The runtime-pack cancellation exposed one release-workflow weakness outside the freeze scope: `checksums and draft release` gates on `build` and `verify` only, so it ran and produced a rehearsal bundle while `runtime pack (macos-arm64)` was cancelled. The whole run still correctly concluded failure and `--failed` requeued the missing lane, but a tag build could create a partial draft before the overall failure is obvious.
 - Post-release hardening candidate: require `needs.runtime-pack.result == 'success'` and `needs.wasm-assets.result == 'success'` in that job's `if`. Not a v0.13.2 freeze change.
+
+## 2026-12-30 13:28 UTC — exact rehearsal green
+
+- Exact-commit release rehearsal `52733841512` on `d6a1a0aa767019f2e7c5cdea64d3c6df207a7b96` is fully green: preflight, verify-dists, all five shipping binaries, experimental windows-arm64, browser bundle, both runtime packs, checksums and draft-release shape. `publish to PyPI` remained correctly skipped for the rehearsal.
+- `build (macos-arm64)` passed build plus full smoke on attempt 5. `runtime pack (macos-arm64)` passed on attempt 7 after two zero-runner cancellations; the final checksum job then reran and uploaded the complete 291,131,145-byte release-bundle artifact at 13:27:16Z.
+- The release gate for v0.13.2-rc.1 is therefore satisfied on the exact commit. Remaining owner blocker: configure `RELEASE_TOKEN` or push the rc tag manually.
