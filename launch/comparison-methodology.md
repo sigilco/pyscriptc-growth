@@ -24,3 +24,27 @@ Each app built two ways on the same linux x86_64 machine:
 launch/comparison-table.md — the markdown table + raw JSON + exact commands, committed here.
 Rules: same machine, same hour, no warmup tricks, PyInstaller given its best case (defaults).
 If pyscriptc loses a cell honestly, the cell ships as-is.
+
+## Rebuild path
+
+The pyscriptc side is reproducible with `launch/bench/rebuild_pyscriptc.py`:
+
+```bash
+python3 launch/bench/rebuild_pyscriptc.py \
+  --compiler /path/to/pyscriptc-checkout \
+  --root /tmp/bench-release \
+  --label <exact-compiler-sha> \
+  --spec-out /tmp/bench-release/spec-<exact-compiler-sha>.json \
+  --refresh-vtrees
+python3 launch/bench/measure.py \
+  /tmp/bench-release/spec-<exact-compiler-sha>.json \
+  launch/comparison-raw.json
+```
+
+The rebuild script pins the three vendored input closures, prunes pip's host-side
+scaffolding back to the measured site-package trees, compiles the three force-island
+onefiles with the commands recorded in the comparison table, and writes the measurement
+spec. PyInstaller cells are rebuilt separately only when the PyInstaller version or
+reference inputs change. The script was validated on master `5a5dcd46`: all three outputs
+compiled, `sqlite-utils :memory: "select 1"` returned `[{"1": 1}]`, and yt-dlp printed
+`2026.12.12`.
