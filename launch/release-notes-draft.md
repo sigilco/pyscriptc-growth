@@ -1,6 +1,6 @@
 # Release notes draft: v0.13.2 (or whatever the cut is numbered)
 
-*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `ae70cbb0`.
+*Drafted 2026-12-28 against master `e6e48403` and refreshed 2026-12-30 through master `ed363afc`.
 Regenerate the commit list at cut time.*
 
 ## Headline
@@ -111,8 +111,10 @@ tested: https://github.com/sigilco/pyscriptc-growth
 - **Compile and bundle surface** (#2665): vendored native extensions ride in island bundles,
   `--no-host-deps` suppresses compiler-host site-packages fallback for self-contained bundles,
   strict-posture hosts honor explicit `--no-strict`, and retired compatibility spellings leave the CLI.
-- **FFI link vocabularies** (#2647): manifests can spell macOS frameworks, framework search paths and
-  MSVC `.lib` inputs, with the Accelerate example covering the framework path.
+- **FFI link vocabularies and target selection** (#2647, #2649): manifests can spell macOS frameworks,
+  framework search paths and MSVC `.lib` inputs, with the Accelerate example covering the framework path;
+  target-specific `[link.<target>]` rows select the effective link inputs, and compile reports now audit
+  those same selected inputs in `backendBindings`.
 - **Runnable wasm artifact guidance** (#2663): omitting `--emit bin` on a wasm target now prints the
   exact correction instead of silently leaving a textual LLVM artifact.
 - **Stdlib pure-call row migration** (#2703): the demonstrated scalar, container, logging, sys, base64,
