@@ -86,6 +86,8 @@ The v0.14 lanes are deliberately held so master stays at the rehearsed exact hea
 
 2026-12-31 round-ndigits update: #2882 implements explicit-float `round` negative and wide positive ndigits through exact-binary decimal rounding and is stacked behind #2806 in the new stack #2883; it is in CI and rc-frozen. The lane also closes divergence 37 as a resolved historical seam and regenerates the ledger rows D37, AUDIT-D4 and AUDIT-D5 as identical. The postfreeze integration branch carries it at `373488389`; the composed tree passes 94 focused round/memoryview/string/bytes/bytearray tests, the direct round-wide differential probe byte-matches, and the narrowed CPython `test_large_n` probe byte-matches in the MIR lane. #2873 and #2875 are fully green; #2878 and #2880 remain failure-free in CI. Oracle validation remains 19600/19600 contiguous byte-exact seeds across seeds 0-19599.
 
+2026-12-31 oracle validation update: the postfreeze integration fuzz reinforcement is now published as 20000/20000 contiguous byte-exact seeds across seeds 0-19999 on integration head `373488389`; the latest 19600-19999 slice completed 400/400 with zero divergences, fences or errors.
+
 The two non-product release-infrastructure fixes are merged: PR #2772 fixed the prerelease `cut-release` tag spelling, and PR #2773 fixed the Apple concurrency group's older-queued-job cancellation with the documented `queue: max` FIFO shape. PR #2778 is prepared post-freeze hardening that would move the macOS runtime-pack packaging step off the Apple runner pool, but it was not needed for the successful `3adfea00a` rehearsal and remains unmerged to preserve the exact release head.
 
 ## Launch day timeline (all times CET)
