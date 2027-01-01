@@ -223,3 +223,17 @@ The exact quickstart chain passes on the final post-backlog master through the a
 
 Machine-readable receipt: `/tmp/quickstart-1039d876aa0ee288d9bbbe55edb4b17f9fe13aaa/result.json`
 on the measurement host. This is the exact-commit quickstart receipt for the current release candidate.
+
+## Release-tree cold verification (2027-01-01, master 3adfea00)
+
+The exact quickstart chain passes on the final post-backlog master through the automated
+`launch/bench/verify_quickstart.sh` harness:
+
+1. clean `python:3.13` container, `pip install git+https://github.com/sigilco/pyscriptc.git@3adfea00aeb1f0fbf35469f7e53a978b4a46d0b9`
+2. `python -m pyscriptc build app.py --skip-check --emit bin -o hello --embed-python bundle --onefile --strip-runtime`
+3. 14,051,021-byte `hello.onefile` produced successfully on the 3.13 host
+4. binary copied into `debian:bookworm-slim` with no python, pip, or venv: correct output, rc=0
+5. the same binary under `env -i`: correct output, rc=0
+
+Machine-readable receipt: `/tmp/quickstart-3adfea00aeb1f0fbf35469f7e53a978b4a46d0b9/result.json`
+on the measurement host. This is the exact-commit quickstart receipt for the current release candidate.

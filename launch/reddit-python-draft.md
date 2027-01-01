@@ -16,9 +16,9 @@ We also measured the packaging behavior directly against PyInstaller onefile on 
 
 | program | PyInstaller warm start | pyscriptc warm start |
 |---|---:|---:|
-| hello-cli | 251.1 ms | 67.6 ms |
-| sqlite-utils | 468.9 ms | 226.5 ms |
-| yt-dlp | 384.8 ms | 202.8 ms |
+| hello-cli | 219.4 ms | 87.6 ms |
+| sqlite-utils | 397.3 ms | 222.0 ms |
+| yt-dlp | 396.4 ms | 224.5 ms |
 
 PyInstaller created 37-84 files under `/tmp` per launch in those builds; pyscriptc created zero because it reuses a persistent extraction cache. PyInstaller still wins size everywhere and uses less RSS in the measured `--help` cell; the single-run first-cold cells ship exactly as measured. The full table and raw data are here: https://github.com/sigilco/pyscriptc-growth/blob/main/launch/comparison-table.md
 

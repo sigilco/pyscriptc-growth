@@ -16,9 +16,9 @@ with both binaries using `--help` for the startup cell:
 | metric | PyInstaller onefile | pyscriptc onefile |
 |---|---:|---:|
 | size | 15.34 MB | 15.40 MB |
-| first-run cold start | 528.4 ms | 586.8 ms |
-| warm start, median of 20 | 468.9 ms | 226.5 ms |
-| peak RSS | 36.7 MB | 39.4 MB |
+| first-run cold start | 430.6 ms | 393.5 ms |
+| warm start, median of 20 | 397.3 ms | 222.0 ms |
+| peak RSS | 36.8 MB | 39.4 MB |
 | files created in `/tmp` per launch | 84 | 0 |
 
 The size and RSS cells are honest losses; the first-run cold cells are single samples

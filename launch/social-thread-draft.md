@@ -7,7 +7,7 @@ Python onefile binaries often unpack themselves into a fresh temp dir on every l
 
 pyscriptc packages the same CPython runtime and your program into one file, extracts once into a persistent cache, and reuses it on later launches.
 
-Measured warm starts vs PyInstaller onefile: 1.9x-3.7x faster across hello-cli, sqlite-utils and yt-dlp.
+Measured warm starts vs PyInstaller onefile: 1.8x-2.5x faster across hello-cli, sqlite-utils and yt-dlp.
 
 [clip]
 
