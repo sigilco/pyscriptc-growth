@@ -98,6 +98,7 @@ Five new PRs join the train behind everything above, in this dependency order:
 2. **#2910** (strict-probes lane) — test infrastructure, independent.
 3. **#2914** (decorator cascade, closes #2908/#2915) — touches lower/emit closure
    binding; union-resolve against earlier emitter lanes.
+0. **#2922** (island-boundary schema, closes #2921) — test+data only, textually independent, any position; no product code.
 4. **#2916** (island writeback, closes #2901) — ps_island.c + emit/_abi.py +
    lower/_module_driver.py + runtime-abi.json row + census shards (regenerate,
    never hand-merge). Lands before #2917 since both touch the island seed plane.
