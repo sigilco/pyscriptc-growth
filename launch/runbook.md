@@ -163,3 +163,9 @@ The two non-product release-infrastructure fixes are merged: PR #2772 fixed the 
 - Release-notes draft gained a prepared conditional "Known correctness issues" insert for #2901/#2908 (release-notes-draft.md): ready-to-paste text with strict-mode workarounds, explicitly marked to drop if the rc call holds for fixes. The rc decision is now pure yes/no with no drafting work left on either branch.
 - Fuzz chains all byte-exact: oracle branch 39200 contiguous, integration strict 13200, nonstrict island 9500 (9800 slice running), near-master nonstrict 5400 (5600 slice running). Oracle comment 8268555302 patched.
 - PR #2910 CI: no failures, long lanes still running.
+
+## Hour 2027-01-02T07:00 CET
+- Full-PR CI scan (68 open): exactly one real failure remains — #2753's known macOS cold-cache timeout, fixed by frozen #2775 per the train. PR #2910 fully green (43 pass).
+- Merge-train doc corrected with the measured history-shard procedure: `--previous` does NOT preserve history shards (regen rewrites/deletes them regardless — validated on #2906); correct procedure is regenerate compat.json + fence shards, then restore history wholesale with `git checkout HEAD -- data/compat/compat/history/`. Prevents a Tuesday-morning train derailment.
+- Verified the fuzz-int-surface branch carries zero product changes (master + tests/fuzz/extraction only), so the strict oracle lane IS strict-plane validation of the exact rc product code — no additional master-strict lane needed.
+- No owner activity, no rc tag, master unchanged at 3adfea00.
