@@ -174,3 +174,7 @@ The two non-product release-infrastructure fixes are merged: PR #2772 fixed the 
 - Dispatched the nightly workflow on the strict-probe-lane branch (run 53264135318) — validates PR #2910's new strict-probes step end-to-end in real CI before merge, closing the one validation gap the PR's unit tests cannot cover (workflow wiring, artifact upload, summary generation). Results next hour.
 - Oracle fuzz posted at 40000/40000 contiguous byte-exact seeds; integration strict 14000 target (slice running), island 10400, near-master 6000. Next slices chained.
 - Train dry-run evaluated and skipped: every mechanical command in the train doc is already validated in practice (the #2906 regen + history-restore cycle was exactly that procedure), and the merge simulation already covered sequencing — a re-execution would re-prove proven steps.
+
+## Hour 2027-01-02T09:00 CET
+- PR #2910 validated end-to-end in real CI: dispatched nightly on the branch ran the strict-probes step green — 321 differential rows, 300 MATCH, and every DIFF/ERROR row triaged as documented divergence (D53/D54/D89), the #2904 noise artifacts, or the oracle-environmental class. Evidence posted on the PR.
+- Oracle fuzz posted at 40400/40400; integration strict 14400, island 10700, near-master 6200 — all byte-exact, slices chained.
