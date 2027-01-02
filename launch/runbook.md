@@ -178,3 +178,7 @@ The two non-product release-infrastructure fixes are merged: PR #2772 fixed the 
 ## Hour 2027-01-02T09:00 CET
 - PR #2910 validated end-to-end in real CI: dispatched nightly on the branch ran the strict-probes step green — 321 differential rows, 300 MATCH, and every DIFF/ERROR row triaged as documented divergence (D53/D54/D89), the #2904 noise artifacts, or the oracle-environmental class. Evidence posted on the PR.
 - Oracle fuzz posted at 40400/40400; integration strict 14400, island 10700, near-master 6200 — all byte-exact, slices chained.
+
+## Hour 2027-01-02T10:00 CET
+- Found and fixed a real small workflow bug surfaced by yesterday's strict-lane validation dispatch: the nightly-failure issue job has no ref gate, so the branch dispatch filed spurious issue #2911 (closed as noise — zero product changes on the branch, master nightlies green on either side). Filed #2912, opened PR #2913: one-line gate requiring refs/heads/master for failure-issue filing. Validation: yaml parses, control flow otherwise unchanged.
+- Oracle fuzz posted at 40800/40800 contiguous byte-exact seeds; integration strict 14800 target, island 11000, near-master 6400 — slices chained.
