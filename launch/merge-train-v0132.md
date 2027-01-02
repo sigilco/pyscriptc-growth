@@ -111,6 +111,14 @@ Five new PRs join the train behind everything above, in this dependency order:
    test_package_surface expectation, selfhost inventory (regenerate) and
    webcompiler ceilings (union the audit comments, take the higher numbers).
 
+One cross-PR interaction to close after BOTH #2917 and #2918 land: the
+veneer carry closure in boxed.py `veneer_sources()` needs a
+`("pyscriptc._runtime_pool", ...)` entry so islanded programs spelling
+`from pyscriptc import pool_map` resolve the veneer (the same bug class
+#2754 fixed for parse/dump). Deliberately not pre-staged on #2917 because
+the file only exists on #2918's branch and the carry could not be validated
+there; it is one line plus a probe once both are on master.
+
 All five carry their own probes and are byte-exact validated in strict and
 non-strict lanes; #2916 additionally flips the probe-lane `global_mutation`
 row to MATCH.
