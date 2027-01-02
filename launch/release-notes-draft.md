@@ -195,3 +195,23 @@ tested: https://github.com/sigilco/pyscriptc-growth
   loop medians at 1.31x and 1.38x the pre-instrumentation compiler, while integer-only loops do
   not regress. This is launch-visible as a known microbenchmark cost, not a correctness or startup
   regression; the focused fix is tracked as #2765 under the v0.14 memory rearchitecture.
+
+## Known correctness issues (conditional insert — include only if the rc call ships with them open)
+
+*Prepared 2027-01-02 ahead of the rc call; both issues are pre-existing on the exact rc commit
+`3adfea00`, both affect only the default non-strict compile path, and `--strict` compiles are
+unaffected. Drop this section if the rc call holds for the fixes instead.*
+
+- **Module-global multiplication mutations print stale values in default compiles** (#2901):
+  in a non-strict compile, a module-level variable updated through a multiplication shape
+  (`x = x * k`) can be demoted to the embedded interpreter, and the mutation does not reach the
+  native module slots, so later native reads print the value from before the mutation. Addition
+  and subtraction update shapes are unaffected, and `--strict` compiles compute the correct
+  value. Workaround: compile with `--strict`, or accumulate through addition-shaped updates.
+- **Callable-annotated module-scope decorators crash the default compile** (#2908): a decorator
+  whose annotation is a `Callable` type, applied at module scope, aborts a non-strict compile
+  with a `KeyError` instead of a diagnostic. Unannotated decorators compile correctly in both
+  modes, and `--strict` compiles are unaffected. Workaround: compile with `--strict`, or drop
+  the `Callable` annotation from the decorator.
+
+Both fixes are v0.14 design work tracked in the v0.14.0 milestone.
