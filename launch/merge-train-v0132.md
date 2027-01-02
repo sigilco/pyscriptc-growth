@@ -22,9 +22,15 @@ the integration tree has them validated.
    generated. Regenerate support shards after each merge
    (`uv run python scripts/gen_support_table.py`); regenerate compat shards with
    `--score nightly/visible-score.json` explicitly (the script does not default to
-   it). The `data/compat/compat/history/*.json` add/add conflicts (#2789, #2813,
-   #2818, #2821) are same-date history shards: regenerate with `--previous` pointed
-   at the pre-merge committed compat.json so history is preserved, never union.
+   it — a run without it silently corrupts the document). The
+   `data/compat/compat/history/*.json` add/add conflicts (#2789, #2813, #2818,
+   #2821) are same-date history shards. Measured correction (validated 2026-12-31
+   on #2906): even with `--previous` the regeneration rewrites and deletes
+   history shards — do not rely on it. The correct procedure is: regenerate
+   compat.json + fence shards, then restore history wholesale from the merge
+   result's pre-regen state (`git checkout HEAD -- data/compat/compat/history/`
+   after committing the merge, or from the merge tree), keeping only compat.json
+   and the fence shard updates. Never union or hand-merge history shards.
 3. **Stacks bottom-up**: 2816 (#2780→#2815→#2894), 2819 (#2813→#2818→#2821),
    2859 (#2856→#2858→#2873), 2864 (#2850→#2863→#2866→#2868), 2871 (#2845→#2870),
    2876 (#2798→#2875), 2883 (#2806→#2882→#2892), 2886 (#2878→#2885→#2888→#2890).
