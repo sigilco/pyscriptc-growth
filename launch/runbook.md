@@ -169,3 +169,8 @@ The two non-product release-infrastructure fixes are merged: PR #2772 fixed the 
 - Merge-train doc corrected with the measured history-shard procedure: `--previous` does NOT preserve history shards (regen rewrites/deletes them regardless — validated on #2906); correct procedure is regenerate compat.json + fence shards, then restore history wholesale with `git checkout HEAD -- data/compat/compat/history/`. Prevents a Tuesday-morning train derailment.
 - Verified the fuzz-int-surface branch carries zero product changes (master + tests/fuzz/extraction only), so the strict oracle lane IS strict-plane validation of the exact rc product code — no additional master-strict lane needed.
 - No owner activity, no rc tag, master unchanged at 3adfea00.
+
+## Hour 2027-01-02T08:00 CET
+- Dispatched the nightly workflow on the strict-probe-lane branch (run 53264135318) — validates PR #2910's new strict-probes step end-to-end in real CI before merge, closing the one validation gap the PR's unit tests cannot cover (workflow wiring, artifact upload, summary generation). Results next hour.
+- Oracle fuzz posted at 40000/40000 contiguous byte-exact seeds; integration strict 14000 target (slice running), island 10400, near-master 6000. Next slices chained.
+- Train dry-run evaluated and skipped: every mechanical command in the train doc is already validated in practice (the #2906 regen + history-restore cycle was exactly that procedure), and the merge simulation already covered sequencing — a re-execution would re-prove proven steps.
