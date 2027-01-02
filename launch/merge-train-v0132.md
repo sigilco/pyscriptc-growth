@@ -89,3 +89,28 @@ relevant probes in strict direct/MIR, and — since 2027-01-01 — replays the f
 corpus byte-exact in strict (5600 contiguous seeds) AND non-strict island lanes
 (200 seeds), including the widened bytearray/memoryview/round/format/empty-display
 grammar. The merge train is sequencing work, not correctness risk.
+
+## Deep-issue wave added 2027-01-02 (post-rc positions at the end)
+
+Five new PRs join the train behind everything above, in this dependency order:
+
+1. **#2913** (nightly-issue master gate) — CI-only, textually independent, any position.
+2. **#2910** (strict-probes lane) — test infrastructure, independent.
+3. **#2914** (decorator cascade, closes #2908/#2915) — touches lower/emit closure
+   binding; union-resolve against earlier emitter lanes.
+4. **#2916** (island writeback, closes #2901) — ps_island.c + emit/_abi.py +
+   lower/_module_driver.py + runtime-abi.json row + census shards (regenerate,
+   never hand-merge). Lands before #2917 since both touch the island seed plane.
+5. **#2917** (island veneer carry, closes #2754) — same files as #2916 plus
+   boxed.py/package.py; expect conflicts in emit/_abi.py (both add emission
+   helpers beside each other — union) and census shards (regenerate after the
+   union). The veneer-collision filter in package.py is independent text.
+6. **#2918** (pool_map + threading args, closes #2751) — mostly additive files
+   (new `_runtime_pool.py`, `lower/_poolmap.py`); conflicts limited to
+   restlower/_threading.py cap constant, `__init__.py` lazy table,
+   test_package_surface expectation, selfhost inventory (regenerate) and
+   webcompiler ceilings (union the audit comments, take the higher numbers).
+
+All five carry their own probes and are byte-exact validated in strict and
+non-strict lanes; #2916 additionally flips the probe-lane `global_mutation`
+row to MATCH.
